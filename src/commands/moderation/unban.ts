@@ -29,7 +29,9 @@ export class UnbanCommand extends Command {
 	public override async chatInputRun(
 		interaction: Command.ChatInputCommandInteraction,
 	) {
-		interaction.reply(
+		await interaction.deferReply();
+
+		await interaction.editReply(
 			await unban({
 				targetUser: interaction.options.getUser("user", true),
 				reason: interaction.options.getString("reason") ?? undefined,

@@ -27,7 +27,9 @@ export class UserInspectContextCommand extends Command {
 	) {
 		if (!interaction.isUserContextMenuCommand()) return;
 
-		interaction.reply({
+		await interaction.deferReply();
+
+		await interaction.editReply({
 			flags: MessageFlags.IsComponentsV2,
 			components: [await userInspectComponent(interaction.targetUser)],
 			allowedMentions: {},

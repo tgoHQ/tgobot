@@ -30,7 +30,9 @@ export class InspectCommand extends Command {
 
 		const user = interaction.options.getUser("user", true);
 
-		await interaction.reply({
+		await interaction.deferReply();
+
+		await interaction.editReply({
 			flags: MessageFlags.IsComponentsV2,
 			components: [await userInspectComponent(user)],
 			allowedMentions: {},

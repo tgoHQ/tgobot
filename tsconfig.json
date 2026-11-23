@@ -25,7 +25,9 @@
 		"allowUnreachableCode": false,
 		"allowUnusedLabels": false,
 		"noUnusedParameters": true,
-		"noUnusedLocals": true
+		"noUnusedLocals": true,
+
+		"types": ["node"]
 	},
 	"include": ["src/**/*.ts"]
 }

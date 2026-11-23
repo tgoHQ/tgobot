@@ -83,6 +83,8 @@ export class InfractionCommand extends Command {
 
 		const comment = interaction.options.getString("comments");
 
+		await interaction.deferReply();
+
 		//execute
 		const response = await createInfraction({
 			type: infractionType,
@@ -92,7 +94,7 @@ export class InfractionCommand extends Command {
 		});
 
 		//reply to the command
-		interaction.reply({
+		await interaction.editReply({
 			content: `${response.infractionString}\n${response.actionResultsString}`,
 		});
 	}

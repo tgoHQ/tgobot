@@ -62,8 +62,10 @@ export class SlowmodeCommand extends Command {
 
 		const targetChannel = channelOption ?? interaction.channel;
 
+		await interaction.deferReply();
+
 		//use slowmode module for all execution
-		interaction.reply(
+		await interaction.editReply(
 			await slowmode({
 				targetChannel,
 				reason: interaction.options.getString("reason") ?? undefined,

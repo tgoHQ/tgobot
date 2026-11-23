@@ -1,6 +1,6 @@
 # loggers
 
-- detect unban, timeout, untimeout made outside of bot
+- detect timeout, untimeout made outside of bot
 - log bulk emoji removals for all of one emoji or all message emojis
 - figure out how to specifically log when messages are deleted by someone other than the author
 
@@ -27,11 +27,6 @@
 
 - learn how to use interaction handlers/collectors for buttons, modals, selects, etc
 - sapphire preconditions and cooldowns (cooldown for vcping command)
-- sapphire api plugin
-- sapphire CLI
-- sapphire logger
-- subcommands and autocompletes
-- https://sapphirejs.dev/docs/Documentation/api-plugins/@sapphire/plugin-utilities-store/
 
 # some day
 

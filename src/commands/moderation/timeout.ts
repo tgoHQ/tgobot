@@ -48,7 +48,9 @@ export class TimeoutCommand extends Command {
 		const durationRaw = interaction.options.getString("duration", true);
 		const duration = parseDuration(durationRaw) ?? getDuration.hours(1); //default 1 hour if input cannot be parsed
 
-		interaction.reply(
+		await interaction.deferReply();
+
+		await interaction.editReply(
 			await timeout({
 				targetUser: interaction.options.getUser("user", true),
 				reason: interaction.options.getString("reason", true),
