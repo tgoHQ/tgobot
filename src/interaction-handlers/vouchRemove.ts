@@ -5,6 +5,7 @@ import {
 import type { ButtonInteraction } from "discord.js";
 import { deleteVouch } from "#lib/vouch/vouch";
 import { buildVouchList } from "#lib/vouch/vouchList";
+import { sendVouchRemovedModMessage } from "#lib/vouch/vouchModMessage";
 
 export class VouchRemoveButtonHandler extends InteractionHandler {
 	public constructor(
@@ -24,7 +25,8 @@ export class VouchRemoveButtonHandler extends InteractionHandler {
 	}
 
 	public async run(interaction: ButtonInteraction, vouchId: number) {
-		await deleteVouch(vouchId);
+		const vouch = await deleteVouch(vouchId);
+		if (vouch) await sendVouchRemovedModMessage(vouch);
 
 		return interaction.update({
 			components: await buildVouchList(interaction.user.id),

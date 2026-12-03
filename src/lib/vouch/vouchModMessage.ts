@@ -11,10 +11,10 @@ import { colors } from "#util/colors";
 
 type Vouch = typeof vouches.$inferSelect;
 
-function buildVouchSummary(vouch: Vouch) {
+function buildVouchSummary(heading: string, vouch: Vouch) {
 	return new ContainerBuilder().addTextDisplayComponents((text) =>
 		text.setContent(
-			`## New vouch\n<@${vouch.authorId}> vouched for <@${vouch.userId}>\n${vouch.comment ? `>>> ${vouch.comment}` : "-# No comment"}`,
+			`## ${heading}\n<@${vouch.authorId}> vouched for <@${vouch.userId}>\n${vouch.comment ? `>>> ${vouch.comment}` : "-# No comment"}`,
 		),
 	);
 }
@@ -25,7 +25,7 @@ export async function sendVouchModMessage(vouch: Vouch) {
 		await CHANNEL_MOD_CHAT()
 	).send({
 		components: [
-			buildVouchSummary(vouch)
+			buildVouchSummary("New vouch", vouch)
 				.setAccentColor(colors.staffGreen.decimal)
 				.addActionRowComponents((row) =>
 					row.addComponents(
@@ -44,10 +44,25 @@ export async function sendVouchModMessage(vouch: Vouch) {
 /** mod chat message components for a vouch a moderator deleted */
 export function buildDeletedVouchModMessage(vouch: Vouch, moderator: User) {
 	return [
-		buildVouchSummary(vouch)
+		buildVouchSummary("New vouch", vouch)
 			.setAccentColor(colors.red.decimal)
 			.addTextDisplayComponents((text) =>
 				text.setContent(`-# Deleted by ${moderator}`),
 			),
 	];
+}
+
+/** posts to mod chat that an author removed their own vouch */
+export async function sendVouchRemovedModMessage(vouch: Vouch) {
+	await (
+		await CHANNEL_MOD_CHAT()
+	).send({
+		components: [
+			buildVouchSummary("Vouch removed by its author", vouch).setAccentColor(
+				colors.red.decimal,
+			),
+		],
+		flags: MessageFlags.IsComponentsV2,
+		allowedMentions: {},
+	});
 }
