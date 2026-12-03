@@ -14,6 +14,7 @@ const envSchema = z.object({
 	DB_URL: z.string(),
 	GUIDE_SEARCH_URL: z.url(),
 	ANTHROPIC_API_KEY: z.string().startsWith("sk-ant-"),
+	TYPESAFE_API_KEY: z.string(),
 
 	// ROLES
 	ROLE_MODERATOR_BASE_ID: z.string(),
@@ -38,6 +39,7 @@ const envSchema = z.object({
 	CHANNEL_ALERT_ID: z.string(),
 	CHANNEL_LOG_ID: z.string(),
 	CHANNEL_MODLOG_ID: z.string(),
+	CHANNEL_MOD_CHAT_ID: z.string(),
 	CHANNEL_INFO_ID: z.string(),
 	CHANNEL_MEETUPS_ID: z.string(),
 	CHANNEL_PHOTOS_ID: z.string(),

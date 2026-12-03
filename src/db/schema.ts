@@ -1,4 +1,12 @@
-import { pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import {
+	check,
+	pgTable,
+	serial,
+	text,
+	timestamp,
+	unique,
+} from "drizzle-orm/pg-core";
 
 /** moderation notes about a user */
 export const userNotes = pgTable("user_notes", {
@@ -27,3 +35,24 @@ export const joinAlerts = pgTable("join_alerts", {
 	/** creation timestamp of the join alert */
 	createdAt: timestamp("created_at").notNull().defaultNow(),
 });
+
+/** a member's vouch for another member they met up with */
+export const vouches = pgTable(
+	"vouches",
+	{
+		/** synthetic primary key */
+		id: serial("id").primaryKey(),
+		/** ID of the Discord user being vouched for */
+		userId: text("user_id").notNull(),
+		/** ID of the Discord user giving the vouch */
+		authorId: text("author_id").notNull(),
+		/** optional comment about the meetup */
+		comment: text("comment"),
+		/** creation timestamp of the vouch */
+		createdAt: timestamp("created_at").notNull().defaultNow(),
+	},
+	(table) => [
+		unique().on(table.userId, table.authorId),
+		check("no_self_vouch", sql`${table.userId} <> ${table.authorId}`),
+	],
+);

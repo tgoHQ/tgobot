@@ -21,6 +21,7 @@
 		"@openbeta/sandbag": "^0.0.55",
 		"@sapphire/framework": "^5.5.1",
 		"@sapphire/plugin-hmr": "^3.0.2",
+		"@typesafe-ai/sdk": "^0.7.0",
 		"@url-sanitize/clearurls": "^2.0.4",
 		"@url-sanitize/core": "^2.0.4",
 		"ai": "^7.0.155",

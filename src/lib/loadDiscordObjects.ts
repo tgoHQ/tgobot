@@ -66,6 +66,8 @@ export const CHANNEL_LOG = async () =>
 	await fetchChannel(env.CHANNEL_LOG_ID, ChannelType.GuildText);
 export const CHANNEL_MODLOG = async () =>
 	await fetchChannel(env.CHANNEL_MODLOG_ID, ChannelType.GuildAnnouncement);
+export const CHANNEL_MOD_CHAT = async () =>
+	await fetchChannel(env.CHANNEL_MOD_CHAT_ID, ChannelType.GuildText);
 export const CHANNEL_INFO = async () =>
 	await fetchChannel(env.CHANNEL_INFO_ID, ChannelType.GuildText);
 export const CHANNEL_MEETUPS = async () =>
