@@ -63,14 +63,17 @@ export class MeetupsAutoMessageListener extends Listener {
 						new ButtonBuilder()
 							.setCustomId("met-users-open-check")
 							.setLabel("Check who someone has met")
+							.setEmoji("🔍")
 							.setStyle(ButtonStyle.Primary),
 						new ButtonBuilder()
 							.setCustomId("met-users-open-record")
 							.setLabel("Record someone you met")
+							.setEmoji("🤝")
 							.setStyle(ButtonStyle.Secondary),
 						new ButtonBuilder()
 							.setCustomId("met-users-info")
 							.setLabel("More about Met IRL")
+							.setEmoji("ℹ️")
 							.setStyle(ButtonStyle.Secondary),
 					),
 				),

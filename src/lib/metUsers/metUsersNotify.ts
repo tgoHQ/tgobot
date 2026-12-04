@@ -8,6 +8,7 @@ import {
 import type { MetUser } from "#lib/metUsers/metUsers";
 import { CHANNEL_BOTS, CHANNEL_MOD_CHAT } from "#lib/loadDiscordObjects";
 import { colors } from "#util/colors";
+import { Emoji } from "#util/emoji";
 
 /** pings the member who was recorded as met, in the bots channel */
 export async function sendMetUserPing(metUser: MetUser) {
@@ -40,6 +41,7 @@ export async function sendMetUserModMessage(metUser: MetUser) {
 						new ButtonBuilder()
 							.setCustomId(`met-users-mod-delete:${metUser.id}`)
 							.setLabel("Delete record")
+							.setEmoji(Emoji.Delete)
 							.setStyle(ButtonStyle.Danger),
 					),
 				),

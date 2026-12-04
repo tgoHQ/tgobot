@@ -45,6 +45,7 @@ export async function buildMetUsersList(
 					new ButtonBuilder()
 						.setCustomId("met-users-info")
 						.setLabel("What is this?")
+						.setEmoji("ℹ️")
 						.setStyle(ButtonStyle.Secondary),
 				),
 			),
