@@ -3,9 +3,9 @@ import {
 	InteractionHandlerTypes,
 } from "@sapphire/framework";
 import { MessageFlags, type ModalSubmitInteraction } from "discord.js";
-import { buildPublicVouchList } from "#lib/vouch/vouchList";
+import { buildMetUsersList } from "#lib/metUsers/metUsersList";
 
-export class VouchCheckModalHandler extends InteractionHandler {
+export class MetUsersCheckModalHandler extends InteractionHandler {
 	public constructor(
 		context: InteractionHandler.LoaderContext,
 		options: InteractionHandler.Options,
@@ -17,7 +17,7 @@ export class VouchCheckModalHandler extends InteractionHandler {
 	}
 
 	public override parse(interaction: ModalSubmitInteraction) {
-		if (interaction.customId !== "vouch-check") return this.none();
+		if (interaction.customId !== "met-users-check") return this.none();
 		return this.some();
 	}
 
@@ -25,7 +25,7 @@ export class VouchCheckModalHandler extends InteractionHandler {
 		const user = interaction.fields.getSelectedUsers("user", true).first()!;
 
 		return interaction.reply({
-			components: await buildPublicVouchList(user, { infoButton: true }),
+			components: await buildMetUsersList(user, { infoButton: true }),
 			flags: MessageFlags.IsComponentsV2,
 			allowedMentions: {},
 		});

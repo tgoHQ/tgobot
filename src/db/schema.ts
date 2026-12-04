@@ -5,7 +5,7 @@ import {
 	serial,
 	text,
 	timestamp,
-	unique,
+	uniqueIndex,
 } from "drizzle-orm/pg-core";
 
 /** moderation notes about a user */
@@ -36,23 +36,24 @@ export const joinAlerts = pgTable("join_alerts", {
 	createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
-/** a member's vouch for another member they met up with */
-export const vouches = pgTable(
-	"vouches",
+/** a recorded in-person meetup between two members, shown on both members' lists */
+export const metUsers = pgTable(
+	"met_users",
 	{
 		/** synthetic primary key */
 		id: serial("id").primaryKey(),
-		/** ID of the Discord user being vouched for */
-		userId: text("user_id").notNull(),
-		/** ID of the Discord user giving the vouch */
-		authorId: text("author_id").notNull(),
-		/** optional comment about the meetup */
-		comment: text("comment"),
-		/** creation timestamp of the vouch */
+		/** ID of the Discord user who recorded the meetup */
+		recorderId: text("recorder_id").notNull(),
+		/** ID of the Discord user the recorder met */
+		metUserId: text("met_user_id").notNull(),
+		/** creation timestamp of the record */
 		createdAt: timestamp("created_at").notNull().defaultNow(),
 	},
 	(table) => [
-		unique().on(table.userId, table.authorId),
-		check("no_self_vouch", sql`${table.userId} <> ${table.authorId}`),
+		uniqueIndex("met_users_pair_unique").on(
+			sql`least(${table.recorderId}, ${table.metUserId})`,
+			sql`greatest(${table.recorderId}, ${table.metUserId})`,
+		),
+		check("no_self_meetup", sql`${table.recorderId} <> ${table.metUserId}`),
 	],
 );

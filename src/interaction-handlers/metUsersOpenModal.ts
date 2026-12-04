@@ -4,11 +4,11 @@ import {
 } from "@sapphire/framework";
 import type { ButtonInteraction, ModalBuilder } from "discord.js";
 import {
-	buildVouchAddModal,
-	buildVouchCheckModal,
-} from "#lib/vouch/vouchModals";
+	buildCheckMetUsersModal,
+	buildRecordMetUserModal,
+} from "#lib/metUsers/metUsersModals";
 
-export class VouchOpenModalButtonHandler extends InteractionHandler {
+export class MetUsersOpenModalButtonHandler extends InteractionHandler {
 	public constructor(
 		context: InteractionHandler.LoaderContext,
 		options: InteractionHandler.Options,
@@ -21,10 +21,10 @@ export class VouchOpenModalButtonHandler extends InteractionHandler {
 
 	public override parse(interaction: ButtonInteraction) {
 		switch (interaction.customId) {
-			case "vouch-open-add":
-				return this.some(buildVouchAddModal());
-			case "vouch-open-check":
-				return this.some(buildVouchCheckModal());
+			case "met-users-open-record":
+				return this.some(buildRecordMetUserModal());
+			case "met-users-open-check":
+				return this.some(buildCheckMetUsersModal(interaction.user.id));
 			default:
 				return this.none();
 		}

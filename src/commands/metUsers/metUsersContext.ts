@@ -1,8 +1,8 @@
 import { Command } from "@sapphire/framework";
 import { ApplicationCommandType, MessageFlags } from "discord.js";
-import { buildPublicVouchList } from "#lib/vouch/vouchList";
+import { buildMetUsersList } from "#lib/metUsers/metUsersList";
 
-export class VouchCheckContextCommand extends Command {
+export class MetUsersContextCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {
 		super(context, {
 			...options,
@@ -11,7 +11,7 @@ export class VouchCheckContextCommand extends Command {
 
 	public override registerApplicationCommands(registry: Command.Registry) {
 		registry.registerContextMenuCommand((builder) =>
-			builder.setName("Check Vouches").setType(ApplicationCommandType.User),
+			builder.setName("Check Met IRL").setType(ApplicationCommandType.User),
 		);
 	}
 
@@ -21,7 +21,7 @@ export class VouchCheckContextCommand extends Command {
 		if (!interaction.isUserContextMenuCommand()) return;
 
 		return interaction.reply({
-			components: await buildPublicVouchList(interaction.targetUser, {
+			components: await buildMetUsersList(interaction.targetUser, {
 				infoButton: true,
 			}),
 			flags: MessageFlags.IsComponentsV2,

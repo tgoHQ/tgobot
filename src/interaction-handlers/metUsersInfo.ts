@@ -3,9 +3,9 @@ import {
 	InteractionHandlerTypes,
 } from "@sapphire/framework";
 import { MessageFlags, type ButtonInteraction } from "discord.js";
-import { buildVouchInfo } from "#lib/vouch/vouchInfo";
+import { buildMetUsersInfo } from "#lib/metUsers/metUsersInfo";
 
-export class VouchInfoButtonHandler extends InteractionHandler {
+export class MetUsersInfoButtonHandler extends InteractionHandler {
 	public constructor(
 		context: InteractionHandler.LoaderContext,
 		options: InteractionHandler.Options,
@@ -17,14 +17,15 @@ export class VouchInfoButtonHandler extends InteractionHandler {
 	}
 
 	public override parse(interaction: ButtonInteraction) {
-		if (interaction.customId !== "vouch-info") return this.none();
+		if (interaction.customId !== "met-users-info") return this.none();
 		return this.some();
 	}
 
 	public async run(interaction: ButtonInteraction) {
 		return interaction.reply({
-			components: [buildVouchInfo()],
+			components: [await buildMetUsersInfo()],
 			flags: MessageFlags.IsComponentsV2 | MessageFlags.Ephemeral,
+			allowedMentions: {},
 		});
 	}
 }

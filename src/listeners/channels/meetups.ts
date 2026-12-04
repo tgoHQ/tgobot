@@ -9,7 +9,7 @@ import {
 import { CHANNEL_MEETUPS } from "#lib/loadDiscordObjects";
 import { sleep } from "#util/sleep";
 import { removeTabs } from "#util/removeTabs";
-import { buildPublicVouchList } from "#lib/vouch/vouchList";
+import { buildMetUsersList } from "#lib/metUsers/metUsersList";
 import { colors } from "#util/colors";
 
 export class MeetupsAutoMessageListener extends Listener {
@@ -36,16 +36,15 @@ export class MeetupsAutoMessageListener extends Listener {
 				.addTextDisplayComponents((text) =>
 					text.setContent(
 						removeTabs(`
-							Thanks for posting, ${owner}! Please remember:
+							### Thanks for posting, ${owner}!
+							Posts missing any of these will be deleted:
+							- **Where:** your destination, or your general location and how far you'll travel
+							- **What:** the activity
+							- **When:** a date or date range
+							- **Experience:** your experience level
+							- **Tags:** region and activity type
 
-							- **Always be safe and vet anyone you choose to meet up with!**
-							- **Posts that are missing information will be deleted!**
-							- Your post should include:
-							  - Destination of the trip, or your general location and travel radius
-							  - The type of activity
-							  - Your experience level
-							  - A date or date range
-							  - The appropriate tags for region and activity type
+							**Stay safe:** always vet anyone before you meet up with them.
 						`),
 					),
 				),
@@ -54,34 +53,28 @@ export class MeetupsAutoMessageListener extends Listener {
 				.addTextDisplayComponents((text) =>
 					text.setContent(
 						removeTabs(`
-							### Vouch System
-							A vouch is a member's way of saying they met someone in person and had a good experience.
-
-							Before you meet up, check who has vouched for the people you're meeting. After a meetup, add a vouch for anyone you'd happily meet up with again.
+							### About TGO's "Met IRL" system
+							Members on TGO can record who they've met in person. Before you choose to meet up with someone, you can check who they've met previously and DM those people to ask how it went. After your meetup, you can log it and the meetup will appear on both of your lists. It's both a safety/vetting feature, and a way to showcase the list of people from TGO that you've met up with IRL.
 						`),
 					),
 				)
 				.addActionRowComponents((row) =>
 					row.addComponents(
 						new ButtonBuilder()
-							.setCustomId("vouch-open-check")
-							.setLabel("Check someone's vouches")
+							.setCustomId("met-users-open-check")
+							.setLabel("Check who someone has met")
 							.setStyle(ButtonStyle.Primary),
 						new ButtonBuilder()
-							.setCustomId("vouch-open-add")
-							.setLabel("Add a vouch")
+							.setCustomId("met-users-open-record")
+							.setLabel("Record someone you met")
 							.setStyle(ButtonStyle.Secondary),
 						new ButtonBuilder()
-							.setCustomId("vouch-info")
-							.setLabel("More about the vouch system")
+							.setCustomId("met-users-info")
+							.setLabel("More about Met IRL")
 							.setStyle(ButtonStyle.Secondary),
-						new ButtonBuilder()
-							.setCustomId("vouch-open-list")
-							.setLabel("Remove a vouch")
-							.setStyle(ButtonStyle.Danger),
 					),
 				),
-			...(await buildPublicVouchList(owner, { infoButton: false })),
+			...(await buildMetUsersList(owner, { infoButton: false })),
 		];
 
 		await thread.send({
