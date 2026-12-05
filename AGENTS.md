@@ -12,7 +12,7 @@ This file provides guidance to coding agents when working with code in this repo
 - `pnpm build` — `rm -rf dist && tsc` (compiles `src/` to `dist/`)
 - `pnpm start` — `node .` (runs `dist/bot.js`)
 - `pnpm types` — `tsc --noEmit` typecheck
-- `pnpm format` / `pnpm format:check` — Prettier write / check
+- `pnpm format` / `pnpm format:check` — Oxfmt write / check
 - `pnpm check` — `format` + `types`
 - `pnpm knip` — unused-code check (treats config hints as errors)
 - `pnpm db` — Drizzle Kit CLI (e.g. `pnpm db push`, `pnpm db generate`)
@@ -63,7 +63,7 @@ All configuration (Discord token, guild ID, DB URL, OpenAI key, and every role/c
 
 ## Conventions
 
-- Prettier formats with **tabs** (`.prettierrc`); `dist/` is Prettier-ignored.
+- Oxfmt formats with **tabs** (`oxfmt.config.ts`); `dist/` is ignored via `.gitignore`.
 - `tsconfig.json` is strict, including `noUncheckedIndexedAccess`, `noUnusedLocals/Parameters`, `verbatimModuleSyntax` (use `import type` for type-only imports), and `noPropertyAccessFromIndexSignature` (index-signature props like `process.env` must use bracket access, e.g. `process.env["DB_URL"]`).
 - `@openbeta/sandbag` has a broken exports map; `tsconfig.json` `paths` points TS at its `.d.ts` directly (typecheck-only workaround — do not remove).
 - `dist/` is committed/generated build output; never edit it by hand — edit `src/` and rebuild.

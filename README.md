@@ -49,7 +49,7 @@ Commands are registered only in the guild set by `GUILD_ID`, and are bulk-overwr
 | `pnpm build`        | Compile TypeScript to `dist/`                     |
 | `pnpm start`        | Run the compiled bot (`node .`)                   |
 | `pnpm types`        | Typecheck without emitting                        |
-| `pnpm format`       | Format with Prettier                              |
+| `pnpm format`       | Format with Oxfmt                                 |
 | `pnpm format:check` | Check formatting                                  |
 | `pnpm check`        | `format` + `types`                                |
 | `pnpm knip`         | Report unused code/dependencies                   |
@@ -63,7 +63,7 @@ CI runs `format:check`, `types`, `build`, and `knip` on every push and pull requ
 src/
   bot.ts                 Entry point: client config, login, cron init
   env.ts                 Zod-validated environment configuration
-  config/                App-level config and constants 
+  config/                App-level config and constants
   commands/              Slash & context commands (fun, moderation, reference, utility)
   listeners/             Discord event handlers (autoMod, channels, logging, utilities)
   lib/                   Business logic (moderation, llm, autoRole, linkCleaner, ...)

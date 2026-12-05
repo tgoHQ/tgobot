@@ -30,7 +30,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Prettier
+      - name: Oxfmt
         run: pnpm format:check
 
       - name: Typechecking
