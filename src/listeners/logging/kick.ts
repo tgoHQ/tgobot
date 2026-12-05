@@ -1,6 +1,7 @@
 import { Listener, Events } from "@sapphire/framework";
-import { AuditLogEvent, Guild, GuildAuditLogsEntry } from "discord.js";
 import { container } from "@sapphire/framework";
+import { AuditLogEvent, Guild, GuildAuditLogsEntry } from "discord.js";
+
 import { GUILD } from "#lib/loadDiscordObjects";
 import { kick } from "#lib/moderation/actions/users/kick";
 

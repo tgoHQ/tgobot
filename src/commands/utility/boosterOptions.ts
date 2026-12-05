@@ -1,4 +1,5 @@
 import { Command } from "@sapphire/framework";
+
 import { ROLE_BOOSTER_COSMETIC, GUILD } from "#lib/loadDiscordObjects";
 
 export class BoosterOptionsCommand extends Command {

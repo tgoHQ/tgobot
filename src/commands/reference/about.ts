@@ -1,5 +1,4 @@
 import { Command } from "@sapphire/framework";
-
 import {
 	ContainerBuilder,
 	MessageFlags,
@@ -8,9 +7,10 @@ import {
 	SeparatorSpacingSize,
 } from "discord.js";
 import humanizeDuration from "humanize-duration";
+
+import { colors } from "#config/colors";
 import { Emoji } from "#config/emoji";
 import { removeTabs } from "#util/removeTabs";
-import { colors } from "#config/colors";
 
 export class AboutCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {

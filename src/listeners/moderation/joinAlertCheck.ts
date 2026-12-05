@@ -7,9 +7,10 @@ import {
 	TextDisplayBuilder,
 	ThumbnailBuilder,
 } from "discord.js";
+
+import { colors } from "#config/colors";
 import { CHANNEL_ALERT } from "#lib/loadDiscordObjects";
 import { getJoinAlertByUser } from "#lib/moderation/joinAlert";
-import { colors } from "#config/colors";
 import { removeTabs } from "#util/removeTabs";
 
 export class JoinAlertCheckListener extends Listener {

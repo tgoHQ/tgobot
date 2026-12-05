@@ -1,5 +1,4 @@
 import { Command } from "@sapphire/framework";
-
 import {
 	MessageFlags,
 	ContainerBuilder,
@@ -7,9 +6,10 @@ import {
 	SeparatorBuilder,
 	SeparatorSpacingSize,
 } from "discord.js";
+
+import { colors } from "#config/colors";
 import { Emoji } from "#config/emoji";
 import { removeTabs } from "#util/removeTabs";
-import { colors } from "#config/colors";
 
 export class HelpCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {

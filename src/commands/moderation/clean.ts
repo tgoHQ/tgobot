@@ -1,6 +1,6 @@
 import { Command } from "@sapphire/framework";
-
 import { PermissionFlagsBits, ChannelType } from "discord.js";
+
 import { bulkDelete } from "#lib/moderation/actions/tools/bulkDelete";
 
 export class CleanCommand extends Command {

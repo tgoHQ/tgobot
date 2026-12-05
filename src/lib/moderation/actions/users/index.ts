@@ -1,7 +1,3 @@
-import { colors } from "#config/colors";
-import { MODERATION_POLICY_URL } from "#config/links";
-import { CHANNEL_MODLOG } from "#lib/loadDiscordObjects";
-import { UserNote } from "#lib/moderation/userNotes";
 import {
 	type User,
 	ButtonBuilder,
@@ -10,6 +6,11 @@ import {
 	EmbedBuilder,
 	MessageFlags,
 } from "discord.js";
+
+import { colors } from "#config/colors";
+import { MODERATION_POLICY_URL } from "#config/links";
+import { CHANNEL_MODLOG } from "#lib/loadDiscordObjects";
+import { UserNote } from "#lib/moderation/userNotes";
 
 type HandleUserModActionOpts = {
 	/** the user who is being actioned */

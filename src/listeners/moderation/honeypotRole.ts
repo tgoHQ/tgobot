@@ -1,5 +1,6 @@
 import { Listener, Events } from "@sapphire/framework";
 import { GuildMember } from "discord.js";
+
 import { ROLE_HONEYPOT_ID } from "#lib/loadDiscordObjects";
 import { CHANNEL_ALERT } from "#lib/loadDiscordObjects";
 

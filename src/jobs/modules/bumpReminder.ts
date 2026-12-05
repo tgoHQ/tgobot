@@ -1,5 +1,5 @@
-import { CHANNEL_BOTS } from "#lib/loadDiscordObjects";
 import type { CronJob } from "#jobs/index";
+import { CHANNEL_BOTS } from "#lib/loadDiscordObjects";
 
 export const bumpReminder: CronJob = {
 	// at midnight every 3 days

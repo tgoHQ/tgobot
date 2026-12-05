@@ -1,4 +1,5 @@
 import { ContainerBuilder, SeparatorSpacingSize } from "discord.js";
+
 import { removeTabs } from "#util/removeTabs";
 
 export function InfoSection({

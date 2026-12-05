@@ -1,5 +1,4 @@
 import { Listener } from "@sapphire/framework";
-
 import {
 	ContainerBuilder,
 	Events,
@@ -10,9 +9,10 @@ import {
 	type PartialUser,
 	type User,
 } from "discord.js";
+
+import { colors } from "#config/colors";
 import { env } from "#env";
 import { CHANNEL_LOG } from "#lib/loadDiscordObjects";
-import { colors } from "#config/colors";
 import { removeTabs } from "#util/removeTabs";
 
 /**

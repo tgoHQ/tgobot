@@ -9,10 +9,11 @@ import {
 	ThumbnailBuilder,
 } from "discord.js";
 import humanizeDuration from "humanize-duration";
+
 import { Emoji } from "#config/emoji";
 import { GUILD } from "#lib/loadDiscordObjects";
-import { UserNote } from "#lib/moderation/userNotes";
 import { getJoinAlertByUser } from "#lib/moderation/joinAlert";
+import { UserNote } from "#lib/moderation/userNotes";
 import { removeTabs } from "#util/removeTabs";
 
 export async function userInspectComponent(user: User) {

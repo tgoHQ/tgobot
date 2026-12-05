@@ -3,6 +3,7 @@ import {
 	InteractionHandlerTypes,
 } from "@sapphire/framework";
 import { MessageFlags, type ButtonInteraction } from "discord.js";
+
 import { buildMetUsersInfo } from "#lib/metUsers/metUsersInfo";
 
 export class MetUsersInfoButtonHandler extends InteractionHandler {

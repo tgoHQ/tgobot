@@ -1,13 +1,14 @@
 import { Listener } from "@sapphire/framework";
-import { env } from "#env";
 import {
 	Message,
 	ContainerBuilder,
 	TextDisplayBuilder,
 	MessageFlags,
 } from "discord.js";
-import { CHANNEL_LOG } from "#lib/loadDiscordObjects";
+
 import { colors } from "#config/colors";
+import { env } from "#env";
+import { CHANNEL_LOG } from "#lib/loadDiscordObjects";
 import { removeTabs } from "#util/removeTabs";
 
 export class MessageUpdateListener extends Listener {

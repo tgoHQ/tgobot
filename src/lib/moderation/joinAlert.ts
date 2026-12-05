@@ -1,7 +1,8 @@
-import { db } from "#db/drizzle";
-import { eq } from "drizzle-orm";
-import { joinAlerts } from "#db/schema";
 import { User } from "discord.js";
+import { eq } from "drizzle-orm";
+
+import { db } from "#db/drizzle";
+import { joinAlerts } from "#db/schema";
 
 export async function createJoinAlert(opts: {
 	targetUser: User;

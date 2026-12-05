@@ -1,7 +1,6 @@
-import { generateText, type ModelMessage, Output } from "ai";
-import { container } from "@sapphire/framework";
-import { removeTabs } from "#util/removeTabs";
 import { anthropic } from "@ai-sdk/anthropic";
+import { container } from "@sapphire/framework";
+import { generateText, type ModelMessage, Output } from "ai";
 import type { GuildTextBasedChannel, ForumChannel } from "discord.js";
 import type { ZodObject } from "zod";
 
@@ -19,6 +18,7 @@ import {
 	CHANNEL_WINTER_SPORTS,
 	CHANNEL_MEETUPS,
 } from "#lib/loadDiscordObjects";
+import { removeTabs } from "#util/removeTabs";
 
 export type ChatbotMessage = ModelMessage & {
 	role: "user" | "assistant";

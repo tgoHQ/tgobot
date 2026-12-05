@@ -1,5 +1,4 @@
 import { Listener } from "@sapphire/framework";
-
 import {
 	ContainerBuilder,
 	GuildMember,
@@ -8,13 +7,14 @@ import {
 	SectionBuilder,
 	ThumbnailBuilder,
 } from "discord.js";
+
+import { colors } from "#config/colors";
 import {
 	CHANNEL_LOG,
 	ROLE_LEAVING_ALERT_ID,
 	CHANNEL_ALERT,
 } from "#lib/loadDiscordObjects";
 import { removeTabs } from "#util/removeTabs";
-import { colors } from "#config/colors";
 
 export class GuildMemberRemoveListener extends Listener {
 	public async run(member: GuildMember) {

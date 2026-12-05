@@ -3,6 +3,7 @@ import {
 	InteractionHandlerTypes,
 } from "@sapphire/framework";
 import type { ButtonInteraction, ModalBuilder } from "discord.js";
+
 import {
 	buildCheckMetUsersModal,
 	buildRecordMetUserModal,

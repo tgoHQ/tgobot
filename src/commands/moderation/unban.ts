@@ -1,5 +1,6 @@
 import { Command } from "@sapphire/framework";
 import { PermissionFlagsBits } from "discord.js";
+
 import { unban } from "#lib/moderation/actions/users/unban";
 
 export class UnbanCommand extends Command {

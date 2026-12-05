@@ -1,7 +1,8 @@
 import { User } from "discord.js";
-import { GUILD } from "#lib/loadDiscordObjects";
-import { Emoji } from "#config/emoji";
 import humanizeDuration from "humanize-duration";
+
+import { Emoji } from "#config/emoji";
+import { GUILD } from "#lib/loadDiscordObjects";
 import { handleUserModAction } from "#lib/moderation/actions/users/index";
 
 /** mod action to timeout a user */

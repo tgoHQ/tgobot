@@ -1,5 +1,4 @@
 import { Command } from "@sapphire/framework";
-
 import {
 	ContainerBuilder,
 	MessageFlags,
@@ -10,8 +9,9 @@ import {
 	MediaGalleryItemBuilder,
 	AutocompleteInteraction,
 } from "discord.js";
-import { removeTabs } from "#util/removeTabs";
+
 import { colors } from "#config/colors";
+import { removeTabs } from "#util/removeTabs";
 
 const snippets: Snippet[] = [
 	{

@@ -1,4 +1,3 @@
-import { env } from "#env";
 import { container } from "@sapphire/framework";
 import {
 	type Channel,
@@ -6,6 +5,8 @@ import {
 	ChannelType,
 	type Role,
 } from "discord.js";
+
+import { env } from "#env";
 
 export const GUILD = async () =>
 	await container.client.guilds.fetch(env.GUILD_ID);

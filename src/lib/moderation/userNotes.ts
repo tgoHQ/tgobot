@@ -1,8 +1,9 @@
-import { db } from "#db/drizzle";
-import { eq } from "drizzle-orm";
-import { userNotes } from "#db/schema";
-import { User } from "discord.js";
 import { container } from "@sapphire/framework";
+import { User } from "discord.js";
+import { eq } from "drizzle-orm";
+
+import { db } from "#db/drizzle";
+import { userNotes } from "#db/schema";
 
 export class UserNote {
 	readonly id: number;

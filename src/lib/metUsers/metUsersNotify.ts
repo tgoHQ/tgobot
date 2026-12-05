@@ -4,9 +4,10 @@ import {
 	time,
 	TimestampStyles,
 } from "discord.js";
-import type { MetUser } from "#lib/metUsers/metUsers";
-import { CHANNEL_BOTS, CHANNEL_MOD_CHAT } from "#lib/loadDiscordObjects";
+
 import { colors } from "#config/colors";
+import { CHANNEL_BOTS, CHANNEL_MOD_CHAT } from "#lib/loadDiscordObjects";
+import type { MetUser } from "#lib/metUsers/metUsers";
 
 /** pings the member who was recorded as met, in the bots channel */
 export async function sendMetUserPing(metUser: MetUser) {

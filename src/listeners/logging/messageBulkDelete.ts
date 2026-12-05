@@ -1,5 +1,4 @@
 import { Listener } from "@sapphire/framework";
-
 import {
 	type Collection,
 	ContainerBuilder,
@@ -10,8 +9,9 @@ import {
 	TextDisplayBuilder,
 	Events,
 } from "discord.js";
-import { CHANNEL_LOG, GUILD } from "#lib/loadDiscordObjects";
+
 import { colors } from "#config/colors";
+import { CHANNEL_LOG, GUILD } from "#lib/loadDiscordObjects";
 import { removeTabs } from "#util/removeTabs";
 
 export class BulkDeleteListener extends Listener {

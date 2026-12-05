@@ -1,8 +1,9 @@
-import { timeout } from "#lib/moderation/actions/users/timeout";
+import type { User } from "discord.js";
+
 import { ban } from "#lib/moderation/actions/users/ban";
+import { timeout } from "#lib/moderation/actions/users/timeout";
 import { warn } from "#lib/moderation/actions/users/warn";
 import { getDuration } from "#util/getDuration";
-import type { User } from "discord.js";
 
 export const InfractionTypes: InfractionType[] = [
 	{

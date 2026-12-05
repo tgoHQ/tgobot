@@ -1,5 +1,6 @@
 import { Events, Listener } from "@sapphire/framework";
 import { Message } from "discord.js";
+
 import { ROLE_ATTACHMENTS, GUILD } from "#lib/loadDiscordObjects";
 import { ban } from "#lib/moderation/actions/users/ban";
 

@@ -1,10 +1,10 @@
 import { Events, Listener } from "@sapphire/framework";
+import { ThreadChannel } from "discord.js";
 
 import { CHANNEL_PHOTOS, CHANNEL_TRIP_REPORTS } from "#lib/loadDiscordObjects";
 import { getDuration } from "#util/getDuration";
-import { ThreadChannel } from "discord.js";
-import { sleep } from "#util/sleep";
 import { removeTabs } from "#util/removeTabs";
+import { sleep } from "#util/sleep";
 
 export class ReadyListener extends Listener {
 	public constructor(

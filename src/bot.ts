@@ -4,7 +4,6 @@ import {
 	SapphireClient,
 } from "@sapphire/framework";
 import "@sapphire/plugin-hmr/register";
-
 import { GatewayIntentBits, Partials } from "discord.js";
 
 import { env } from "#env";

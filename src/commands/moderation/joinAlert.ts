@@ -1,12 +1,13 @@
 import { Command } from "@sapphire/framework";
 import { PermissionFlagsBits } from "discord.js";
+
+import { Emoji } from "#config/emoji";
 import {
 	createJoinAlert,
 	deleteJoinAlert,
 	getAllJoinAlerts,
 	getJoinAlertByUser,
 } from "#lib/moderation/joinAlert";
-import { Emoji } from "#config/emoji";
 
 export class JoinAlertCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {

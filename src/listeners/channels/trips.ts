@@ -5,10 +5,11 @@ import {
 	TextDisplayBuilder,
 	ThreadChannel,
 } from "discord.js";
-import { CHANNEL_TRIP_REPORTS } from "#lib/loadDiscordObjects";
-import { sleep } from "#util/sleep";
-import { removeTabs } from "#util/removeTabs";
+
 import { colors } from "#config/colors";
+import { CHANNEL_TRIP_REPORTS } from "#lib/loadDiscordObjects";
+import { removeTabs } from "#util/removeTabs";
+import { sleep } from "#util/sleep";
 
 export class MeetupsAutoMessageListener extends Listener {
 	public constructor(

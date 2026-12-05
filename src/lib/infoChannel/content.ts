@@ -1,14 +1,13 @@
+import { InfoSection } from "#/lib/infoChannel/InfoSection";
 import { colors } from "#config/colors";
-import { MODERATION_POLICY_URL, SERVER_INVITE_URL } from "#config/links";
 import { Emoji } from "#config/emoji";
+import { MODERATION_POLICY_URL, SERVER_INVITE_URL } from "#config/links";
 import {
 	ROLE_BOOSTER_COSMETIC,
 	ROLE_EXPERT,
 	ROLE_MODERATOR_BASE,
 	ROLE_PATRON_COSMETIC,
 } from "#lib/loadDiscordObjects";
-
-import { InfoSection } from "#/lib/infoChannel/InfoSection";
 
 /** the info channel contents, one container per message */
 export async function getInfoChannelContent() {

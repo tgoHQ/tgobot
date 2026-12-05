@@ -7,6 +7,8 @@ import {
 	TextDisplayBuilder,
 	ThumbnailBuilder,
 } from "discord.js";
+
+import { colors } from "#config/colors";
 import {
 	CHANNEL_TOWN_HALL,
 	CHANNEL_ALERT,
@@ -15,7 +17,6 @@ import {
 	CHANNEL_BOTS,
 } from "#lib/loadDiscordObjects";
 import { removeTabs } from "#util/removeTabs";
-import { colors } from "#config/colors";
 
 export class ReadyListener extends Listener {
 	public constructor(

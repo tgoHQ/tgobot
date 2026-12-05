@@ -1,5 +1,4 @@
 import { Listener } from "@sapphire/framework";
-
 import {
 	ContainerBuilder,
 	GuildMember,
@@ -9,8 +8,9 @@ import {
 	ThumbnailBuilder,
 } from "discord.js";
 import humanizeDuration from "humanize-duration";
-import { CHANNEL_LOG } from "#lib/loadDiscordObjects";
+
 import { colors } from "#config/colors";
+import { CHANNEL_LOG } from "#lib/loadDiscordObjects";
 import { removeTabs } from "#util/removeTabs";
 
 export class GuildMemberAddListener extends Listener {

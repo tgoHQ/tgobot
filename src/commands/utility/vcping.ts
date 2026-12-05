@@ -1,9 +1,9 @@
 import { Command } from "@sapphire/framework";
-
 import { ChannelType } from "discord.js";
-import { ROLE_VCPING } from "#lib/loadDiscordObjects";
-import { Emoji } from "#config/emoji";
 import humanizeDuration from "humanize-duration";
+
+import { Emoji } from "#config/emoji";
+import { ROLE_VCPING } from "#lib/loadDiscordObjects";
 import { getDuration } from "#util/getDuration";
 
 const MIN_CONNECTED_USERS = 3;

@@ -1,4 +1,5 @@
 import { Command } from "@sapphire/framework";
+
 import {
 	buildCheckMetUsersModal,
 	buildRecordMetUserModal,

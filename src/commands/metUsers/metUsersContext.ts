@@ -1,5 +1,6 @@
 import { Command } from "@sapphire/framework";
 import { ApplicationCommandType, MessageFlags } from "discord.js";
+
 import { buildMetUsersList } from "#lib/metUsers/metUsersList";
 
 export class MetUsersContextCommand extends Command {

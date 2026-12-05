@@ -1,9 +1,13 @@
 {
 	"name": "tgobot",
-	"main": "dist/bot.js",
-	"source": "src/bot.ts",
+	"private": true,
 	"repository": "https://github.com/tgoHQ/tgobot",
-	"packageManager": "pnpm@10.24.0",
+	"source": "src/bot.ts",
+	"type": "module",
+	"main": "dist/bot.js",
+	"imports": {
+		"#*": "./dist/*.js"
+	},
 	"scripts": {
 		"build": "rm -rf dist && tsc",
 		"watch": "tsc --watch --preserveWatchOutput",
@@ -40,14 +44,11 @@
 		"dotenv": "^18.0.10",
 		"drizzle-kit": "^0.31.11",
 		"knip": "^6.52.0",
-		"oxfmt": "^0.81.0",
+		"oxfmt": "0.81.0",
 		"typescript": "^7.0.2"
-	},
-	"type": "module",
-	"imports": {
-		"#*": "./dist/*.js"
 	},
 	"engines": {
 		"node": "26.x"
-	}
+	},
+	"packageManager": "pnpm@10.24.0"
 }

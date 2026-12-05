@@ -1,6 +1,7 @@
 import type { User } from "discord.js";
-import { GUILD } from "#lib/loadDiscordObjects";
+
 import { Emoji } from "#config/emoji";
+import { GUILD } from "#lib/loadDiscordObjects";
 import { handleUserModAction } from "#lib/moderation/actions/users/index";
 
 /** mod action to kick a user */

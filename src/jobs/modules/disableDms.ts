@@ -1,6 +1,6 @@
-import { getDuration } from "#util/getDuration";
-import { GUILD } from "#lib/loadDiscordObjects";
 import type { CronJob } from "#jobs/index";
+import { GUILD } from "#lib/loadDiscordObjects";
+import { getDuration } from "#util/getDuration";
 
 export const disableDms: CronJob = {
 	// run every 12 hours at midnight and noon

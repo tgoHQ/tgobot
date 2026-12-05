@@ -1,5 +1,6 @@
 import { Command } from "@sapphire/framework";
 import { AutocompleteInteraction, PermissionFlagsBits } from "discord.js";
+
 import { createInfraction } from "#lib/moderation/infractions/createInfraction";
 import { InfractionTypes } from "#lib/moderation/infractions/infractionTypes";
 

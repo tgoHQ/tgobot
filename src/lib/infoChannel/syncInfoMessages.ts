@@ -4,8 +4,9 @@ import {
 	ContainerComponent,
 	MessageFlags,
 } from "discord.js";
-import { CHANNEL_INFO } from "#lib/loadDiscordObjects";
+
 import { getInfoChannelContent } from "#lib/infoChannel/content";
+import { CHANNEL_INFO } from "#lib/loadDiscordObjects";
 
 /** the text and accent colors of the containers, as a string for comparison */
 function contentSignature(containers: APIContainerComponent[]) {

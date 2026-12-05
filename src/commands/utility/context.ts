@@ -1,10 +1,9 @@
 import { Command } from "@sapphire/framework";
-
 import { ApplicationCommandType } from "discord.js";
-import { removeTabs } from "#util/removeTabs";
 import { z } from "zod";
 
 import { chatbot } from "#lib/llm/chatbot";
+import { removeTabs } from "#util/removeTabs";
 
 const responseSchema = z.object({
 	sentence: z.string(),

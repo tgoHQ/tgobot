@@ -1,8 +1,9 @@
 import { ContainerBuilder } from "discord.js";
+
 import { colors } from "#config/colors";
-import { removeTabs } from "#util/removeTabs";
-import { irlCommandMention } from "#lib/metUsers/metUsersCommand";
 import { CHANNEL_BOTS } from "#lib/loadDiscordObjects";
+import { irlCommandMention } from "#lib/metUsers/metUsersCommand";
+import { removeTabs } from "#util/removeTabs";
 
 /** message component explaining the Met IRL system */
 export async function buildMetUsersInfo() {

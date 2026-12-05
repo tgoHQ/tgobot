@@ -6,11 +6,12 @@ import {
 	MessageFlags,
 	ThreadChannel,
 } from "discord.js";
-import { CHANNEL_MEETUPS } from "#lib/loadDiscordObjects";
-import { sleep } from "#util/sleep";
-import { removeTabs } from "#util/removeTabs";
-import { buildMetUsersList } from "#lib/metUsers/metUsersList";
+
 import { colors } from "#config/colors";
+import { CHANNEL_MEETUPS } from "#lib/loadDiscordObjects";
+import { buildMetUsersList } from "#lib/metUsers/metUsersList";
+import { removeTabs } from "#util/removeTabs";
+import { sleep } from "#util/sleep";
 
 export class MeetupsAutoMessageListener extends Listener {
 	public constructor(

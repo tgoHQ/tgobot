@@ -1,9 +1,9 @@
 import { Events, Listener } from "@sapphire/framework";
-
-import { Message } from "discord.js";
-import { chatbot, type ChatbotMessage } from "#lib/llm/chatbot";
-import { env } from "#env";
 import type { FilePart } from "ai";
+import { Message } from "discord.js";
+
+import { env } from "#env";
+import { chatbot, type ChatbotMessage } from "#lib/llm/chatbot";
 
 export class SteveAiMessageListener extends Listener {
 	public constructor(

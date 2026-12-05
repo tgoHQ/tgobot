@@ -1,12 +1,12 @@
+import type { AnyThreadChannel } from "discord.js";
+
+import type { CronJob } from "#jobs/index";
 import {
 	CHANNEL_PHOTOS,
 	CHANNEL_TOWN_HALL,
 	TAG_PHOTO_OF_THE_WEEK,
 } from "#lib/loadDiscordObjects";
 import { getDuration } from "#util/getDuration";
-import type { CronJob } from "#jobs/index";
-
-import type { AnyThreadChannel } from "discord.js";
 
 export const photoOfWeekJob: CronJob = {
 	// run every Friday at 5pm ET

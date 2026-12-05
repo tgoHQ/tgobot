@@ -1,4 +1,5 @@
 import { User, inlineCode } from "discord.js";
+
 import { Emoji } from "#config/emoji";
 import type { InfractionType } from "#lib/moderation/infractions/infractionTypes";
 

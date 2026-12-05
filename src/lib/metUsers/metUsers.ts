@@ -1,7 +1,8 @@
-import { db } from "#db/drizzle";
-import { desc, eq, or } from "drizzle-orm";
-import { metUsers } from "#db/schema";
 import type { User } from "discord.js";
+import { desc, eq, or } from "drizzle-orm";
+
+import { db } from "#db/drizzle";
+import { metUsers } from "#db/schema";
 
 export type MetUser = typeof metUsers.$inferSelect;
 

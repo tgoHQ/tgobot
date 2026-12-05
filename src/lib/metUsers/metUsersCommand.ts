@@ -1,4 +1,5 @@
 import { chatInputApplicationCommandMention } from "discord.js";
+
 import { GUILD } from "#lib/loadDiscordObjects";
 
 /** clickable mention of an /irl subcommand */

@@ -1,10 +1,10 @@
 import { Command } from "@sapphire/framework";
-
 import {
 	ApplicationCommandType,
 	PermissionFlagsBits,
 	MessageFlags,
 } from "discord.js";
+
 import { userInspectComponent } from "#lib/moderation/inspect";
 
 export class UserInspectContextCommand extends Command {

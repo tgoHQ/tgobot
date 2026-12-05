@@ -1,8 +1,9 @@
 import type { User } from "discord.js";
-import { GUILD } from "#lib/loadDiscordObjects";
+
 import { Emoji } from "#config/emoji";
-import { getDuration } from "#util/getDuration";
+import { GUILD } from "#lib/loadDiscordObjects";
 import { handleUserModAction } from "#lib/moderation/actions/users/index";
+import { getDuration } from "#util/getDuration";
 
 /** mod action to ban a user */
 export async function ban({

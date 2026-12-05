@@ -1,5 +1,4 @@
 import { Command } from "@sapphire/framework";
-
 import { ApplicationCommandType, MessageFlags } from "discord.js";
 
 export class LookupCommand extends Command {

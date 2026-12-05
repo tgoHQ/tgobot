@@ -1,14 +1,3 @@
-import { Command } from "@sapphire/framework";
-
-import {
-	MessageFlags,
-	ContainerBuilder,
-	TextDisplayBuilder,
-	SeparatorBuilder,
-	SeparatorSpacingSize,
-} from "discord.js";
-import { colors } from "#config/colors";
-
 import {
 	YosemiteDecimal,
 	UIAA,
@@ -23,6 +12,16 @@ import {
 	WI,
 	Aid,
 } from "@openbeta/sandbag";
+import { Command } from "@sapphire/framework";
+import {
+	MessageFlags,
+	ContainerBuilder,
+	TextDisplayBuilder,
+	SeparatorBuilder,
+	SeparatorSpacingSize,
+} from "discord.js";
+
+import { colors } from "#config/colors";
 
 // todo sandbag doesn't export an array of all the scales - make a PR to fix this
 export const gradeScales = [

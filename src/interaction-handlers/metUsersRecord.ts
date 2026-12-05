@@ -3,6 +3,8 @@ import {
 	InteractionHandlerTypes,
 } from "@sapphire/framework";
 import { MessageFlags, type ModalSubmitInteraction } from "discord.js";
+
+import { Emoji } from "#config/emoji";
 import {
 	createMetUser,
 	getMetUsers,
@@ -12,7 +14,6 @@ import {
 	sendMetUserModMessage,
 	sendMetUserPing,
 } from "#lib/metUsers/metUsersNotify";
-import { Emoji } from "#config/emoji";
 
 export class MetUsersRecordModalHandler extends InteractionHandler {
 	public constructor(

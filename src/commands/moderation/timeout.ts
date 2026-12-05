@@ -1,7 +1,7 @@
 import { Command } from "@sapphire/framework";
-
 import { PermissionFlagsBits } from "discord.js";
 import parseDuration from "parse-duration";
+
 import { timeout } from "#lib/moderation/actions/users/timeout";
 import { getDuration } from "#util/getDuration";
 

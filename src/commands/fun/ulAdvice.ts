@@ -1,4 +1,5 @@
 import { Command } from "@sapphire/framework";
+
 import { chatbot } from "#lib/llm/chatbot";
 import { removeTabs } from "#util/removeTabs";
 

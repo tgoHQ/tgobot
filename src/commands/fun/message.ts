@@ -1,7 +1,7 @@
 import { Command } from "@sapphire/framework";
-import { sleep } from "#util/sleep";
-
 import { PermissionFlagsBits } from "discord.js";
+
+import { sleep } from "#util/sleep";
 
 export class MessageCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {
