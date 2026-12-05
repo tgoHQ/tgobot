@@ -43,19 +43,16 @@ Commands are registered only in the guild set by `GUILD_ID`, and are bulk-overwr
 
 ## Scripts
 
-| Command             | Description                                       |
-| ------------------- | ------------------------------------------------- |
-| `pnpm dev`          | Build then start                                  |
-| `pnpm build`        | Compile TypeScript to `dist/`                     |
-| `pnpm start`        | Run the compiled bot (`node .`)                   |
-| `pnpm types`        | Typecheck without emitting                        |
-| `pnpm format`       | Format with Oxfmt                                 |
-| `pnpm format:check` | Check formatting                                  |
-| `pnpm check`        | `format` + `types`                                |
-| `pnpm knip`         | Report unused code/dependencies                   |
-| `pnpm db`           | Drizzle Kit CLI (e.g. `pnpm db push`, `generate`) |
+| Command      | Description                                       |
+| ------------ | ------------------------------------------------- |
+| `pnpm dev`   | Build then start                                  |
+| `pnpm build` | Compile TypeScript to `dist/`                     |
+| `pnpm start` | Run the compiled bot (`node .`)                   |
+| `pnpm check` | Check formatting, types, and unused code          |
+| `pnpm fix`   | Format with Oxfmt                                 |
+| `pnpm db`    | Drizzle Kit CLI (e.g. `pnpm db push`, `generate`) |
 
-CI runs `format:check`, `types`, `build`, and `knip` on every push and pull request.
+CI runs `pnpm check` on every push to `main` and every pull request.
 
 ## Project structure
 

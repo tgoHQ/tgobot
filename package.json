@@ -9,12 +9,12 @@
 		"watch": "tsc --watch --preserveWatchOutput",
 		"start": "node .",
 		"dev": "pnpm build && concurrently -k -n tsc,bot -c blue,green \"npm:watch\" \"npm:start\"",
-		"check": "pnpm format && pnpm types && pnpm knip",
-		"types": "tsc --noEmit",
-		"format": "oxfmt",
-		"format:check": "oxfmt --check",
 		"db": "drizzle-kit",
-		"knip": "knip --treat-config-hints-as-errors"
+		"check": "pnpm run /^check:/",
+		"check:format": "oxfmt --check",
+		"check:types": "tsc --noEmit",
+		"check:knip": "knip --treat-config-hints-as-errors",
+		"fix": "oxfmt"
 	},
 	"dependencies": {
 		"@ai-sdk/anthropic": "^4.0.90",
@@ -46,5 +46,8 @@
 	"type": "module",
 	"imports": {
 		"#*": "./dist/*.js"
+	},
+	"engines": {
+		"node": "26.x"
 	}
 }

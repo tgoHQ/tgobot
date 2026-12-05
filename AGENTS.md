@@ -11,13 +11,11 @@ This file provides guidance to coding agents when working with code in this repo
 - `pnpm dev` — build then run (`build` + `start`)
 - `pnpm build` — `rm -rf dist && tsc` (compiles `src/` to `dist/`)
 - `pnpm start` — `node .` (runs `dist/bot.js`)
-- `pnpm types` — `tsc --noEmit` typecheck
-- `pnpm format` / `pnpm format:check` — Oxfmt write / check
-- `pnpm check` — `format` + `types`
-- `pnpm knip` — unused-code check (treats config hints as errors)
+- `pnpm check` — runs every `check:*` script: `check:format` (Oxfmt), `check:types` (`tsc --noEmit`), `check:knip` (unused code, treats config hints as errors)
+- `pnpm fix` — format with Oxfmt
 - `pnpm db` — Drizzle Kit CLI (e.g. `pnpm db push`, `pnpm db generate`)
 
-CI (`.github/workflows/ci.yml`) runs, in order: `format:check`, `types`, `build`, `knip`. Match this before pushing. There is no test suite.
+CI (`.github/workflows/check.yml`) runs `pnpm check`. Run it before pushing. There is no test suite.
 
 Package manager is **pnpm** (`pnpm@10.24.0`). Node uses `nodenext` module resolution, so **all relative imports must include the `.js` extension** even though the source files are `.ts` (e.g. `import { env } from "./env.js"`).
 
