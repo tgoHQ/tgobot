@@ -45,6 +45,6 @@ export class MessageCommand extends Command {
 
 		const message = await interaction.channel.send(content);
 
-		return await interaction.editReply({ content: message.url });
+		return interaction.editReply({ content: message.url });
 	}
 }

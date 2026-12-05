@@ -18,7 +18,8 @@
 		"check:format": "oxfmt --check",
 		"check:types": "tsc --noEmit",
 		"check:knip": "knip --treat-config-hints-as-errors",
-		"fix": "oxfmt"
+		"check:lint": "oxlint",
+		"fix": "oxlint --fix; oxfmt"
 	},
 	"dependencies": {
 		"@ai-sdk/anthropic": "^4.0.115",
@@ -46,6 +47,8 @@
 		"drizzle-kit": "^0.31.11",
 		"knip": "^6.52.0",
 		"oxfmt": "0.81.0",
+		"oxlint": "^1.96.0",
+		"oxlint-tsgolint": "^7.0.2009",
 		"typescript": "^7.0.2"
 	},
 	"engines": {

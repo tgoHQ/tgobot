@@ -10,7 +10,7 @@ export const InfractionTypes: InfractionType[] = [
 		group: "NSFW Content",
 		title: "4d",
 		execute: async ({ targetUser, author, reason }) => {
-			return await timeout({
+			return timeout({
 				targetUser,
 				reason,
 				author,
@@ -22,7 +22,7 @@ export const InfractionTypes: InfractionType[] = [
 		group: "NSFW Content",
 		title: "Bad-Faith",
 		execute: async ({ targetUser, author, reason }) => {
-			return await ban({
+			return ban({
 				targetUser,
 				reason,
 				author,
@@ -34,7 +34,7 @@ export const InfractionTypes: InfractionType[] = [
 		group: "Personal Attacks",
 		title: "3d",
 		execute: async ({ targetUser, author, reason }) => {
-			return await timeout({
+			return timeout({
 				targetUser,
 				reason,
 				author,
@@ -46,7 +46,7 @@ export const InfractionTypes: InfractionType[] = [
 		group: "Personal Attacks",
 		title: "Bad-Faith",
 		execute: async ({ targetUser, author, reason }) => {
-			return await ban({
+			return ban({
 				targetUser,
 				reason,
 				author,
@@ -58,7 +58,7 @@ export const InfractionTypes: InfractionType[] = [
 		group: "Bigotry",
 		title: "12h",
 		execute: async ({ targetUser, author, reason }) => {
-			return await timeout({
+			return timeout({
 				targetUser,
 				reason,
 				author,
@@ -70,7 +70,7 @@ export const InfractionTypes: InfractionType[] = [
 		group: "Bigotry",
 		title: "4d",
 		execute: async ({ targetUser, author, reason }) => {
-			return await timeout({
+			return timeout({
 				targetUser,
 				reason,
 				author,
@@ -82,7 +82,7 @@ export const InfractionTypes: InfractionType[] = [
 		group: "Bigotry",
 		title: "Bad-Faith",
 		execute: async ({ targetUser, author, reason }) => {
-			return await ban({
+			return ban({
 				targetUser,
 				reason,
 				author,
@@ -94,7 +94,7 @@ export const InfractionTypes: InfractionType[] = [
 		group: "Anti-LNT Practices",
 		title: "12h",
 		execute: async ({ targetUser, author, reason }) => {
-			return await timeout({
+			return timeout({
 				targetUser,
 				reason,
 				author,
@@ -106,7 +106,7 @@ export const InfractionTypes: InfractionType[] = [
 		group: "Anti-LNT Practices",
 		title: "Bad-Faith",
 		execute: async ({ targetUser, author, reason }) => {
-			return await ban({
+			return ban({
 				targetUser,
 				reason,
 				author,
@@ -118,7 +118,7 @@ export const InfractionTypes: InfractionType[] = [
 		group: "Trolling/Shitposting",
 		title: "12h",
 		execute: async ({ targetUser, author, reason }) => {
-			return await timeout({
+			return timeout({
 				targetUser,
 				reason,
 				author,
@@ -130,7 +130,7 @@ export const InfractionTypes: InfractionType[] = [
 		group: "Trolling/Shitposting",
 		title: "Bad-Faith",
 		execute: async ({ targetUser, author, reason }) => {
-			return await ban({
+			return ban({
 				targetUser,
 				reason,
 				author,
@@ -142,7 +142,7 @@ export const InfractionTypes: InfractionType[] = [
 		group: "Political/Controversial Topics",
 		title: "12h",
 		execute: async ({ targetUser, author, reason }) => {
-			return await timeout({
+			return timeout({
 				targetUser,
 				reason,
 				author,
@@ -154,7 +154,7 @@ export const InfractionTypes: InfractionType[] = [
 		group: "Political/Controversial Topics",
 		title: "Bad-Faith",
 		execute: async ({ targetUser, author, reason }) => {
-			return await ban({
+			return ban({
 				targetUser,
 				reason,
 				author,
@@ -166,7 +166,7 @@ export const InfractionTypes: InfractionType[] = [
 		group: "Soliciting",
 		title: "Warning",
 		execute: async ({ targetUser, author, reason }) => {
-			return await warn({
+			return warn({
 				targetUser,
 				author,
 				reason,
@@ -177,7 +177,7 @@ export const InfractionTypes: InfractionType[] = [
 		group: "Soliciting",
 		title: "Bad-Faith",
 		execute: async ({ targetUser, author, reason }) => {
-			return await ban({
+			return ban({
 				targetUser,
 				reason,
 				author,

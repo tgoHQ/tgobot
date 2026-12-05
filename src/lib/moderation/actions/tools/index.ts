@@ -24,5 +24,5 @@ export async function handleToolModAction({
 }
 
 async function postEmbed(embed: EmbedBuilder) {
-	return await (await CHANNEL_MODLOG()).send({ embeds: [embed] });
+	return (await CHANNEL_MODLOG()).send({ embeds: [embed] });
 }

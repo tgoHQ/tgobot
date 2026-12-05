@@ -8,8 +8,9 @@ import {
 
 import { env } from "#env";
 
-export const GUILD = async () =>
-	await container.client.guilds.fetch(env.GUILD_ID);
+export async function GUILD() {
+	return container.client.guilds.fetch(env.GUILD_ID);
+}
 
 // ROLES //
 async function fetchRole(id: string) {
@@ -19,30 +20,48 @@ async function fetchRole(id: string) {
 	}
 	return role as Promise<Role>;
 }
-export const ROLE_BOT = async () => await fetchRole(env.ROLE_BOT_ID);
-export const ROLE_VCPING = async () => await fetchRole(env.ROLE_VCPING_ID);
-export const ROLE_INTRODUCED = async () =>
-	await fetchRole(env.ROLE_INTRODUCED_ID);
-export const ROLE_BOOSTER_BASE = async () =>
-	await fetchRole(env.ROLE_BOOSTER_BASE_ID);
-export const ROLE_BOOSTER_COSMETIC = async () =>
-	await fetchRole(env.ROLE_BOOSTER_COSMETIC_ID);
-export const ROLE_PATRON_BASE = async () =>
-	await fetchRole(env.ROLE_PATRON_BASE_ID);
-export const ROLE_PATRON_COSMETIC = async () =>
-	await fetchRole(env.ROLE_PATRON_COSMETIC_ID);
-export const ROLE_LEAVING_ALERT_ID = async () =>
-	await fetchRole(env.ROLE_LEAVING_ALERT_ID);
-export const ROLE_HONEYPOT_ID = async () =>
-	await fetchRole(env.ROLE_HONEYPOT_ID);
-export const ROLE_ATTACHMENTS = async () =>
-	await fetchRole(env.ROLE_ATTACHMENTS_ID);
-export const ROLE_PERKS = async () => await fetchRole(env.ROLE_PERKS_ID);
-export const ROLE_EXPERT = async () => await fetchRole(env.ROLE_EXPERT_ID);
-export const ROLE_MODERATOR_BASE = async () =>
-	await fetchRole(env.ROLE_MODERATOR_BASE_ID);
-export const ROLE_MODERATOR_COSMETIC = async () =>
-	await fetchRole(env.ROLE_MODERATOR_COSMETIC_ID);
+export async function ROLE_BOT() {
+	return fetchRole(env.ROLE_BOT_ID);
+}
+export async function ROLE_VCPING() {
+	return fetchRole(env.ROLE_VCPING_ID);
+}
+export async function ROLE_INTRODUCED() {
+	return fetchRole(env.ROLE_INTRODUCED_ID);
+}
+export async function ROLE_BOOSTER_BASE() {
+	return fetchRole(env.ROLE_BOOSTER_BASE_ID);
+}
+export async function ROLE_BOOSTER_COSMETIC() {
+	return fetchRole(env.ROLE_BOOSTER_COSMETIC_ID);
+}
+export async function ROLE_PATRON_BASE() {
+	return fetchRole(env.ROLE_PATRON_BASE_ID);
+}
+export async function ROLE_PATRON_COSMETIC() {
+	return fetchRole(env.ROLE_PATRON_COSMETIC_ID);
+}
+export async function ROLE_LEAVING_ALERT_ID() {
+	return fetchRole(env.ROLE_LEAVING_ALERT_ID);
+}
+export async function ROLE_HONEYPOT_ID() {
+	return fetchRole(env.ROLE_HONEYPOT_ID);
+}
+export async function ROLE_ATTACHMENTS() {
+	return fetchRole(env.ROLE_ATTACHMENTS_ID);
+}
+export async function ROLE_PERKS() {
+	return fetchRole(env.ROLE_PERKS_ID);
+}
+export async function ROLE_EXPERT() {
+	return fetchRole(env.ROLE_EXPERT_ID);
+}
+export async function ROLE_MODERATOR_BASE() {
+	return fetchRole(env.ROLE_MODERATOR_BASE_ID);
+}
+export async function ROLE_MODERATOR_COSMETIC() {
+	return fetchRole(env.ROLE_MODERATOR_COSMETIC_ID);
+}
 
 // CHANNELS //
 async function fetchChannel<T extends ChannelType>(
@@ -56,48 +75,67 @@ async function fetchChannel<T extends ChannelType>(
 	return channel as Channel & { type: T };
 }
 
-export const CHANNEL_INTRODUCTIONS = async () =>
-	await fetchChannel<ChannelType.GuildText>(
+export async function CHANNEL_INTRODUCTIONS() {
+	return fetchChannel<ChannelType.GuildText>(
 		env.CHANNEL_INTRODUCTIONS_ID,
 		ChannelType.GuildText,
 	);
-export const CHANNEL_ALERT = async () =>
-	await fetchChannel(env.CHANNEL_ALERT_ID, ChannelType.GuildText);
-export const CHANNEL_LOG = async () =>
-	await fetchChannel(env.CHANNEL_LOG_ID, ChannelType.GuildText);
-export const CHANNEL_MODLOG = async () =>
-	await fetchChannel(env.CHANNEL_MODLOG_ID, ChannelType.GuildAnnouncement);
-export const CHANNEL_MOD_CHAT = async () =>
-	await fetchChannel(env.CHANNEL_MOD_CHAT_ID, ChannelType.GuildText);
-export const CHANNEL_INFO = async () =>
-	await fetchChannel(env.CHANNEL_INFO_ID, ChannelType.GuildText);
-export const CHANNEL_MEETUPS = async () =>
-	await fetchChannel(env.CHANNEL_MEETUPS_ID, ChannelType.GuildForum);
-export const CHANNEL_PHOTOS = async () =>
-	await fetchChannel(env.CHANNEL_PHOTOS_ID, ChannelType.GuildForum);
-export const CHANNEL_NATURE = async () =>
-	await fetchChannel(env.CHANNEL_NATURE_ID, ChannelType.GuildText);
-export const CHANNEL_TRIP_REPORTS = async () =>
-	await fetchChannel(env.CHANNEL_TRIP_REPORTS_ID, ChannelType.GuildForum);
-export const CHANNEL_TOWN_HALL = async () =>
-	await fetchChannel(env.CHANNEL_TOWN_HALL_ID, ChannelType.GuildAnnouncement);
-export const CHANNEL_BOTS = async () =>
-	await fetchChannel(env.CHANNEL_BOTS_ID, ChannelType.GuildText);
+}
+export async function CHANNEL_ALERT() {
+	return fetchChannel(env.CHANNEL_ALERT_ID, ChannelType.GuildText);
+}
+export async function CHANNEL_LOG() {
+	return fetchChannel(env.CHANNEL_LOG_ID, ChannelType.GuildText);
+}
+export async function CHANNEL_MODLOG() {
+	return fetchChannel(env.CHANNEL_MODLOG_ID, ChannelType.GuildAnnouncement);
+}
+export async function CHANNEL_MOD_CHAT() {
+	return fetchChannel(env.CHANNEL_MOD_CHAT_ID, ChannelType.GuildText);
+}
+export async function CHANNEL_INFO() {
+	return fetchChannel(env.CHANNEL_INFO_ID, ChannelType.GuildText);
+}
+export async function CHANNEL_MEETUPS() {
+	return fetchChannel(env.CHANNEL_MEETUPS_ID, ChannelType.GuildForum);
+}
+export async function CHANNEL_PHOTOS() {
+	return fetchChannel(env.CHANNEL_PHOTOS_ID, ChannelType.GuildForum);
+}
+export async function CHANNEL_NATURE() {
+	return fetchChannel(env.CHANNEL_NATURE_ID, ChannelType.GuildText);
+}
+export async function CHANNEL_TRIP_REPORTS() {
+	return fetchChannel(env.CHANNEL_TRIP_REPORTS_ID, ChannelType.GuildForum);
+}
+export async function CHANNEL_TOWN_HALL() {
+	return fetchChannel(env.CHANNEL_TOWN_HALL_ID, ChannelType.GuildAnnouncement);
+}
+export async function CHANNEL_BOTS() {
+	return fetchChannel(env.CHANNEL_BOTS_ID, ChannelType.GuildText);
+}
 
-export const CHANNEL_CAMPING = async () =>
-	await fetchChannel(env.CHANNEL_CAMPING_ID, ChannelType.GuildText);
-export const CHANNEL_HIKING = async () =>
-	await fetchChannel(env.CHANNEL_HIKING_ID, ChannelType.GuildText);
-export const CHANNEL_ON_THE_WATER = async () =>
-	await fetchChannel(env.CHANNEL_ON_THE_WATER_ID, ChannelType.GuildText);
-export const CHANNEL_WINTER_SPORTS = async () =>
-	await fetchChannel(env.CHANNEL_WINTER_SPORTS_ID, ChannelType.GuildText);
-export const CHANNEL_CLIMBING = async () =>
-	await fetchChannel(env.CHANNEL_CLIMBING_ID, ChannelType.GuildText);
-export const CHANNEL_BIKING = async () =>
-	await fetchChannel(env.CHANNEL_BIKING_ID, ChannelType.GuildText);
-export const CHANNEL_ALPINE = async () =>
-	await fetchChannel(env.CHANNEL_ALPINE_ID, ChannelType.GuildText);
+export async function CHANNEL_CAMPING() {
+	return fetchChannel(env.CHANNEL_CAMPING_ID, ChannelType.GuildText);
+}
+export async function CHANNEL_HIKING() {
+	return fetchChannel(env.CHANNEL_HIKING_ID, ChannelType.GuildText);
+}
+export async function CHANNEL_ON_THE_WATER() {
+	return fetchChannel(env.CHANNEL_ON_THE_WATER_ID, ChannelType.GuildText);
+}
+export async function CHANNEL_WINTER_SPORTS() {
+	return fetchChannel(env.CHANNEL_WINTER_SPORTS_ID, ChannelType.GuildText);
+}
+export async function CHANNEL_CLIMBING() {
+	return fetchChannel(env.CHANNEL_CLIMBING_ID, ChannelType.GuildText);
+}
+export async function CHANNEL_BIKING() {
+	return fetchChannel(env.CHANNEL_BIKING_ID, ChannelType.GuildText);
+}
+export async function CHANNEL_ALPINE() {
+	return fetchChannel(env.CHANNEL_ALPINE_ID, ChannelType.GuildText);
+}
 
 // FORUM CHANNEL TAGS //
 async function fetchTag(channel: ForumChannel, id: string) {
@@ -107,5 +145,6 @@ async function fetchTag(channel: ForumChannel, id: string) {
 
 	return tag;
 }
-export const TAG_PHOTO_OF_THE_WEEK = async () =>
-	await fetchTag(await CHANNEL_PHOTOS(), env.TAG_PHOTO_OF_THE_WEEK_ID);
+export async function TAG_PHOTO_OF_THE_WEEK() {
+	return fetchTag(await CHANNEL_PHOTOS(), env.TAG_PHOTO_OF_THE_WEEK_ID);
+}

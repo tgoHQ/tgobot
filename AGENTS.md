@@ -11,8 +11,8 @@ This file provides guidance to coding agents when working with code in this repo
 - `pnpm dev` — build then run (`build` + `start`)
 - `pnpm build` — `rm -rf dist && tsc` (compiles `src/` to `dist/`)
 - `pnpm start` — `node .` (runs `dist/bot.js`)
-- `pnpm check` — runs every `check:*` script: `check:format` (Oxfmt), `check:types` (`tsc --noEmit`), `check:knip` (unused code, treats config hints as errors)
-- `pnpm fix` — format with Oxfmt
+- `pnpm check` — runs every `check:*` script: `check:format` (Oxfmt), `check:types` (`tsc --noEmit`), `check:knip` (unused code, treats config hints as errors), `check:lint` (Oxlint, type-aware)
+- `pnpm fix` — apply Oxlint fixes, then format with Oxfmt
 - `pnpm db` — Drizzle Kit CLI (e.g. `pnpm db push`, `pnpm db generate`)
 
 CI (`.github/workflows/check.yml`) runs `pnpm check`. Run it before pushing. There is no test suite.
