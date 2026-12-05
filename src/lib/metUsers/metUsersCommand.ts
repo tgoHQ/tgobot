@@ -1,10 +1,10 @@
 import { chatInputApplicationCommandMention } from "discord.js";
 
-import { guild } from "#lib/discordObjects";
+import { homeGuild } from "#lib/discordObjects";
 
 /** clickable mention of an /irl subcommand */
 export async function irlCommandMention(subcommand: "record" | "check") {
-	const commands = await guild.commands.fetch();
+	const commands = await homeGuild.commands.fetch();
 	const irlCommand = commands.find((command) => command.name === "irl");
 	if (!irlCommand) throw new Error("The /irl command is not registered");
 

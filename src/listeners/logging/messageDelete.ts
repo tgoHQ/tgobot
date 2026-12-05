@@ -11,13 +11,13 @@ import {
 } from "discord.js";
 
 import { colors } from "#config/colors";
-import { channels, guild } from "#lib/discordObjects";
+import { channels, homeGuild } from "#lib/discordObjects";
 import { removeTabs } from "#util/removeTabs";
 
 export class MessageDeleteListener extends Listener {
 	public async run(message: Message | PartialMessage) {
 		if (message.partial) return; //todo handle partials here by refetching the message. this will allow for logging of older message that are uncached
-		if (!message.guild || message.guild !== guild) return; //if message deleted is not from main guild, return
+		if (!message.guild || message.guild !== homeGuild) return; //if message deleted is not from main guild, return
 
 		if (message.channel === channels.log) return; //if message deleted is from the log channel, return
 

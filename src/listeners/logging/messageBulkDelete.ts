@@ -11,7 +11,7 @@ import {
 } from "discord.js";
 
 import { colors } from "#config/colors";
-import { channels, guild } from "#lib/discordObjects";
+import { channels, homeGuild } from "#lib/discordObjects";
 import { removeTabs } from "#util/removeTabs";
 
 export class BulkDeleteListener extends Listener {
@@ -30,7 +30,7 @@ export class BulkDeleteListener extends Listener {
 		channel: GuildChannel,
 	) {
 		// Only log deletions from the main guild
-		if (channel.guild !== guild) return;
+		if (channel.guild !== homeGuild) return;
 
 		// Format each deleted message into a single human-readable line
 		const deletedMessageStrings = messages.map((message) => {

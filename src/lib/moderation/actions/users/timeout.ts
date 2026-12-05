@@ -2,7 +2,7 @@ import { User } from "discord.js";
 import humanizeDuration from "humanize-duration";
 
 import { Emoji } from "#config/emoji";
-import { guild } from "#lib/discordObjects";
+import { homeGuild } from "#lib/discordObjects";
 import { handleUserModAction } from "#lib/moderation/actions/users/index";
 
 /** mod action to timeout a user */
@@ -27,7 +27,7 @@ export async function timeout({
 	await handleUserModAction({ targetUser, string, reason, author });
 
 	if (!loggingOnly) {
-		const member = await guild.members.fetch(targetUser);
+		const member = await homeGuild.members.fetch(targetUser);
 		await member.timeout(duration, reason);
 	}
 

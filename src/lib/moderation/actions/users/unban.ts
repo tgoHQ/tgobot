@@ -1,7 +1,7 @@
 import { type User, DiscordAPIError, RESTJSONErrorCodes } from "discord.js";
 
 import { Emoji } from "#config/emoji";
-import { guild } from "#lib/discordObjects";
+import { homeGuild } from "#lib/discordObjects";
 import { handleUserModAction } from "#lib/moderation/actions/users/index";
 
 /** mod action to unban a user */
@@ -21,7 +21,7 @@ export async function unban({
 	// unban before logging so a failed unban isn't logged
 	if (!loggingOnly) {
 		try {
-			await guild.bans.remove(targetUser, reason);
+			await homeGuild.bans.remove(targetUser, reason);
 		} catch (error) {
 			if (
 				error instanceof DiscordAPIError &&

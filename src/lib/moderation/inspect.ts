@@ -12,7 +12,7 @@ import {
 import humanizeDuration from "humanize-duration";
 
 import { Emoji } from "#config/emoji";
-import { guild } from "#lib/discordObjects";
+import { homeGuild } from "#lib/discordObjects";
 import { getJoinAlertByUser } from "#lib/moderation/joinAlert";
 import { UserNote } from "#lib/moderation/userNotes";
 import { isDiscordApiError } from "#util/isDiscordApiError";
@@ -22,7 +22,7 @@ export async function userInspectComponent(user: User) {
 	let member: GuildMember | undefined;
 
 	try {
-		member = await guild.members.fetch(user.id);
+		member = await homeGuild.members.fetch(user.id);
 	} catch (error) {
 		// the user isn't a guild member
 		if (!isDiscordApiError(error, RESTJSONErrorCodes.UnknownMember))
@@ -63,7 +63,7 @@ export async function userInspectComponent(user: User) {
 		? humanizeDuration(timeout, { largest: 2, maxDecimalPoints: 0 })
 		: null;
 
-	const isBanned = await guild.bans.fetch(user.id).catch(() => null);
+	const isBanned = await homeGuild.bans.fetch(user.id).catch(() => null);
 
 	const joinAlert = await getJoinAlertByUser(user.id);
 	const joinAlertLine = joinAlert

@@ -41,7 +41,7 @@ Command/listener classes should stay thin and delegate to `src/lib`. Domain logi
 
 ### Discord object access — `src/lib/discordObjects.ts`
 
-Roles, channels, and forum tags are declared once in `src/config/discordObjects.ts`, one entry each in `roleIds`, `channelIds` (with the channel's required `type`), or `tagIds` (with its `forum` channel), holding a `prod` and a `dev` ID for the two guilds in `guildIds`. `src/lib/discordObjects.ts` resolves them from the client cache when the client is ready (registered in `src/bot.ts`, ahead of all Sapphire listeners) and throws, stopping the bot, on the first one that is missing or the wrong type. Use the exported objects directly: `channels.bots.send(...)`, `roles.expert`, `tags.photoOfTheWeek`, `guild`. To add one, add an entry with both IDs.
+Roles, channels, and forum tags are declared once in `src/config/discordObjects.ts`, one entry each in `roleIds`, `channelIds` (with the channel's required `type`), or `tagIds` (with its `forum` channel), holding a `prod` and a `dev` ID for the two guilds in `guildIds`. `src/lib/discordObjects.ts` resolves them from the client cache when the client is ready (registered in `src/bot.ts`, ahead of all Sapphire listeners) and throws, stopping the bot, on the first one that is missing or the wrong type. Use the exported objects directly: `channels.bots.send(...)`, `roles.expert`, `tags.photoOfTheWeek`, `homeGuild`. To add one, add an entry with both IDs.
 
 ### Configuration — `src/env.ts`
 

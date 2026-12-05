@@ -1,7 +1,7 @@
 import { Events, Listener } from "@sapphire/framework";
 import { Message } from "discord.js";
 
-import { guild, roles } from "#lib/discordObjects";
+import { homeGuild, roles } from "#lib/discordObjects";
 import { ban } from "#lib/moderation/actions/users/ban";
 
 export class AttachmentHoneypotListener extends Listener {
@@ -17,7 +17,7 @@ export class AttachmentHoneypotListener extends Listener {
 
 	public async run(message: Message) {
 		if (message.author.bot) return;
-		if (message.guild !== guild) return;
+		if (message.guild !== homeGuild) return;
 
 		// only care about messages with a file attachment
 		if (message.attachments.size === 0) return;
