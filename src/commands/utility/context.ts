@@ -63,7 +63,7 @@ export class ContextCommand extends Command {
 		//create a string with each question bulleted on a new line
 		const responseContent = removeTabs(`
 			${output.sentence}
-			${output.questions.map((q) => `- ${q}`).join("\n")}
+			${output.questions.map((question) => `- ${question}`).join("\n")}
 			-# AI-generated message. Triggered by ${interaction.user}.
 		`);
 

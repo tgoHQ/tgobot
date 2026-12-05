@@ -40,6 +40,8 @@ export default defineConfig({
 		// DISABLING
 		// discord.js objects render as mentions in template strings, e.g. `${user}`
 		"typescript/restrict-template-expressions": "off",
+		// Discord API calls often must run in order (message order, reply chains, edits to one member)
+		"no-await-in-loop": "off",
 		// its suggested fix mutates the source objects, and copying is the intent
 		"oxc/no-map-spread": "off",
 	},

@@ -1,10 +1,5 @@
 import { container } from "@sapphire/framework";
-import {
-	type Channel,
-	type ForumChannel,
-	ChannelType,
-	type Role,
-} from "discord.js";
+import { type Channel, type ForumChannel, ChannelType } from "discord.js";
 
 import { env } from "#env";
 
@@ -14,11 +9,9 @@ export async function GUILD() {
 
 // ROLES //
 async function fetchRole(id: string) {
-	const role = (await GUILD()).roles.fetch(id);
-	if (role === null) {
-		throw new Error("Role not found");
-	}
-	return role as Promise<Role>;
+	const role = await (await GUILD()).roles.fetch(id);
+	if (!role) throw new Error(`Role ${id} not found`);
+	return role;
 }
 export async function ROLE_BOT() {
 	return fetchRole(env.ROLE_BOT_ID);
@@ -64,15 +57,19 @@ export async function ROLE_MODERATOR_COSMETIC() {
 }
 
 // CHANNELS //
-async function fetchChannel<T extends ChannelType>(
-	id: string,
+function isChannelOfType<T extends ChannelType>(
+	channel: Channel,
 	type: T,
-): Promise<Channel & { type: T }> {
+): channel is Extract<Channel, { type: T }> {
+	return channel.type === type;
+}
+
+async function fetchChannel<T extends ChannelType>(id: string, type: T) {
 	const channel = await container.client.channels.fetch(id);
 	if (!channel) throw new Error(`Channel ${id} not found`);
-	if (channel.type !== type)
+	if (!isChannelOfType(channel, type))
 		throw new Error(`Channel ${id} is not of type ${type}`);
-	return channel as Channel & { type: T };
+	return channel;
 }
 
 export async function CHANNEL_INTRODUCTIONS() {

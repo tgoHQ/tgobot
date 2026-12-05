@@ -1,7 +1,16 @@
 import { Command } from "@sapphire/framework";
 import { AutocompleteInteraction } from "discord.js";
+import { z } from "zod";
 
 import { env } from "#env";
+
+const searchResultsSchema = z.array(
+	z.object({
+		url: z.string(),
+		raw_url: z.string(),
+		meta: z.object({ title: z.string() }),
+	}),
+);
 
 export class GuideCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {
@@ -55,11 +64,11 @@ export class GuideCommand extends Command {
 		const response = await fetch(
 			env.GUIDE_SEARCH_URL + "?q=" + encodeURIComponent(query),
 		);
-		const results = await response.json();
+		const results = searchResultsSchema.parse(await response.json());
 
 		// Map the search results to the structure required for Autocomplete
 		return interaction.respond(
-			results.map((match: any) => ({
+			results.map((match) => ({
 				name: `🔗 ${match.meta.title} (${match.raw_url
 					.substr(1, match.raw_url.length - 2)
 					.replaceAll("/", " > ")})`,

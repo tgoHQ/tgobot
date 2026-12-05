@@ -1,4 +1,4 @@
-import z from "zod";
+import { z } from "zod";
 
 /** the return type of the cleanAmp function */
 export type AmpResult = {

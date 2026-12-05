@@ -4,7 +4,9 @@ import { AutocompleteInteraction, PermissionFlagsBits } from "discord.js";
 import { createInfraction } from "#lib/moderation/infractions/createInfraction";
 import { InfractionTypes } from "#lib/moderation/infractions/infractionTypes";
 
-const infractionGroups = [...new Set(InfractionTypes.map((e) => e.group))];
+const infractionGroups = [
+	...new Set(InfractionTypes.map((infractionType) => infractionType.group)),
+];
 
 export class InfractionCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {
@@ -56,14 +58,14 @@ export class InfractionCommand extends Command {
 	public override autocompleteRun(interaction: AutocompleteInteraction) {
 		const group = interaction.options.getString("group", true);
 
-		const options = InfractionTypes.filter((e) => e.group === group).map(
-			(e) => {
-				return {
-					name: e.title,
-					value: e.title,
-				};
-			},
-		);
+		const options = InfractionTypes.filter(
+			(infractionType) => infractionType.group === group,
+		).map((infractionType) => {
+			return {
+				name: infractionType.title,
+				value: infractionType.title,
+			};
+		});
 
 		return interaction.respond(options);
 	}
@@ -78,7 +80,8 @@ export class InfractionCommand extends Command {
 		const infractionTypeName = interaction.options.getString("type", true);
 
 		const infractionType = InfractionTypes.find(
-			(e) => e.group === infractionGroupName && e.title === infractionTypeName,
+			(type) =>
+				type.group === infractionGroupName && type.title === infractionTypeName,
 		);
 		if (!infractionType) throw new Error("Invalid infraction type");
 

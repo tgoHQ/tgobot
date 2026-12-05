@@ -96,7 +96,10 @@ export class GradesCommand extends Command {
 
 		const conversions = getAllConversionsForGrade(grade, scale);
 		const conversionsFormatted = conversions
-			.map((e) => `\`${e.grade}\` | ${e.scale.displayName}`)
+			.map(
+				(conversion) =>
+					`\`${conversion.grade}\` | ${conversion.scale.displayName}`,
+			)
 			.join("\n\n");
 
 		const container = new ContainerBuilder()
@@ -145,8 +148,8 @@ export class GradesCommand extends Command {
 		}
 
 		//get the scale
-		const gradeScale = gradeScales.find((e) => {
-			return e.name === scaleName;
+		const gradeScale = gradeScales.find((scale) => {
+			return scale.name === scaleName;
 		});
 		if (!gradeScale) return interaction.respond([]);
 

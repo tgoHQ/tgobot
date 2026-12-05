@@ -24,7 +24,7 @@ export async function userInspectComponent(user: User) {
 	//this will throw if the user isn't a guild member
 	try {
 		member = await guild.members.fetch(user.id);
-	} catch (e) {}
+	} catch {}
 
 	const memberAge = member ? getMemberAge(member) : null;
 
@@ -47,7 +47,7 @@ export async function userInspectComponent(user: User) {
 	const tinEyeUrl = `https://tineye.com/search?url=${avatarEncoded}`;
 
 	// remove last entry because it's always @everyone
-	const roles = member?.roles.cache.map((r) => r).slice(0, -1) ?? [];
+	const roles = member?.roles.cache.map((role) => role).slice(0, -1) ?? [];
 	const rolesSorted = roles.sort((a, b) => b.position - a.position);
 
 	const userFlags = user.flags?.toArray() ?? [];
@@ -71,10 +71,10 @@ export async function userInspectComponent(user: User) {
 	const notesSorted = notes.sort(
 		(a, b) => b.createdAt.getTime() - a.createdAt.getTime(),
 	);
-	const notesFormatted = notesSorted.map((n) =>
+	const notesFormatted = notesSorted.map((note) =>
 		removeTabs(`
-			> ${n.content}
-			-# <@${n.authorId}> on <t:${Math.round(n.createdAt.getTime() / 1000)}:D> · \`${n.id}\`
+			> ${note.content}
+			-# <@${note.authorId}> on <t:${Math.round(note.createdAt.getTime() / 1000)}:D> · \`${note.id}\`
 		`),
 	);
 
@@ -106,7 +106,7 @@ export async function userInspectComponent(user: User) {
 								**On Server For:** \`${durationAsMemberHumanized}\`
 								**Avatar:** [View](${avatar}), [Google Lens](${googleLensUrl}), [Google Search](${googleClassicUrl}), [TinEye](${tinEyeUrl})
 								### Roles
-								${rolesSorted.map((r) => `<@&${r.id}>`).join(", ")}
+								${rolesSorted.map((role) => `<@&${role.id}>`).join(", ")}
 								### Flags
 								${flags.length ? flags.join(", ") : "None"}
 							`,
