@@ -62,6 +62,6 @@ All configuration (Discord token, guild ID, DB URL, OpenAI key, and every role/c
 ## Conventions
 
 - Oxfmt formats with **tabs** (`oxfmt.config.ts`); `dist/` is ignored via `.gitignore`.
-- `tsconfig.json` is strict, including `noUncheckedIndexedAccess`, `noUnusedLocals/Parameters`, `verbatimModuleSyntax` (use `import type` for type-only imports), and `noPropertyAccessFromIndexSignature` (index-signature props like `process.env` must use bracket access, e.g. `process.env["DB_URL"]`).
+- `tsconfig.json` extends `@tsconfig/strictest` (with `exactOptionalPropertyTypes` off) and adds `erasableSyntaxOnly` (no enums, namespaces, or parameter properties). It includes `noUncheckedIndexedAccess`, `noUnusedLocals/Parameters`, `verbatimModuleSyntax` (use `import type` for type-only imports), and `noPropertyAccessFromIndexSignature` (index-signature props like `process.env` must use bracket access, e.g. `process.env["DB_URL"]`).
 - `@openbeta/sandbag` has a broken exports map; `tsconfig.json` `paths` points TS at its `.d.ts` directly (typecheck-only workaround — do not remove).
 - `dist/` is committed/generated build output; never edit it by hand — edit `src/` and rebuild.

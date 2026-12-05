@@ -59,6 +59,9 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
+      '@tsconfig/strictest':
+        specifier: ^2.0.9
+        version: 2.0.9
       '@types/humanize-duration':
         specifier: ^3.27.4
         version: 3.27.4
@@ -997,6 +1000,9 @@ packages:
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
+
+  '@tsconfig/strictest@2.0.9':
+    resolution: {integrity: sha512-CbwIySRXoGapLZYXqQHF15cg0wQImJa25Ynmubb7816vnHqTdQrmQlSbZxkJrrBusHLbF1kFbNVn8XtxmQ3EpQ==}
 
   '@tybys/wasm-util@0.10.5':
     resolution: {integrity: sha512-dOGOPxlaNV+G046mZzN+9C0dAcQZeSKcXiVaM0TYy/LM4ttTmgSBDxYfovcYI8Em3+eAbiAYpvWLOv8+ZVRJKA==}
@@ -2123,6 +2129,8 @@ snapshots:
   '@sapphire/utilities@4.0.0': {}
 
   '@standard-schema/spec@1.1.0': {}
+
+  '@tsconfig/strictest@2.0.9': {}
 
   '@tybys/wasm-util@0.10.5':
     dependencies:
