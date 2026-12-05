@@ -13,8 +13,11 @@ function contentSignature(containers: APIContainerComponent[]) {
 	return JSON.stringify(
 		containers.map((container) => ({
 			accentColor: container.accent_color ?? null,
+			// Discord stores custom emojis the bot can't use as `:name:`, so compare emojis by name
 			texts: container.components.flatMap((component) =>
-				component.type === ComponentType.TextDisplay ? [component.content] : [],
+				component.type === ComponentType.TextDisplay
+					? [component.content.replaceAll(/<a?(:\w+:)\d+>/g, "$1")]
+					: [],
 			),
 		})),
 	);
