@@ -1,7 +1,7 @@
 import { Listener } from "@sapphire/framework";
 import { GuildMember, Events } from "discord.js";
 
-import { ROLE_BOT } from "#lib/loadDiscordObjects";
+import { roles } from "#lib/discordObjects";
 
 export class BotJoinListener extends Listener {
 	public constructor(
@@ -19,7 +19,7 @@ export class BotJoinListener extends Listener {
 			//add bot role if new member is a bot
 			await member.guild.members.addRole({
 				user: member.user,
-				role: await ROLE_BOT(),
+				role: roles.bot,
 			});
 		}
 	}

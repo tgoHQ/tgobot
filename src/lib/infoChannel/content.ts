@@ -1,24 +1,11 @@
-import { InfoSection } from "#/lib/infoChannel/InfoSection";
 import { colors } from "#config/colors";
 import { Emoji } from "#config/emoji";
 import { MODERATION_POLICY_URL, SERVER_INVITE_URL } from "#config/links";
-import {
-	ROLE_BOOSTER_COSMETIC,
-	ROLE_EXPERT,
-	ROLE_MODERATOR_BASE,
-	ROLE_PATRON_COSMETIC,
-} from "#lib/loadDiscordObjects";
+import { roles } from "#lib/discordObjects";
+import { InfoSection } from "#lib/infoChannel/InfoSection";
 
 /** the info channel contents, one container per message */
-export async function getInfoChannelContent() {
-	const [moderatorRole, helperRole, patronRole, boosterRole] =
-		await Promise.all([
-			ROLE_MODERATOR_BASE(),
-			ROLE_EXPERT(),
-			ROLE_PATRON_COSMETIC(),
-			ROLE_BOOSTER_COSMETIC(),
-		]);
-
+export function getInfoChannelContent() {
 	return [
 		InfoSection({
 			heading: `👋 Welcome to The Great Outdoors!`,
@@ -57,7 +44,7 @@ export async function getInfoChannelContent() {
 
 			Anonymous reports can be made via our [Google Form](https://forms.gle/C34ofu9aNPAWmFne7).
 
-			**Please do not DM or ping individual mods about moderation concerns.** For urgent issues, you may ping the ${moderatorRole} role.
+			**Please do not DM or ping individual mods about moderation concerns.** For urgent issues, you may ping the ${roles.moderatorCosmetic} role.
 			`,
 			accentColor: colors.blue.decimal,
 		}),
@@ -93,7 +80,7 @@ export async function getInfoChannelContent() {
 		InfoSection({
 			heading: `${Emoji.Coin} Supporting the Community`,
 			body: `
-			You can support The Great Outdoors by becoming a ${Emoji.SubscriberIcon}${patronRole} or ${Emoji.BoosterIcon}${boosterRole}!
+			You can support The Great Outdoors by becoming a ${Emoji.SubscriberIcon}${roles.patronCosmetic} or ${Emoji.BoosterIcon}${roles.boosterCosmetic}!
 			### ${Emoji.SubscriberIcon} Patrons
 			Patrons support TGO by giving $5/month or more to fund the server's expenses. Same price and perks as a server boost, but 100% of the money goes directly to TGO instead of to Discord!
 			- [Subscribe here](https://buy.stripe.com/00w6oH1EQa3p5fZdKD73G01)
@@ -112,7 +99,7 @@ export async function getInfoChannelContent() {
 			- Want to support the server, but don't like the flashy role color, icon, and sidebar hoisting? You can toggle it at any time using a slash command!
 			- Members who maintain 2+ server boosts, or the 2x Patron tier, can additionally request a **custom role** with any name and default emoji icon of their choosing.
 			### Staff Perks
-			${moderatorRole} and ${helperRole} also get these supporter perks. Additionally, they get access to certain private channels, and get to give more direct input into the development of the server.
+			${roles.moderatorCosmetic} and ${roles.expert} also get these supporter perks. Additionally, they get access to certain private channels, and get to give more direct input into the development of the server.
 			`,
 			accentColor: 10502655,
 		}),
@@ -130,7 +117,7 @@ export async function getInfoChannelContent() {
 		InfoSection({
 			heading: `👋 Thank you for reading!`,
 			body: `
-			Thanks for taking the time to read the server info. If you still have questions or need help, just talk to anyone on our ${moderatorRole} or ${helperRole} teams!
+			Thanks for taking the time to read the server info. If you still have questions or need help, just talk to anyone on our ${roles.moderatorCosmetic} or ${roles.expert} teams!
 			`,
 		}),
 	];

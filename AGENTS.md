@@ -39,13 +39,13 @@ These three directories are also the `knip` entry points, so exported classes he
 
 Command/listener classes should stay thin and delegate to `src/lib`. Domain logic lives here, e.g. `lib/moderation` (notes, infractions, and `actions/` for ban/kick/warn/timeout/slowmode/bulkDelete), `lib/llm` (OpenAI chatbot client — "Steve" AI), `lib/autoRole`, `lib/linkCleaner` (URL sanitization).
 
-### Discord object access — `src/lib/loadDiscordObjects.ts`
+### Discord object access — `src/lib/discordObjects.ts`
 
-All roles, channels, and forum tags are referenced by ID from env and exposed as **async fetch functions** (e.g. `await CHANNEL_BOTS()`, `await ROLE_EXPERT()`). Always use these helpers rather than fetching channels/roles ad hoc; they centralize IDs and assert channel types. When adding a new channel/role, add its env var (`src/env.ts`) and a corresponding fetch helper here.
+Roles, channels, and forum tags are declared once in `src/config/discordObjects.ts`, one entry each in `roleIds`, `channelIds` (with the channel's required `type`), or `tagIds` (with its `forum` channel), holding a `prod` and a `dev` ID for the two guilds in `guildIds`. `src/lib/discordObjects.ts` resolves them from the client cache when the client is ready (registered in `src/bot.ts`, ahead of all Sapphire listeners) and throws, stopping the bot, on the first one that is missing or the wrong type. Use the exported objects directly: `channels.bots.send(...)`, `roles.expert`, `tags.photoOfTheWeek`, `guild`. To add one, add an entry with both IDs.
 
 ### Configuration — `src/env.ts`
 
-All configuration (Discord token, guild ID, DB URL, OpenAI key, and every role/channel/tag ID) is validated at startup with a Zod schema and exported as the typed `env` object. Loaded from `.env` via dotenv. Adding any new external ID or secret means adding it to this schema.
+Secrets and per-deployment values (Discord token, guild ID, DB URL, API keys) are validated at startup with a Zod schema and exported as the typed `env` object. Loaded from `.env` via dotenv. Adding a new secret means adding it to this schema. Role, channel, and tag IDs live in `src/config/discordObjects.ts` instead.
 
 `src/config` holds app-level constants.
 

@@ -2,7 +2,7 @@ import { Events, Listener } from "@sapphire/framework";
 import type { FilePart } from "ai";
 import { Message } from "discord.js";
 
-import { env } from "#env";
+import { roles } from "#lib/discordObjects";
 import { chatbot, type ChatbotMessage } from "#lib/llm/chatbot";
 
 async function processMessage(chainMessage: Message) {
@@ -78,7 +78,7 @@ export class SteveAiMessageListener extends Listener {
 
 		//ignore if they don't have access
 		const allowedToUse = message.member?.roles.cache.some(
-			(role) => role.id === env.ROLE_PERKS_ID,
+			(role) => role.id === roles.perks.id,
 		);
 		if (!allowedToUse) {
 			return;

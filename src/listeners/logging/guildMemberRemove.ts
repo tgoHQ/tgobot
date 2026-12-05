@@ -9,11 +9,7 @@ import {
 } from "discord.js";
 
 import { colors } from "#config/colors";
-import {
-	CHANNEL_LOG,
-	ROLE_LEAVING_ALERT_ID,
-	CHANNEL_ALERT,
-} from "#lib/loadDiscordObjects";
+import { channels, roles } from "#lib/discordObjects";
 import { removeTabs } from "#util/removeTabs";
 
 export class GuildMemberRemoveListener extends Listener {
@@ -44,19 +40,13 @@ export class GuildMemberRemoveListener extends Listener {
 				),
 		];
 
-		await (
-			await CHANNEL_LOG()
-		).send({
+		await channels.log.send({
 			components,
 			flags: MessageFlags.IsComponentsV2,
 		});
 
-		const leavingRole = await ROLE_LEAVING_ALERT_ID();
-
-		if (member.roles.cache.has(leavingRole.id)) {
-			await (
-				await CHANNEL_ALERT()
-			).send({
+		if (member.roles.cache.has(roles.leavingAlert.id)) {
+			await channels.alert.send({
 				components,
 				flags: MessageFlags.IsComponentsV2,
 			});

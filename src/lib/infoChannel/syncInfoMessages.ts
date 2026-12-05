@@ -5,8 +5,8 @@ import {
 	MessageFlags,
 } from "discord.js";
 
+import { channels } from "#lib/discordObjects";
 import { getInfoChannelContent } from "#lib/infoChannel/content";
-import { CHANNEL_INFO } from "#lib/loadDiscordObjects";
 
 /** the text and accent colors of the containers, as a string for comparison */
 function contentSignature(containers: APIContainerComponent[]) {
@@ -22,8 +22,8 @@ function contentSignature(containers: APIContainerComponent[]) {
 
 /** makes the bot's messages in the info channel match `getInfoContainers()`, deleting and reposting all of them when the content differs */
 export async function syncInfoMessages() {
-	const channel = await CHANNEL_INFO();
-	const infoContainers = await getInfoChannelContent();
+	const channel = channels.info;
+	const infoContainers = getInfoChannelContent();
 	const messages = await channel.messages.fetch();
 	const ownMessages = [...messages.values()]
 		.filter((message) => message.author.id === message.client.user.id)

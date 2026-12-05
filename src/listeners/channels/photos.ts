@@ -1,7 +1,7 @@
 import { Events, Listener } from "@sapphire/framework";
 import { ThreadChannel } from "discord.js";
 
-import { CHANNEL_PHOTOS, CHANNEL_TRIP_REPORTS } from "#lib/loadDiscordObjects";
+import { channels } from "#lib/discordObjects";
 import { getDuration } from "#util/getDuration";
 import { removeTabs } from "#util/removeTabs";
 import { sleep } from "#util/sleep";
@@ -18,7 +18,7 @@ export class ReadyListener extends Listener {
 	}
 
 	public async run(thread: ThreadChannel) {
-		if (thread.parent !== (await CHANNEL_PHOTOS())) return; //if message not from photos channel, return
+		if (thread.parent !== channels.photos) return; //if message not from photos channel, return
 
 		await sleep(getDuration.seconds(6)); //bot crashes if it tries before the images are done uploading
 		const post = await thread.fetchStarterMessage();
@@ -43,7 +43,7 @@ export class ReadyListener extends Listener {
 
 			**For the poster**:
 				- If you have more unrelated photos to share later, create a separate post for them.
-				- If this post is a writeup of your camping/hiking/backpacking/etc trip, please use ${await CHANNEL_TRIP_REPORTS()} instead.
+				- If this post is a writeup of your camping/hiking/backpacking/etc trip, please use ${channels.tripReports} instead.
 				
 			**For everyone**:
 				- This thread is for discussion of the photos shared above, not for general chatting.

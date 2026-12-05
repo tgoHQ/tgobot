@@ -9,13 +9,7 @@ import {
 } from "discord.js";
 
 import { colors } from "#config/colors";
-import {
-	CHANNEL_TOWN_HALL,
-	CHANNEL_ALERT,
-	ROLE_BOOSTER_COSMETIC,
-	CHANNEL_INFO,
-	CHANNEL_BOTS,
-} from "#lib/loadDiscordObjects";
+import { channels, roles } from "#lib/discordObjects";
 import { removeTabs } from "#util/removeTabs";
 
 export class ReadyListener extends Listener {
@@ -30,13 +24,9 @@ export class ReadyListener extends Listener {
 	}
 
 	public async run(oldMember: GuildMember, newMember: GuildMember) {
-		const cosmeticRole = await ROLE_BOOSTER_COSMETIC();
-
 		//if old member was not boosting, and new member is boosting
 		if (!oldMember.premiumSince && newMember.premiumSince) {
-			const message = await (
-				await CHANNEL_TOWN_HALL()
-			).send({
+			const message = await channels.townHall.send({
 				components: [
 					new TextDisplayBuilder().setContent(newMember.toString()),
 					new ContainerBuilder()
@@ -64,23 +54,21 @@ export class ReadyListener extends Listener {
 			await message.react("🔥");
 
 			//give them the booster cosmetic role by default
-			await newMember.roles.add(cosmeticRole);
+			await newMember.roles.add(roles.boosterCosmetic);
 
 			//send them a message
 			const messageContent = removeTabs(`
 				## ${newMember.user} Thank you for boosting The Great Outdoors!
 
-				We're glad you're enjoying the server. You can check out ${await CHANNEL_INFO()} for more information about your booster perks, and run the </boosteroptions:1438358186921955388> command to manage your perk settings. If you have any questions, feel free to ask by opening a ticket with \`/tickets open\`!
+				We're glad you're enjoying the server. You can check out ${channels.info} for more information about your booster perks, and run the </boosteroptions:1438358186921955388> command to manage your perk settings. If you have any questions, feel free to ask by opening a ticket with \`/tickets open\`!
 			`);
 
-			await (await CHANNEL_BOTS()).send(messageContent);
+			await channels.bots.send(messageContent);
 		}
 
 		//if old member was boosting, and new member is not boosting
 		if (oldMember.premiumSince && !newMember.premiumSince) {
-			await (
-				await CHANNEL_ALERT()
-			).send({
+			await channels.alert.send({
 				components: [
 					new TextDisplayBuilder().setContent(newMember.toString()),
 					new ContainerBuilder()

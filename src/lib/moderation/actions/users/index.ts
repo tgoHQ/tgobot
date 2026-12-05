@@ -10,7 +10,7 @@ import {
 
 import { colors } from "#config/colors";
 import { MODERATION_POLICY_URL } from "#config/links";
-import { CHANNEL_MODLOG } from "#lib/loadDiscordObjects";
+import { channels } from "#lib/discordObjects";
 import { UserNote } from "#lib/moderation/userNotes";
 import { isDiscordApiError } from "#util/isDiscordApiError";
 
@@ -123,5 +123,5 @@ async function postToModlog({
 }
 
 async function postEmbed(embed: EmbedBuilder) {
-	return (await CHANNEL_MODLOG()).send({ embeds: [embed] });
+	return channels.modlog.send({ embeds: [embed] });
 }

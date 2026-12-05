@@ -1,7 +1,7 @@
 import type { User } from "discord.js";
 
 import { Emoji } from "#config/emoji";
-import { GUILD } from "#lib/loadDiscordObjects";
+import { guild } from "#lib/discordObjects";
 import { handleUserModAction } from "#lib/moderation/actions/users/index";
 import { getDuration } from "#util/getDuration";
 
@@ -24,7 +24,6 @@ export async function ban({
 	await handleUserModAction({ targetUser, string, reason, author });
 
 	if (!loggingOnly) {
-		const guild = await GUILD();
 		await guild.bans.create(targetUser, {
 			reason,
 			deleteMessageSeconds: deleteMessages ? getDuration.days(7) / 1000 : 0,

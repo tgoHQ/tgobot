@@ -69,7 +69,7 @@ src/
   util/                  Small shared helpers
 ```
 
-Commands, listeners, and interaction handlers are auto-loaded by Sapphire based on their directory. Discord roles, channels, and forum tags are accessed through the typed helper functions in [`src/lib/loadDiscordObjects.ts`](src/lib/loadDiscordObjects.ts).
+Commands, listeners, and interaction handlers are auto-loaded by Sapphire based on their directory. Discord roles, channels, and forum tags are configured per guild in [`src/config/discordObjects.ts`](src/config/discordObjects.ts) and resolved at startup by [`src/lib/discordObjects.ts`](src/lib/discordObjects.ts).
 
 ## License
 

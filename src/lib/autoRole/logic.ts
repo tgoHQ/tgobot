@@ -23,7 +23,7 @@ export type AutoRoleConfigRule = {
 };
 
 export async function executeMemberAutoRoles(member: GuildMember) {
-	const autoRoleConfig = await getAutoRoleConfig();
+	const autoRoleConfig = getAutoRoleConfig();
 
 	console.log("executing auto roles for", member.user.displayName);
 	console.log(

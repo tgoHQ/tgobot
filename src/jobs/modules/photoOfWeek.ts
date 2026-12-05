@@ -1,11 +1,7 @@
 import type { AnyThreadChannel } from "discord.js";
 
 import type { CronJob } from "#jobs/index";
-import {
-	CHANNEL_PHOTOS,
-	CHANNEL_TOWN_HALL,
-	TAG_PHOTO_OF_THE_WEEK,
-} from "#lib/loadDiscordObjects";
+import { channels, tags } from "#lib/discordObjects";
 import { getDuration } from "#util/getDuration";
 
 export const photoOfWeekJob: CronJob = {
@@ -15,14 +11,10 @@ export const photoOfWeekJob: CronJob = {
 };
 
 async function photoOfTheWeek() {
-	const PHOTOS = await CHANNEL_PHOTOS();
-	const TOWN_HALL = await CHANNEL_TOWN_HALL();
-	const TAG = await TAG_PHOTO_OF_THE_WEEK();
-
 	console.log("Awarding photo of the week");
 
 	//fetch all active threads
-	const allActiveThreads = await PHOTOS.threads.fetchActive(false);
+	const allActiveThreads = await channels.photos.threads.fetchActive(false);
 
 	console.log(`Found ${allActiveThreads.threads.size} active threads`);
 
@@ -80,11 +72,16 @@ async function photoOfTheWeek() {
 	//give the thread the "photo of the week" tag
 	const existingTags = winnerThread.appliedTags;
 	//if the photo of the week tag is already applied, remove it
-	const existingTagsCleaned = existingTags.filter((tag) => tag !== TAG.id);
-	await winnerThread.setAppliedTags([TAG.id, ...existingTagsCleaned]);
+	const existingTagsCleaned = existingTags.filter(
+		(tag) => tag !== tags.photoOfTheWeek.id,
+	);
+	await winnerThread.setAppliedTags([
+		tags.photoOfTheWeek.id,
+		...existingTagsCleaned,
+	]);
 
 	//post in town-hall channel
-	await TOWN_HALL.send({
+	await channels.townHall.send({
 		content: `### Photo of the Week\n\nCongrats to <@${winnerThread.ownerId}> for winning Photo of the Week with their post ${winnerThread.url}!`,
 	});
 }

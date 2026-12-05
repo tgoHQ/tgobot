@@ -1,11 +1,8 @@
 import { Events, Listener } from "@sapphire/framework";
 import { Message, RESTJSONErrorCodes } from "discord.js";
 
+import { channels, roles } from "#lib/discordObjects";
 import { chatbot } from "#lib/llm/chatbot";
-import {
-	CHANNEL_INTRODUCTIONS,
-	ROLE_INTRODUCED,
-} from "#lib/loadDiscordObjects";
 import { isDiscordApiError } from "#util/isDiscordApiError";
 import { removeTabs } from "#util/removeTabs";
 
@@ -21,7 +18,7 @@ export class IntroductionsAutoMessageListener extends Listener {
 	}
 
 	public async run(message: Message) {
-		if (message.channel !== (await CHANNEL_INTRODUCTIONS())) return;
+		if (message.channel !== channels.introductions) return;
 
 		if (message.author.bot) return;
 
@@ -49,7 +46,7 @@ export class IntroductionsAutoMessageListener extends Listener {
 		}
 
 		await message.react("👋");
-		await message.member?.roles.add(await ROLE_INTRODUCED());
+		await message.member?.roles.add(roles.introduced);
 
 		const thread = await message.startThread({
 			name: message.author.displayName,

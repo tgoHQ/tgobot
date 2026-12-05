@@ -10,7 +10,7 @@ import {
 import humanizeDuration from "humanize-duration";
 
 import { colors } from "#config/colors";
-import { CHANNEL_LOG } from "#lib/loadDiscordObjects";
+import { channels } from "#lib/discordObjects";
 import { removeTabs } from "#util/removeTabs";
 
 export class GuildMemberAddListener extends Listener {
@@ -44,9 +44,7 @@ export class GuildMemberAddListener extends Listener {
 					),
 			);
 
-		await (
-			await CHANNEL_LOG()
-		).send({
+		await channels.log.send({
 			components: [component],
 			flags: MessageFlags.IsComponentsV2,
 			allowedMentions: {},

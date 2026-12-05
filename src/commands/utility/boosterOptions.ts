@@ -1,6 +1,6 @@
 import { Command } from "@sapphire/framework";
 
-import { ROLE_BOOSTER_COSMETIC, GUILD } from "#lib/loadDiscordObjects";
+import { guild, roles } from "#lib/discordObjects";
 
 export class BoosterOptionsCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {
@@ -29,9 +29,9 @@ export class BoosterOptionsCommand extends Command {
 	) {
 		const wantsCosmeticRole = interaction.options.getBoolean("cosmetics", true);
 
-		const cosmeticRole = await ROLE_BOOSTER_COSMETIC();
+		const cosmeticRole = roles.boosterCosmetic;
 
-		const member = await (await GUILD()).members.fetch(interaction.user.id);
+		const member = await guild.members.fetch(interaction.user.id);
 
 		const currentlyHasCosmeticRole = member.roles.cache.has(cosmeticRole.id);
 

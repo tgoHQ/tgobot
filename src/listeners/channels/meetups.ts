@@ -8,7 +8,7 @@ import {
 } from "discord.js";
 
 import { colors } from "#config/colors";
-import { CHANNEL_MEETUPS } from "#lib/loadDiscordObjects";
+import { channels } from "#lib/discordObjects";
 import { buildMetUsersList } from "#lib/metUsers/metUsersList";
 import { removeTabs } from "#util/removeTabs";
 import { sleep } from "#util/sleep";
@@ -25,7 +25,7 @@ export class MeetupsAutoMessageListener extends Listener {
 	}
 
 	public async run(thread: ThreadChannel) {
-		if (thread.parent !== (await CHANNEL_MEETUPS())) return; //if message not from meetups channel, return
+		if (thread.parent !== channels.meetups) return; //if message not from meetups channel, return
 
 		const owner = await thread.client.users.fetch(thread.ownerId);
 

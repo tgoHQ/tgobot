@@ -12,15 +12,13 @@ import {
 import humanizeDuration from "humanize-duration";
 
 import { Emoji } from "#config/emoji";
-import { GUILD } from "#lib/loadDiscordObjects";
+import { guild } from "#lib/discordObjects";
 import { getJoinAlertByUser } from "#lib/moderation/joinAlert";
 import { UserNote } from "#lib/moderation/userNotes";
 import { isDiscordApiError } from "#util/isDiscordApiError";
 import { removeTabs } from "#util/removeTabs";
 
 export async function userInspectComponent(user: User) {
-	const guild = await GUILD();
-
 	let member: GuildMember | undefined;
 
 	try {

@@ -4,20 +4,7 @@ import { generateText, type ModelMessage, Output } from "ai";
 import type { GuildTextBasedChannel, ForumChannel } from "discord.js";
 import type { ZodObject } from "zod";
 
-import {
-	CHANNEL_ALPINE,
-	CHANNEL_BIKING,
-	CHANNEL_HIKING,
-	CHANNEL_CAMPING,
-	CHANNEL_CLIMBING,
-	CHANNEL_INTRODUCTIONS,
-	CHANNEL_NATURE,
-	CHANNEL_ON_THE_WATER,
-	CHANNEL_PHOTOS,
-	CHANNEL_TRIP_REPORTS,
-	CHANNEL_WINTER_SPORTS,
-	CHANNEL_MEETUPS,
-} from "#lib/loadDiscordObjects";
+import { channels } from "#lib/discordObjects";
 import { removeTabs } from "#util/removeTabs";
 
 export type ChatbotMessage = ModelMessage & {
@@ -90,19 +77,19 @@ export async function chatbot({
 			 1. the channel tag, which you should use in your message. Send it without the backticks.
 			 2. The plaintext name of the channel.
 
-			${formatChannel(await CHANNEL_HIKING())} (hiking, backpacking, ultralight, thru-hiking)
-			${formatChannel(await CHANNEL_CAMPING())} (frontcountry camping, car camping, boondocking, van life)
-			${formatChannel(await CHANNEL_PHOTOS())} (showcasing photos of the outdoors)
-			${formatChannel(await CHANNEL_TRIP_REPORTS())} (trip reports)
-			${formatChannel(await CHANNEL_ALPINE())} (mountaineering and alpine)
-			${formatChannel(await CHANNEL_BIKING())} (mountain biking and bike touring)
-			${formatChannel(await CHANNEL_CLIMBING())} (rock climbing and bouldering)
-			${formatChannel(await CHANNEL_NATURE())} (wildlife, foraging, ecology, etc)
-			${formatChannel(await CHANNEL_ON_THE_WATER())} (boating, kayaking, etc)
-			${formatChannel(await CHANNEL_WINTER_SPORTS())} (winter sports - snowboarding, snowshoeing, etc)
+			${formatChannel(channels.hiking)} (hiking, backpacking, ultralight, thru-hiking)
+			${formatChannel(channels.camping)} (frontcountry camping, car camping, boondocking, van life)
+			${formatChannel(channels.photos)} (showcasing photos of the outdoors)
+			${formatChannel(channels.tripReports)} (trip reports)
+			${formatChannel(channels.alpine)} (mountaineering and alpine)
+			${formatChannel(channels.biking)} (mountain biking and bike touring)
+			${formatChannel(channels.climbing)} (rock climbing and bouldering)
+			${formatChannel(channels.nature)} (wildlife, foraging, ecology, etc)
+			${formatChannel(channels.onTheWater)} (boating, kayaking, etc)
+			${formatChannel(channels.winterSports)} (winter sports - snowboarding, snowshoeing, etc)
 
-			${formatChannel(await CHANNEL_MEETUPS())} (meetups channel for finding people to go on trips/outings with)
-			${formatChannel(await CHANNEL_INTRODUCTIONS())} (users send a message introducing themselves to the group)
+			${formatChannel(channels.meetups)} (meetups channel for finding people to go on trips/outings with)
+			${formatChannel(channels.introductions)} (users send a message introducing themselves to the group)
 
 			**You are currently responding in the ${formatChannel(currentChannel)} channel.**
 

@@ -3,7 +3,7 @@
 import { Events, Listener } from "@sapphire/framework";
 import type { Message, NewsChannel, Channel } from "discord.js";
 
-import { CHANNEL_MODLOG, CHANNEL_TOWN_HALL } from "#lib/loadDiscordObjects";
+import { channels } from "#lib/discordObjects";
 
 export class AutoPublishListener extends Listener {
 	public constructor(
@@ -17,12 +17,13 @@ export class AutoPublishListener extends Listener {
 	}
 
 	public async run(message: Message) {
-		const channels: Channel[] = [
+		const announcementChannels: Channel[] = [
 			// type the array as any kind of channel to make TS happy when doing the .inclues() below
-			await CHANNEL_MODLOG(),
-			await CHANNEL_TOWN_HALL(),
+			channels.modlog,
+			channels.townHall,
 		] satisfies NewsChannel[]; //make sure we only put announcement channels here
 
-		if (channels.includes(message.channel)) await message.crosspost();
+		if (announcementChannels.includes(message.channel))
+			await message.crosspost();
 	}
 }

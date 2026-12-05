@@ -2,7 +2,7 @@ import { Events, Listener } from "@sapphire/framework";
 import { container } from "@sapphire/framework";
 import { AuditLogEvent, Guild, GuildAuditLogsEntry } from "discord.js";
 
-import { GUILD } from "#lib/loadDiscordObjects";
+import { guild as homeGuild } from "#lib/discordObjects";
 import { unban } from "#lib/moderation/actions/users/unban";
 
 export class UnbanListener extends Listener {
@@ -21,7 +21,7 @@ export class UnbanListener extends Listener {
 		if (auditLog.action !== AuditLogEvent.MemberBanRemove) return;
 
 		//if not from main guild, ignore
-		if (guild !== (await GUILD())) return;
+		if (guild !== homeGuild) return;
 
 		//get target
 		if (!auditLog.targetId) return;

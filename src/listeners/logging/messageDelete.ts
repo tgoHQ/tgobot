@@ -11,17 +11,15 @@ import {
 } from "discord.js";
 
 import { colors } from "#config/colors";
-import { CHANNEL_LOG, GUILD } from "#lib/loadDiscordObjects";
+import { channels, guild } from "#lib/discordObjects";
 import { removeTabs } from "#util/removeTabs";
 
 export class MessageDeleteListener extends Listener {
 	public async run(message: Message | PartialMessage) {
 		if (message.partial) return; //todo handle partials here by refetching the message. this will allow for logging of older message that are uncached
-		if (!message.guild || message.guild !== (await GUILD())) return; //if message deleted is not from main guild, return
+		if (!message.guild || message.guild !== guild) return; //if message deleted is not from main guild, return
 
-		const logChannel = await CHANNEL_LOG();
-
-		if (message.channel === logChannel) return; //if message deleted is from the log channel, return
+		if (message.channel === channels.log) return; //if message deleted is from the log channel, return
 
 		//deleted attachments get purged from the cdn, so re-upload them to keep them viewable in the log
 		const images = message.attachments
@@ -61,7 +59,7 @@ export class MessageDeleteListener extends Listener {
 			);
 		}
 
-		await logChannel.send({
+		await channels.log.send({
 			components: [component],
 			files: images.map(({ attachment, name }) => ({ attachment, name })),
 			flags: [MessageFlags.IsComponentsV2],

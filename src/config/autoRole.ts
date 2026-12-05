@@ -1,51 +1,42 @@
 import type { AutoRoleConfigRule } from "#lib/autoRole/logic";
-import {
-	ROLE_MODERATOR_BASE,
-	ROLE_MODERATOR_COSMETIC,
-	ROLE_EXPERT,
-	ROLE_PERKS,
-	ROLE_BOOSTER_BASE,
-	ROLE_BOOSTER_COSMETIC,
-	ROLE_PATRON_BASE,
-	ROLE_PATRON_COSMETIC,
-} from "#lib/loadDiscordObjects";
+import { roles } from "#lib/discordObjects";
 
-export async function getAutoRoleConfig(): Promise<AutoRoleConfigRule[]> {
+export function getAutoRoleConfig(): AutoRoleConfigRule[] {
 	return [
 		{
-			role: await ROLE_PERKS(),
+			role: roles.perks,
 			mode: "sync",
 			roleRequirements: {
 				roles: [
-					await ROLE_MODERATOR_BASE(),
-					await ROLE_EXPERT(),
-					await ROLE_BOOSTER_BASE(),
-					await ROLE_PATRON_BASE(),
+					roles.moderatorBase,
+					roles.expert,
+					roles.boosterBase,
+					roles.patronBase,
 				],
 				type: "any",
 			},
 		},
 		{
-			role: await ROLE_BOOSTER_COSMETIC(),
+			role: roles.boosterCosmetic,
 			mode: "remove",
 			roleRequirements: {
-				roles: [await ROLE_BOOSTER_BASE()],
+				roles: [roles.boosterBase],
 				type: "all",
 			},
 		},
 		{
-			role: await ROLE_PATRON_COSMETIC(),
+			role: roles.patronCosmetic,
 			mode: "remove",
 			roleRequirements: {
-				roles: [await ROLE_PATRON_BASE()],
+				roles: [roles.patronBase],
 				type: "all",
 			},
 		},
 		{
-			role: await ROLE_MODERATOR_COSMETIC(),
+			role: roles.moderatorCosmetic,
 			mode: "sync",
 			roleRequirements: {
-				roles: [await ROLE_MODERATOR_BASE()],
+				roles: [roles.moderatorBase],
 				type: "all",
 			},
 		},

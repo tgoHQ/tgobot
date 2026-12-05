@@ -3,7 +3,7 @@ import { ChannelType } from "discord.js";
 import humanizeDuration from "humanize-duration";
 
 import { Emoji } from "#config/emoji";
-import { ROLE_VCPING } from "#lib/loadDiscordObjects";
+import { roles } from "#lib/discordObjects";
 import { getDuration } from "#util/getDuration";
 
 const MIN_CONNECTED_USERS = 3;
@@ -64,7 +64,7 @@ export class VcPingCommand extends Command {
 		}, COOLDOWN);
 
 		await interaction.reply(
-			`${Emoji.Call} ${await ROLE_VCPING()}, there are ${connected} people in ${channel}!`,
+			`${Emoji.Call} ${roles.vcPing}, there are ${connected} people in ${channel}!`,
 		);
 	}
 }

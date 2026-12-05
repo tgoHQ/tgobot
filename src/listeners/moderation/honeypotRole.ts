@@ -1,8 +1,7 @@
 import { Listener, Events } from "@sapphire/framework";
 import { GuildMember } from "discord.js";
 
-import { ROLE_HONEYPOT_ID } from "#lib/loadDiscordObjects";
-import { CHANNEL_ALERT } from "#lib/loadDiscordObjects";
+import { channels, roles } from "#lib/discordObjects";
 
 export class HoneypotListener extends Listener {
 	public constructor(
@@ -16,16 +15,12 @@ export class HoneypotListener extends Listener {
 	}
 
 	public async run(oldMember: GuildMember, newMember: GuildMember) {
-		const honeypotRole = await ROLE_HONEYPOT_ID();
-
 		//if newMember doesn't have the honeypot role, return
-		if (!newMember.roles.cache.has(honeypotRole.id)) return;
+		if (!newMember.roles.cache.has(roles.honeypot.id)) return;
 
 		//if oldMember already had the honeypot role, return
-		if (oldMember.roles.cache.has(honeypotRole.id)) return;
+		if (oldMember.roles.cache.has(roles.honeypot.id)) return;
 
-		const alertsChannel = await CHANNEL_ALERT();
-
-		await alertsChannel.send(`${newMember} has selected the honeypot role.`);
+		await channels.alert.send(`${newMember} has selected the honeypot role.`);
 	}
 }

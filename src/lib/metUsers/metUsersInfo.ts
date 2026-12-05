@@ -1,7 +1,7 @@
 import { ContainerBuilder } from "discord.js";
 
 import { colors } from "#config/colors";
-import { CHANNEL_BOTS } from "#lib/loadDiscordObjects";
+import { channels } from "#lib/discordObjects";
 import { irlCommandMention } from "#lib/metUsers/metUsersCommand";
 import { removeTabs } from "#util/removeTabs";
 
@@ -9,7 +9,6 @@ import { removeTabs } from "#util/removeTabs";
 export async function buildMetUsersInfo() {
 	const recordMention = await irlCommandMention("record");
 	const checkMention = await irlCommandMention("check");
-	const botsChannel = await CHANNEL_BOTS();
 
 	return new ContainerBuilder()
 		.setAccentColor(colors.staffGreen.decimal)
@@ -26,7 +25,7 @@ export async function buildMetUsersInfo() {
 			text.setContent(
 				removeTabs(`
 					### Recording someone you met
-					After you meet up with someone, use ${recordMention}. It shows on both of your lists, and the other person gets a ping in ${botsChannel}.
+					After you meet up with someone, use ${recordMention}. It shows on both of your lists, and the other person gets a ping in ${channels.bots}.
 
 					### Checking who someone has met
 					Use ${checkMention}, or right-click someone and choose **Apps > Check Met IRL**.

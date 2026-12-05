@@ -12,7 +12,7 @@ import {
 
 import { colors } from "#config/colors";
 import { env } from "#env";
-import { CHANNEL_LOG } from "#lib/loadDiscordObjects";
+import { channels } from "#lib/discordObjects";
 import { removeTabs } from "#util/removeTabs";
 
 /**
@@ -33,7 +33,7 @@ async function resolveReaction(
 
 		if (message.guild?.id !== env.GUILD_ID) return null; //if reaction is not from main guild, ignore
 		if (fullUser.bot) return null; //if the reactor is a bot, ignore
-		if (message.channel === (await CHANNEL_LOG())) return null; //don't log reactions on the log channel itself
+		if (message.channel === channels.log) return null; //don't log reactions on the log channel itself
 
 		return { reaction: fullReaction, user: fullUser, message };
 	} catch {
@@ -74,9 +74,7 @@ export class MessageReactionAddListener extends Listener {
 			])
 			.setAccentColor(colors.staffGreen.decimal);
 
-		await (
-			await CHANNEL_LOG()
-		).send({
+		await channels.log.send({
 			components: [component],
 			flags: [MessageFlags.IsComponentsV2],
 			allowedMentions: {},
@@ -116,9 +114,7 @@ export class MessageReactionRemoveListener extends Listener {
 			])
 			.setAccentColor(colors.red.decimal);
 
-		await (
-			await CHANNEL_LOG()
-		).send({
+		await channels.log.send({
 			components: [component],
 			flags: [MessageFlags.IsComponentsV2],
 			allowedMentions: {},

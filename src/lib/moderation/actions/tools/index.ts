@@ -1,7 +1,7 @@
 import { User, EmbedBuilder } from "discord.js";
 
 import { colors } from "#config/colors";
-import { CHANNEL_MODLOG } from "#lib/loadDiscordObjects";
+import { channels } from "#lib/discordObjects";
 
 export async function handleToolModAction({
 	string,
@@ -24,5 +24,5 @@ export async function handleToolModAction({
 }
 
 async function postEmbed(embed: EmbedBuilder) {
-	return (await CHANNEL_MODLOG()).send({ embeds: [embed] });
+	return channels.modlog.send({ embeds: [embed] });
 }

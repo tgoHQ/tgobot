@@ -1,7 +1,7 @@
 import { Events, Listener } from "@sapphire/framework";
 import { Message } from "discord.js";
 
-import { ROLE_ATTACHMENTS } from "#lib/loadDiscordObjects";
+import { roles } from "#lib/discordObjects";
 
 export class AttachmentsRoleListener extends Listener {
 	public constructor(
@@ -30,11 +30,10 @@ export class AttachmentsRoleListener extends Listener {
 		if (!message.member) return;
 
 		// get the role
-		const attachmentsRole = await ROLE_ATTACHMENTS();
 
 		// only add the role if they don't already have it
-		if (message.member.roles.cache.has(attachmentsRole.id)) return;
+		if (message.member.roles.cache.has(roles.attachments.id)) return;
 
-		await message.member.roles.add(attachmentsRole);
+		await message.member.roles.add(roles.attachments);
 	}
 }

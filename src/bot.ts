@@ -4,10 +4,11 @@ import {
 	SapphireClient,
 } from "@sapphire/framework";
 import "@sapphire/plugin-hmr/register";
-import { GatewayIntentBits, Partials } from "discord.js";
+import { Events, GatewayIntentBits, Partials } from "discord.js";
 
 import { env } from "#env";
 import { initializeCronJobs } from "#jobs/index";
+import { resolveDiscordObjects } from "#lib/discordObjects";
 
 //delete all existing commands and repopulate each time the bot starts
 //https://sapphirejs.dev/docs/Guide/commands/application-commands/application-command-registry/advanced/setting-global-behavior-when-not-identical
@@ -40,6 +41,12 @@ const client = new SapphireClient({
 	hmr: {
 		enabled: process.env["NODE_ENV"] !== "production",
 	},
+});
+
+// a plain discord.js listener registered before login runs ahead of every Sapphire ready listener,
+// and a throw here stops the bot instead of being logged as a listener error
+client.once(Events.ClientReady, (readyClient) => {
+	resolveDiscordObjects(readyClient);
 });
 
 await client.login(env.TOKEN);

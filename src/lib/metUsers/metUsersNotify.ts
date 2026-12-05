@@ -6,14 +6,12 @@ import {
 } from "discord.js";
 
 import { colors } from "#config/colors";
-import { CHANNEL_BOTS, CHANNEL_MOD_CHAT } from "#lib/loadDiscordObjects";
+import { channels } from "#lib/discordObjects";
 import type { MetUser } from "#lib/metUsers/metUsers";
 
 /** pings the member who was recorded as met, in the bots channel */
 export async function sendMetUserPing(metUser: MetUser) {
-	await (
-		await CHANNEL_BOTS()
-	).send({
+	await channels.bots.send({
 		content: `Hi, <@${metUser.metUserId}>! <@${metUser.recorderId}> recorded that you two met IRL! It now shows on both of your Met IRL lists.\n-# Never met them? Let the mods know.`,
 		allowedMentions: { users: [metUser.metUserId] },
 	});
@@ -21,9 +19,7 @@ export async function sendMetUserPing(metUser: MetUser) {
 
 /** posts a new meetup to mod chat */
 export async function sendMetUserModMessage(metUser: MetUser) {
-	await (
-		await CHANNEL_MOD_CHAT()
-	).send({
+	await channels.modChat.send({
 		components: [
 			new ContainerBuilder()
 				.setAccentColor(colors.staffGreen.decimal)

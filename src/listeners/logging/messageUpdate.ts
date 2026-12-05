@@ -8,7 +8,7 @@ import {
 
 import { colors } from "#config/colors";
 import { env } from "#env";
-import { CHANNEL_LOG } from "#lib/loadDiscordObjects";
+import { channels } from "#lib/discordObjects";
 import { removeTabs } from "#util/removeTabs";
 
 export class MessageUpdateListener extends Listener {
@@ -36,9 +36,7 @@ export class MessageUpdateListener extends Listener {
 			])
 			.setAccentColor(colors.blue.decimal);
 
-		await (
-			await CHANNEL_LOG()
-		).send({
+		await channels.log.send({
 			components: [component],
 			flags: [MessageFlags.IsComponentsV2],
 			allowedMentions: {},
