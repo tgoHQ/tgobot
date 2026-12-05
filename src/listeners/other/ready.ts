@@ -1,6 +1,7 @@
 import { Events, Listener } from "@sapphire/framework";
 import { Client } from "discord.js";
 import { setRotatingPresence } from "#lib/rotatePresence";
+import { syncInfoMessages } from "#lib/infoChannel/syncInfoMessages";
 
 export class ReadyListener extends Listener {
 	public constructor(
@@ -14,9 +15,10 @@ export class ReadyListener extends Listener {
 		});
 	}
 
-	public run(client: Client) {
+	public async run(client: Client) {
 		client.logger.info(`Logged in as ${client.user?.displayName}`);
 
 		setRotatingPresence();
+		await syncInfoMessages();
 	}
 }
