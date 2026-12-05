@@ -1,8 +1,14 @@
 import { colors } from "#util/colors";
 import { CHANNEL_MODLOG } from "#lib/loadDiscordObjects";
 import { UserNote } from "#lib/moderation/userNotes";
-import { type User, EmbedBuilder } from "discord.js";
-import { removeTabs } from "#util/removeTabs";
+import {
+	type User,
+	ButtonBuilder,
+	ButtonStyle,
+	ContainerBuilder,
+	EmbedBuilder,
+	MessageFlags,
+} from "discord.js";
 
 type HandleUserModActionOpts = {
 	/** the user who is being actioned */
@@ -30,17 +36,40 @@ async function dmTargetUser({
 }: HandleUserModActionOpts) {
 	try {
 		await targetUser.send({
-			content: removeTabs(`
-				You have recieved a moderation action on The Great Outdoors.
-				### Action
-				${string}
-				### Reason
-				${reason ?? "No reason provided."}
-				### Author
-				${author}
-
-				You can review our [moderation policies](https://docs.google.com/document/d/1q-EzLayHiIS-cDfmuWoJwnuKGfVc7d2sjX7_LEIuTMA/) or [submit an appeal](https://forms.gle/4jWKXXXjWPhp9GbW6).
-			`),
+			components: [
+				new ContainerBuilder()
+					.setAccentColor(colors.staffGreen.decimal)
+					.addTextDisplayComponents((text) =>
+						text.setContent(
+							"## Moderation action\nYou received a moderation action on **The Great Outdoors**.",
+						),
+					)
+					.addSeparatorComponents((separator) => separator)
+					.addTextDisplayComponents((text) =>
+						text.setContent(
+							`**Action**\n${string}\n\n**Reason**\n>>> ${reason ?? "No reason provided."}`,
+						),
+					)
+					.addTextDisplayComponents((text) =>
+						text.setContent(`-# Issued by ${author}`),
+					)
+					.addSeparatorComponents((separator) => separator)
+					.addActionRowComponents((row) =>
+						row.setComponents(
+							new ButtonBuilder()
+								.setStyle(ButtonStyle.Link)
+								.setLabel("Moderation policies")
+								.setURL(
+									"https://docs.google.com/document/d/1q-EzLayHiIS-cDfmuWoJwnuKGfVc7d2sjX7_LEIuTMA/",
+								),
+							new ButtonBuilder()
+								.setStyle(ButtonStyle.Link)
+								.setLabel("Submit an appeal")
+								.setURL("https://forms.gle/4jWKXXXjWPhp9GbW6"),
+						),
+					),
+			],
+			flags: MessageFlags.IsComponentsV2,
 		});
 	} catch {}
 }
