@@ -48,7 +48,7 @@ export class MoveCommand extends Command {
 			)}\` has been moved here from ${responseURL}.`,
 		);
 
-		interaction.editReply(
+		await interaction.editReply(
 			`The conversation about \`${interaction.options.getString(
 				"topic",
 				true,

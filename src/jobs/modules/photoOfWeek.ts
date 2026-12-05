@@ -84,7 +84,7 @@ async function photoOfTheWeek() {
 	await winnerThread.setAppliedTags([TAG.id, ...existingTagsCleaned]);
 
 	//post in town-hall channel
-	TOWN_HALL.send({
+	await TOWN_HALL.send({
 		content: `### Photo of the Week\n\nCongrats to <@${winnerThread.ownerId}> for winning Photo of the Week with their post ${winnerThread.url}!`,
 	});
 }

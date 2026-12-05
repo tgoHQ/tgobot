@@ -30,7 +30,7 @@ export class MeetupsAutoMessageListener extends Listener {
 
 		await sleep(6000);
 
-		thread.send({
+		await thread.send({
 			components: [
 				new TextDisplayBuilder().setContent(member.user!.toString()),
 				new ContainerBuilder()

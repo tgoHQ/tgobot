@@ -44,7 +44,9 @@ export class GuildMemberAddListener extends Listener {
 					),
 			);
 
-		(await CHANNEL_LOG()).send({
+		await (
+			await CHANNEL_LOG()
+		).send({
 			components: [component],
 			flags: MessageFlags.IsComponentsV2,
 			allowedMentions: {},

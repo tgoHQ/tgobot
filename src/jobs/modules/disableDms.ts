@@ -7,7 +7,7 @@ export const disableDms: CronJob = {
 	schedule: "0 0,12 * * *",
 	execute: async () => {
 		const guild = await GUILD();
-		guild.setIncidentActions({
+		await guild.setIncidentActions({
 			dmsDisabledUntil: new Date(Date.now() + getDuration.hours(12)),
 		});
 	},

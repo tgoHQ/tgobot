@@ -27,7 +27,7 @@ export class IntroductionsAutoMessageListener extends Listener {
 		const minCharacters = 10;
 
 		if (message.content.length < minCharacters) {
-			message.delete();
+			await message.delete();
 
 			try {
 				await message.author.send(
@@ -38,14 +38,14 @@ export class IntroductionsAutoMessageListener extends Listener {
 			return;
 		}
 
-		message.react("👋");
-		message.member?.roles.add(await ROLE_INTRODUCED());
+		await message.react("👋");
+		await message.member?.roles.add(await ROLE_INTRODUCED());
 
 		const thread = await message.startThread({
 			name: message.author.displayName,
 		});
 
-		thread.sendTyping();
+		await thread.sendTyping();
 
 		const { text } = await chatbot({
 			instructions: removeTabs(`
@@ -58,7 +58,7 @@ export class IntroductionsAutoMessageListener extends Listener {
 			cache: false,
 		});
 
-		thread.send(
+		await thread.send(
 			removeTabs(`
 				${text}
 				-# I am a bot.

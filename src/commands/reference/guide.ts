@@ -40,7 +40,7 @@ export class GuideCommand extends Command {
 		interaction: Command.ChatInputCommandInteraction,
 	) {
 		const taggedUser = interaction.options.getUser("user", false);
-		interaction.reply({
+		await interaction.reply({
 			content: `${interaction.options.getString("query", true)}\n${
 				taggedUser ?? ""
 			}`,

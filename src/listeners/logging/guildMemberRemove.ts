@@ -44,7 +44,9 @@ export class GuildMemberRemoveListener extends Listener {
 				),
 		];
 
-		(await CHANNEL_LOG()).send({
+		await (
+			await CHANNEL_LOG()
+		).send({
 			components,
 			flags: MessageFlags.IsComponentsV2,
 		});
@@ -52,7 +54,9 @@ export class GuildMemberRemoveListener extends Listener {
 		const leavingRole = await ROLE_LEAVING_ALERT_ID();
 
 		if (member.roles.cache.has(leavingRole.id)) {
-			(await CHANNEL_ALERT()).send({
+			await (
+				await CHANNEL_ALERT()
+			).send({
 				components,
 				flags: MessageFlags.IsComponentsV2,
 			});

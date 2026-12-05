@@ -19,6 +19,6 @@ export class HowdyListener extends Listener {
 			message.content.toLowerCase().match(/howdy/) ||
 			message.content === "🤠"
 		)
-			message.react("🤠");
+			await message.react("🤠");
 	}
 }

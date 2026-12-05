@@ -32,13 +32,12 @@ export class ReadyListener extends Listener {
 			await thread.setLocked(true);
 
 			//delete the post in 5 minutes
-			setTimeout(() => {
-				thread.delete();
-			}, getDuration.minutes(5));
+			await sleep(getDuration.minutes(5));
+			await thread.delete();
 			return;
 		}
 
-		post?.reply(
+		await post?.reply(
 			removeTabs(
 				`Thanks for posting! Here are a few guidelines to remember.
 

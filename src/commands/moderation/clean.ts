@@ -49,7 +49,7 @@ export class CleanCommand extends Command {
 	public override async chatInputRun(
 		interaction: Command.ChatInputCommandInteraction,
 	) {
-		interaction.reply(
+		await interaction.reply(
 			await bulkDelete({
 				targetChannel: interaction.options.getChannel("channel", true, [
 					ChannelType.GuildText,

@@ -30,7 +30,7 @@ export class ContextCommand extends Command {
 		if (!interaction.isMessageContextMenuCommand()) return;
 		if (!interaction.channel || interaction.channel.isDMBased()) return;
 
-		interaction.deferReply({ ephemeral: true });
+		await interaction.deferReply({ ephemeral: true });
 
 		const response = await chatbot({
 			instructions: removeTabs(`
@@ -72,7 +72,7 @@ export class ContextCommand extends Command {
 			allowedMentions: {},
 		});
 
-		interaction.editReply({
+		await interaction.editReply({
 			content: "Command successful.",
 		});
 	}

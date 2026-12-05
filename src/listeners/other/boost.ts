@@ -64,7 +64,7 @@ export class ReadyListener extends Listener {
 			await message.react("🔥");
 
 			//give them the booster cosmetic role by default
-			newMember.roles.add(cosmeticRole);
+			await newMember.roles.add(cosmeticRole);
 
 			//send them a message
 			const messageContent = removeTabs(`
@@ -73,12 +73,14 @@ export class ReadyListener extends Listener {
 				We're glad you're enjoying the server. You can check out ${await CHANNEL_INFO()} for more information about your booster perks, and run the </boosteroptions:1438358186921955388> command to manage your perk settings. If you have any questions, feel free to ask by opening a ticket with \`/tickets open\`!
 			`);
 
-			(await CHANNEL_BOTS()).send(messageContent);
+			await (await CHANNEL_BOTS()).send(messageContent);
 		}
 
 		//if old member was boosting, and new member is not boosting
 		if (oldMember.premiumSince && !newMember.premiumSince) {
-			(await CHANNEL_ALERT()).send({
+			await (
+				await CHANNEL_ALERT()
+			).send({
 				components: [
 					new TextDisplayBuilder().setContent(newMember.toString()),
 					new ContainerBuilder()

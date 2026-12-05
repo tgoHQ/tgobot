@@ -49,7 +49,9 @@ export class JoinAlertCheckListener extends Listener {
 					),
 			);
 
-		(await CHANNEL_ALERT()).send({
+		await (
+			await CHANNEL_ALERT()
+		).send({
 			components: [component],
 			flags: MessageFlags.IsComponentsV2,
 		});

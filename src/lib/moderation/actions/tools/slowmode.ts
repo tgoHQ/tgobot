@@ -17,7 +17,7 @@ export async function slowmode({
 	/** Slowmode interval in milliseconds */
 	interval: number;
 }) {
-	targetChannel.setRateLimitPerUser(interval / 1000, reason);
+	await targetChannel.setRateLimitPerUser(interval / 1000, reason);
 
 	const string = `${Emoji.Slowmode} Set slowmode to ${humanizeDuration(
 		interval,

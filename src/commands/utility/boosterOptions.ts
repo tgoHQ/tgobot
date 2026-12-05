@@ -43,7 +43,7 @@ export class BoosterOptionsCommand extends Command {
 			await member.roles.remove(cosmeticRole);
 		}
 
-		interaction.reply(
+		await interaction.reply(
 			`Your cosmetic effects were turned ${wantsCosmeticRole ? "on" : "off"}. Thank you for supporting TGO!`,
 		);
 	}

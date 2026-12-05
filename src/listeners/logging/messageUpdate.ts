@@ -36,7 +36,9 @@ export class MessageUpdateListener extends Listener {
 			])
 			.setAccentColor(colors.blue.decimal);
 
-		(await CHANNEL_LOG()).send({
+		await (
+			await CHANNEL_LOG()
+		).send({
 			components: [component],
 			flags: [MessageFlags.IsComponentsV2],
 			allowedMentions: {},

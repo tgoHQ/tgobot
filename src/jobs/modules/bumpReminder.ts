@@ -7,7 +7,7 @@ export const bumpReminder: CronJob = {
 	execute: async () => {
 		const channel = await CHANNEL_BOTS();
 
-		channel.send(
+		await channel.send(
 			"🔔 **Reminder:** Bump the server with </bump:947088344167366698>!",
 		);
 	},

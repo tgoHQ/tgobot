@@ -23,6 +23,6 @@ export class AutoPublishListener extends Listener {
 			await CHANNEL_TOWN_HALL(),
 		] satisfies NewsChannel[]; //make sure we only put announcement channels here
 
-		if (channels.includes(message.channel)) message.crosspost();
+		if (channels.includes(message.channel)) await message.crosspost();
 	}
 }

@@ -46,7 +46,7 @@ export class NoteCommand extends Command {
 		});
 
 		//reply to the command
-		interaction.reply({
+		await interaction.reply({
 			content: `${Emoji.True} Note created on <@${note.userId}> with ID \`${note.id}\`.\n\`\`\`${note.content}\`\`\``,
 			allowedMentions: {},
 		});
