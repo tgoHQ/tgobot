@@ -10,7 +10,7 @@ import { CHANNEL_MEETUPS } from "#lib/loadDiscordObjects";
 import { sleep } from "#util/sleep";
 import { removeTabs } from "#util/removeTabs";
 import { buildMetUsersList } from "#lib/metUsers/metUsersList";
-import { colors } from "#util/colors";
+import { colors } from "#config/colors";
 
 export class MeetupsAutoMessageListener extends Listener {
 	public constructor(

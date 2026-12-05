@@ -63,6 +63,7 @@ CI runs `format:check`, `types`, `build`, and `knip` on every push and pull requ
 src/
   bot.ts                 Entry point: client config, login, cron init
   env.ts                 Zod-validated environment configuration
+  config/                App-level config and constants 
   commands/              Slash & context commands (fun, moderation, reference, utility)
   listeners/             Discord event handlers (autoMod, channels, logging, utilities)
   lib/                   Business logic (moderation, llm, autoRole, linkCleaner, ...)

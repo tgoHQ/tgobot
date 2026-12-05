@@ -1,5 +1,6 @@
-import { colors } from "#util/colors";
-import { Emoji } from "#util/emoji";
+import { colors } from "#config/colors";
+import { MODERATION_POLICY_URL, SERVER_INVITE_URL } from "#config/links";
+import { Emoji } from "#config/emoji";
 import {
 	ROLE_BOOSTER_COSMETIC,
 	ROLE_EXPERT,
@@ -46,7 +47,7 @@ export async function getInfoChannelContent() {
 
 			**5.** Explicitly political topics, and topics that are socially controversial in a way not directly related to outdoor recreation, should be avoided.
 
-			These guidelines are derived from the server's [moderation policy](https://docs.google.com/document/d/1q-EzLayHiIS-cDfmuWoJwnuKGfVc7d2sjX7_LEIuTMA/), which lays out how our moderation practices work in greater detail.
+			These guidelines are derived from the server's [moderation policy](${MODERATION_POLICY_URL}), which lays out how our moderation practices work in greater detail.
 			`,
 			accentColor: 14988288,
 		}),
@@ -123,7 +124,7 @@ export async function getInfoChannelContent() {
 			If this server has been valuable to you, consider writing a positive review on [Disboard](https://disboard.org/server/345621611770282004)!
 			### Invite
 			Share our server invite with your friends!
-			https://discord.gg/ErtS8y4
+			${SERVER_INVITE_URL}
 			`,
 			accentColor: colors.booster.decimal,
 		}),

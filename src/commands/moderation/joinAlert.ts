@@ -6,7 +6,7 @@ import {
 	getAllJoinAlerts,
 	getJoinAlertByUser,
 } from "#lib/moderation/joinAlert";
-import { Emoji } from "#util/emoji";
+import { Emoji } from "#config/emoji";
 
 export class JoinAlertCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {

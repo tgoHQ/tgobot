@@ -1,6 +1,6 @@
 import type { User } from "discord.js";
 import { GUILD } from "#lib/loadDiscordObjects";
-import { Emoji } from "#util/emoji";
+import { Emoji } from "#config/emoji";
 import { getDuration } from "#util/getDuration";
 import { handleUserModAction } from "#lib/moderation/actions/users/index";
 

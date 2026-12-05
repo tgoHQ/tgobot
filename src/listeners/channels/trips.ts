@@ -8,7 +8,7 @@ import {
 import { CHANNEL_TRIP_REPORTS } from "#lib/loadDiscordObjects";
 import { sleep } from "#util/sleep";
 import { removeTabs } from "#util/removeTabs";
-import { colors } from "#util/colors";
+import { colors } from "#config/colors";
 
 export class MeetupsAutoMessageListener extends Listener {
 	public constructor(

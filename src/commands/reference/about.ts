@@ -8,9 +8,9 @@ import {
 	SeparatorSpacingSize,
 } from "discord.js";
 import humanizeDuration from "humanize-duration";
-import { Emoji } from "#util/emoji";
+import { Emoji } from "#config/emoji";
 import { removeTabs } from "#util/removeTabs";
-import { colors } from "#util/colors";
+import { colors } from "#config/colors";
 
 export class AboutCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {

@@ -14,7 +14,7 @@ import {
 	CHANNEL_ALERT,
 } from "#lib/loadDiscordObjects";
 import { removeTabs } from "#util/removeTabs";
-import { colors } from "#util/colors";
+import { colors } from "#config/colors";
 
 export class GuildMemberRemoveListener extends Listener {
 	public async run(member: GuildMember) {

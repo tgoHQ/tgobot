@@ -7,7 +7,7 @@ import {
 	SeparatorBuilder,
 	SeparatorSpacingSize,
 } from "discord.js";
-import { colors } from "#util/colors";
+import { colors } from "#config/colors";
 
 import {
 	YosemiteDecimal,

@@ -1,6 +1,6 @@
 import { CHANNEL_MODLOG } from "#lib/loadDiscordObjects";
 import { User, EmbedBuilder } from "discord.js";
-import { colors } from "#util/colors";
+import { colors } from "#config/colors";
 
 export async function handleToolModAction({
 	string,

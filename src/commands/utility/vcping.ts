@@ -2,7 +2,7 @@ import { Command } from "@sapphire/framework";
 
 import { ChannelType } from "discord.js";
 import { ROLE_VCPING } from "#lib/loadDiscordObjects";
-import { Emoji } from "#util/emoji";
+import { Emoji } from "#config/emoji";
 import humanizeDuration from "humanize-duration";
 import { getDuration } from "#util/getDuration";
 

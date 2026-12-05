@@ -12,7 +12,7 @@ import {
 	sendMetUserModMessage,
 	sendMetUserPing,
 } from "#lib/metUsers/metUsersNotify";
-import { Emoji } from "#util/emoji";
+import { Emoji } from "#config/emoji";
 
 export class MetUsersRecordModalHandler extends InteractionHandler {
 	public constructor(

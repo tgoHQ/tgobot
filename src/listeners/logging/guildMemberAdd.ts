@@ -10,7 +10,7 @@ import {
 } from "discord.js";
 import humanizeDuration from "humanize-duration";
 import { CHANNEL_LOG } from "#lib/loadDiscordObjects";
-import { colors } from "#util/colors";
+import { colors } from "#config/colors";
 import { removeTabs } from "#util/removeTabs";
 
 export class GuildMemberAddListener extends Listener {

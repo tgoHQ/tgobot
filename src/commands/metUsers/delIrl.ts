@@ -1,7 +1,7 @@
 import { Command } from "@sapphire/framework";
 import { PermissionFlagsBits } from "discord.js";
 import { deleteMetUser } from "#lib/metUsers/metUsers";
-import { Emoji } from "#util/emoji";
+import { Emoji } from "#config/emoji";
 
 export class DelIrlCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {

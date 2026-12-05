@@ -9,7 +9,7 @@ import {
 } from "discord.js";
 import { CHANNEL_ALERT } from "#lib/loadDiscordObjects";
 import { getJoinAlertByUser } from "#lib/moderation/joinAlert";
-import { colors } from "#util/colors";
+import { colors } from "#config/colors";
 import { removeTabs } from "#util/removeTabs";
 
 export class JoinAlertCheckListener extends Listener {

@@ -49,6 +49,8 @@ All roles, channels, and forum tags are referenced by ID from env and exposed as
 
 All configuration (Discord token, guild ID, DB URL, OpenAI key, and every role/channel/tag ID) is validated at startup with a Zod schema and exported as the typed `env` object. Loaded from `.env` via dotenv. Adding any new external ID or secret means adding it to this schema.
 
+`src/config` holds app-level constants.
+
 ### Database — `src/db`
 
 - `schema.ts` — Drizzle table definitions (currently `userNotes`).

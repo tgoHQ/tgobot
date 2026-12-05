@@ -9,7 +9,7 @@ import {
 	ThumbnailBuilder,
 } from "discord.js";
 import humanizeDuration from "humanize-duration";
-import { Emoji } from "#util/emoji";
+import { Emoji } from "#config/emoji";
 import { GUILD } from "#lib/loadDiscordObjects";
 import { UserNote } from "#lib/moderation/userNotes";
 import { getJoinAlertByUser } from "#lib/moderation/joinAlert";

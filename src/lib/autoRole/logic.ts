@@ -2,7 +2,7 @@
 // todo this is spaghetti and needs more comments
 
 import { Role, GuildMember } from "discord.js";
-import { getAutoRoleConfig } from "#lib/autoRole/config";
+import { getAutoRoleConfig } from "#config/autoRole";
 
 export type AutoRoleConfigRule = {
 	/** the role to be automated */

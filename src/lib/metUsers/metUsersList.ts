@@ -7,7 +7,7 @@ import {
 	type User,
 } from "discord.js";
 import { getMetUsers, getOtherUserId } from "#lib/metUsers/metUsers";
-import { colors } from "#util/colors";
+import { colors } from "#config/colors";
 
 /** message components listing who a user has met up with */
 export async function buildMetUsersList(

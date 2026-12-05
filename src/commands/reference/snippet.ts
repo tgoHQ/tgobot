@@ -11,7 +11,7 @@ import {
 	AutocompleteInteraction,
 } from "discord.js";
 import { removeTabs } from "#util/removeTabs";
-import { colors } from "#util/colors";
+import { colors } from "#config/colors";
 
 const snippets: Snippet[] = [
 	{

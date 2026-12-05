@@ -1,4 +1,5 @@
-import { colors } from "#util/colors";
+import { colors } from "#config/colors";
+import { MODERATION_POLICY_URL } from "#config/links";
 import { CHANNEL_MODLOG } from "#lib/loadDiscordObjects";
 import { UserNote } from "#lib/moderation/userNotes";
 import {
@@ -59,9 +60,7 @@ async function dmTargetUser({
 							new ButtonBuilder()
 								.setStyle(ButtonStyle.Link)
 								.setLabel("Moderation policies")
-								.setURL(
-									"https://docs.google.com/document/d/1q-EzLayHiIS-cDfmuWoJwnuKGfVc7d2sjX7_LEIuTMA/",
-								),
+								.setURL(MODERATION_POLICY_URL),
 							new ButtonBuilder()
 								.setStyle(ButtonStyle.Link)
 								.setLabel("Submit an appeal")

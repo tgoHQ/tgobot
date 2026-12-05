@@ -11,7 +11,7 @@ import {
 	Events,
 } from "discord.js";
 import { CHANNEL_LOG, GUILD } from "#lib/loadDiscordObjects";
-import { colors } from "#util/colors";
+import { colors } from "#config/colors";
 import { removeTabs } from "#util/removeTabs";
 
 export class BulkDeleteListener extends Listener {

@@ -1,5 +1,5 @@
 import { ContainerBuilder } from "discord.js";
-import { colors } from "#util/colors";
+import { colors } from "#config/colors";
 import { removeTabs } from "#util/removeTabs";
 import { irlCommandMention } from "#lib/metUsers/metUsersCommand";
 import { CHANNEL_BOTS } from "#lib/loadDiscordObjects";
