@@ -1,11 +1,12 @@
 import { Events, Listener } from "@sapphire/framework";
-import { Message } from "discord.js";
+import { Message, RESTJSONErrorCodes } from "discord.js";
 
 import { chatbot } from "#lib/llm/chatbot";
 import {
 	CHANNEL_INTRODUCTIONS,
 	ROLE_INTRODUCED,
 } from "#lib/loadDiscordObjects";
+import { isDiscordApiError } from "#util/isDiscordApiError";
 import { removeTabs } from "#util/removeTabs";
 
 export class IntroductionsAutoMessageListener extends Listener {
@@ -33,7 +34,16 @@ export class IntroductionsAutoMessageListener extends Listener {
 				await message.author.send(
 					`Introduction messages must be at least ${minCharacters} characters long! Your message was: \n\`\`\`${message.content}\`\`\``,
 				);
-			} catch {}
+			} catch (error) {
+				// the user has DMs closed
+				if (
+					!isDiscordApiError(
+						error,
+						RESTJSONErrorCodes.CannotSendMessagesToThisUser,
+					)
+				)
+					throw error;
+			}
 
 			return;
 		}

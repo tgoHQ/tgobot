@@ -136,7 +136,9 @@ export async function CHANNEL_ALPINE() {
 
 // FORUM CHANNEL TAGS //
 async function fetchTag(channel: ForumChannel, id: string) {
-	const tag = channel.availableTags.find((tag) => tag.id === id);
+	const tag = channel.availableTags.find(
+		(availableTag) => availableTag.id === id,
+	);
 
 	if (!tag) throw new Error(`Tag ${id} not found`);
 

@@ -1,5 +1,5 @@
 import { Command } from "@sapphire/framework";
-import { AutocompleteInteraction } from "discord.js";
+import { AutocompleteInteraction, MessageFlags } from "discord.js";
 import { z } from "zod";
 
 import { env } from "#env";
@@ -53,7 +53,9 @@ export class GuideCommand extends Command {
 			content: `${interaction.options.getString("query", true)}\n${
 				taggedUser ?? ""
 			}`,
-			ephemeral: !!interaction.options.getBoolean("hidden", false),
+			flags: interaction.options.getBoolean("hidden")
+				? MessageFlags.Ephemeral
+				: undefined,
 		});
 	}
 
@@ -70,7 +72,7 @@ export class GuideCommand extends Command {
 		return interaction.respond(
 			results.map((match) => ({
 				name: `🔗 ${match.meta.title} (${match.raw_url
-					.substr(1, match.raw_url.length - 2)
+					.slice(1, -1)
 					.replaceAll("/", " > ")})`,
 				value: match.url,
 			})),

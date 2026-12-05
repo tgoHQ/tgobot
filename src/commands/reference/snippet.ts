@@ -317,8 +317,9 @@ export class SnippetCommand extends Command {
 
 		await interaction.reply({
 			components: [component],
-			flags: MessageFlags.IsComponentsV2,
-			ephemeral: !!interaction.options.getBoolean("hidden", false),
+			flags: interaction.options.getBoolean("hidden")
+				? [MessageFlags.IsComponentsV2, MessageFlags.Ephemeral]
+				: MessageFlags.IsComponentsV2,
 		});
 	}
 }

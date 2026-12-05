@@ -42,6 +42,8 @@ export default defineConfig({
 		"typescript/restrict-template-expressions": "off",
 		// Discord API calls often must run in order (message order, reply chains, edits to one member)
 		"no-await-in-loop": "off",
+		// handlers mix `return interaction.reply(...)` with bare `return;` guards; tsc's noImplicitReturns covers real misses
+		"typescript/consistent-return": "off",
 		// its suggested fix mutates the source objects, and copying is the intent
 		"oxc/no-map-spread": "off",
 	},

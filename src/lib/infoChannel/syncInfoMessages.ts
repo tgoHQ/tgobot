@@ -27,7 +27,7 @@ export async function syncInfoMessages() {
 	const messages = await channel.messages.fetch();
 	const ownMessages = [...messages.values()]
 		.filter((message) => message.author.id === message.client.user.id)
-		.sort((a, b) => a.createdTimestamp - b.createdTimestamp);
+		.toSorted((a, b) => a.createdTimestamp - b.createdTimestamp);
 
 	const postedContainers = ownMessages
 		.flatMap((message) => message.components)

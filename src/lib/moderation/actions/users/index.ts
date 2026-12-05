@@ -5,12 +5,14 @@ import {
 	ContainerBuilder,
 	EmbedBuilder,
 	MessageFlags,
+	RESTJSONErrorCodes,
 } from "discord.js";
 
 import { colors } from "#config/colors";
 import { MODERATION_POLICY_URL } from "#config/links";
 import { CHANNEL_MODLOG } from "#lib/loadDiscordObjects";
 import { UserNote } from "#lib/moderation/userNotes";
+import { isDiscordApiError } from "#util/isDiscordApiError";
 
 type HandleUserModActionOpts = {
 	/** the user who is being actioned */
@@ -71,7 +73,13 @@ async function dmTargetUser({
 			],
 			flags: MessageFlags.IsComponentsV2,
 		});
-	} catch {}
+	} catch (error) {
+		// the user has DMs closed
+		if (
+			!isDiscordApiError(error, RESTJSONErrorCodes.CannotSendMessagesToThisUser)
+		)
+			throw error;
+	}
 }
 
 async function logToUserNotes({

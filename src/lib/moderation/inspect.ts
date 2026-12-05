@@ -7,6 +7,7 @@ import {
 	SeparatorSpacingSize,
 	TextDisplayBuilder,
 	ThumbnailBuilder,
+	RESTJSONErrorCodes,
 } from "discord.js";
 import humanizeDuration from "humanize-duration";
 
@@ -14,6 +15,7 @@ import { Emoji } from "#config/emoji";
 import { GUILD } from "#lib/loadDiscordObjects";
 import { getJoinAlertByUser } from "#lib/moderation/joinAlert";
 import { UserNote } from "#lib/moderation/userNotes";
+import { isDiscordApiError } from "#util/isDiscordApiError";
 import { removeTabs } from "#util/removeTabs";
 
 export async function userInspectComponent(user: User) {
@@ -21,10 +23,13 @@ export async function userInspectComponent(user: User) {
 
 	let member: GuildMember | undefined;
 
-	//this will throw if the user isn't a guild member
 	try {
 		member = await guild.members.fetch(user.id);
-	} catch {}
+	} catch (error) {
+		// the user isn't a guild member
+		if (!isDiscordApiError(error, RESTJSONErrorCodes.UnknownMember))
+			throw error;
+	}
 
 	const memberAge = member ? getMemberAge(member) : null;
 
@@ -48,7 +53,7 @@ export async function userInspectComponent(user: User) {
 
 	// remove last entry because it's always @everyone
 	const roles = member?.roles.cache.map((role) => role).slice(0, -1) ?? [];
-	const rolesSorted = roles.sort((a, b) => b.position - a.position);
+	const rolesSorted = roles.toSorted((a, b) => b.position - a.position);
 
 	const userFlags = user.flags?.toArray() ?? [];
 	const memberFlags = member?.flags.toArray() ?? [];
@@ -68,7 +73,7 @@ export async function userInspectComponent(user: User) {
 		: "";
 
 	const notes = await UserNote.getByUser(user.id);
-	const notesSorted = notes.sort(
+	const notesSorted = notes.toSorted(
 		(a, b) => b.createdAt.getTime() - a.createdAt.getTime(),
 	);
 	const notesFormatted = notesSorted.map((note) =>

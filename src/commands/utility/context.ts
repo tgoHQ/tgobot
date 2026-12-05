@@ -1,5 +1,5 @@
 import { Command } from "@sapphire/framework";
-import { ApplicationCommandType } from "discord.js";
+import { ApplicationCommandType, MessageFlags } from "discord.js";
 import { z } from "zod";
 
 import { chatbot } from "#lib/llm/chatbot";
@@ -30,7 +30,7 @@ export class ContextCommand extends Command {
 		if (!interaction.isMessageContextMenuCommand()) return;
 		if (!interaction.channel || interaction.channel.isDMBased()) return;
 
-		await interaction.deferReply({ ephemeral: true });
+		await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
 		const response = await chatbot({
 			instructions: removeTabs(`

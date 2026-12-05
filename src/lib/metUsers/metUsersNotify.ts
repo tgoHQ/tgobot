@@ -29,7 +29,7 @@ export async function sendMetUserModMessage(metUser: MetUser) {
 				.setAccentColor(colors.staffGreen.decimal)
 				.addTextDisplayComponents((text) =>
 					text.setContent(
-						`## New Met IRL record\n<@${metUser.recorderId}> recorded meeting <@${metUser.metUserId}> IRL\n-# ID \`${metUser.id}\` · ${time(metUser.createdAt, TimestampStyles.ShortDateTime)}`,
+						`## New Met IRL record\n<@${metUser.recorderId}> recorded meeting <@${metUser.metUserId}> IRL\n-# ID \`${metUser.id}\` · ${time(metUser.createdAt, TimestampStyles.LongDateShortTime)}`,
 					),
 				),
 		],

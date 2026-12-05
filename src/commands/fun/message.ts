@@ -1,5 +1,5 @@
 import { Command } from "@sapphire/framework";
-import { PermissionFlagsBits } from "discord.js";
+import { MessageFlags, PermissionFlagsBits } from "discord.js";
 
 import { sleep } from "#util/sleep";
 
@@ -28,7 +28,7 @@ export class MessageCommand extends Command {
 		interaction: Command.ChatInputCommandInteraction,
 	) {
 		await interaction.deferReply({
-			ephemeral: true,
+			flags: MessageFlags.Ephemeral,
 		});
 
 		if (!interaction.channel?.isSendable()) {

@@ -5,6 +5,56 @@ import { Message } from "discord.js";
 import { env } from "#env";
 import { chatbot, type ChatbotMessage } from "#lib/llm/chatbot";
 
+async function processMessage(chainMessage: Message) {
+	const images: FilePart[] = [...chainMessage.attachments.values()].flatMap(
+		(attachment) => {
+			console.log(attachment.contentType);
+
+			if (!attachment.contentType) return [];
+
+			if (!attachment.contentType.startsWith("image/")) {
+				return [];
+			}
+
+			return [
+				{
+					type: "file",
+					mediaType: attachment.contentType,
+					fileName: attachment.name,
+					data: new URL(attachment.url),
+				},
+			];
+		},
+	);
+
+	console.log(images);
+
+	const data: ChatbotMessage = {
+		role:
+			chainMessage.author.id === chainMessage.client.user.id
+				? "assistant"
+				: "user",
+		content: [
+			{
+				type: "text",
+				text: chainMessage.content,
+			},
+			...images,
+		],
+	};
+
+	const repliedTo = chainMessage.reference?.messageId
+		? await chainMessage.channel.messages.fetch(
+				chainMessage.reference.messageId,
+			)
+		: null;
+
+	return {
+		chatbotMessage: data,
+		repliedTo,
+	};
+}
+
 export class SteveAiMessageListener extends Listener {
 	public constructor(
 		context: Listener.LoaderContext,
@@ -41,52 +91,6 @@ export class SteveAiMessageListener extends Listener {
 		const history: ChatbotMessage[] = [];
 		let currentMessage = message;
 
-		async function processMessage(message: Message) {
-			const images: FilePart[] = [...message.attachments.values()].flatMap(
-				(attachment) => {
-					console.log(attachment.contentType);
-
-					if (!attachment.contentType) return [];
-
-					if (!attachment.contentType.startsWith("image/")) {
-						return [];
-					}
-
-					return [
-						{
-							type: "file",
-							mediaType: attachment.contentType,
-							fileName: attachment.name,
-							data: new URL(attachment.url),
-						},
-					];
-				},
-			);
-
-			console.log(images);
-
-			const data: ChatbotMessage = {
-				role:
-					message.author.id === message.client.user.id ? "assistant" : "user",
-				content: [
-					{
-						type: "text",
-						text: message.content,
-					},
-					...images,
-				],
-			};
-
-			const repliedTo = message.reference?.messageId
-				? await message.channel.messages.fetch(message.reference.messageId)
-				: null;
-
-			return {
-				chatbotMessage: data,
-				repliedTo,
-			};
-		}
-
 		// walk up the reply chain to reconstruct the message history
 		while (true) {
 			const { chatbotMessage, repliedTo } =
@@ -99,7 +103,7 @@ export class SteveAiMessageListener extends Listener {
 		}
 
 		const { text } = await chatbot({
-			messages: history.reverse(),
+			messages: history.toReversed(),
 			currentChannel: message.channel,
 			cache: true,
 		});

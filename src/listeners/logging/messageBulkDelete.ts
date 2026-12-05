@@ -49,7 +49,7 @@ export class BulkDeleteListener extends Listener {
 			...new Map(
 				messages
 					.filter((message) => message.author != null)
-					.map((message) => [message.author!.id, message.author!]),
+					.map((message) => [message.author.id, message.author]),
 			).values(),
 		];
 

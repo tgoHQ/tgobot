@@ -88,8 +88,8 @@ export class GradesCommand extends Command {
 		if (!scaleName || !grade) return;
 
 		//find grade scale from input
-		const scale = gradeScales.find((scale) => {
-			return scale.name === scaleName;
+		const scale = gradeScales.find((gradeScale) => {
+			return gradeScale.name === scaleName;
 		});
 
 		if (!scale) return;
@@ -159,7 +159,7 @@ export class GradesCommand extends Command {
 
 		const options = filteredGrades.map((grade) => {
 			return {
-				name: `${grade}`,
+				name: grade,
 				value: `${gradeScale.name}@${grade}`,
 			};
 		});
