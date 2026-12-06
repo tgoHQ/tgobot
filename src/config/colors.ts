@@ -7,6 +7,10 @@ export const colors = {
 		hex: "#ff3131",
 		decimal: 16724273,
 	},
+	yellow: {
+		hex: "#ffff2e",
+		decimal: 16777006,
+	},
 	blue: {
 		hex: "#4a78fc",
 		decimal: 4880636,

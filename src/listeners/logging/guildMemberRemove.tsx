@@ -23,32 +23,36 @@ export class GuildMemberRemoveListener extends Listener {
 			.filter((role) => role.id !== member.guild.id)
 			.sorted((a, b) => b.position - a.position);
 
-		const components = fromJsx(
-			<Container accentColor={colors.staffGreen.decimal}>
-				<Section accessory={<Thumbnail url={member.user.displayAvatarURL()} />}>
-					<Text>{`
-						## User Left
-						${member.user}
-						### Username
-						${member.user.username}
-						### Member For
-						${memberFor}
-						### Roles
-						${memberRoles.size ? memberRoles.map((role) => role.toString()).join(", ") : "None"}
-					`}</Text>
-					<Text>-# ID {member.user.id}</Text>
-				</Section>
-			</Container>,
-		);
+		function memberLeftPost(accentColor: number) {
+			return fromJsx(
+				<Container accentColor={accentColor}>
+					<Section
+						accessory={<Thumbnail url={member.user.displayAvatarURL()} />}
+					>
+						<Text>{`
+							## User Left
+							${member.user}
+							### Username
+							${member.user.username}
+							### Member For
+							${memberFor}
+							### Roles
+							${memberRoles.size ? memberRoles.map((role) => role.toString()).join(", ") : "None"}
+						`}</Text>
+						<Text>-# ID {member.user.id}</Text>
+					</Section>
+				</Container>,
+			);
+		}
 
 		await channels.log.send({
-			components,
+			components: memberLeftPost(colors.staffGreen.decimal),
 			flags: MessageFlags.IsComponentsV2,
 		});
 
 		if (member.roles.cache.has(roles.leavingAlert.id)) {
 			await channels.alert.send({
-				components,
+				components: memberLeftPost(colors.yellow.decimal),
 				flags: MessageFlags.IsComponentsV2,
 			});
 		}
