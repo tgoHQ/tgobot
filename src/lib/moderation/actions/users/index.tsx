@@ -6,7 +6,7 @@ import {
 } from "discord.js";
 
 import { fromJsx } from "#components/fromJsx";
-import { ButtonLink } from "#components/ui/ButtonLink";
+import { ButtonLink } from "#components/ui/Button";
 import { ButtonRow } from "#components/ui/ButtonRow";
 import { Container } from "#components/ui/Container";
 import { Separator } from "#components/ui/Separator";

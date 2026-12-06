@@ -1,4 +1,4 @@
-import { ButtonLink } from "#components/ui/ButtonLink";
+import { ButtonLink } from "#components/ui/Button";
 import { ButtonRow } from "#components/ui/ButtonRow";
 import { Container } from "#components/ui/Container";
 import { Section } from "#components/ui/Section";
