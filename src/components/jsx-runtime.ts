@@ -8,9 +8,12 @@ import type {
 	LabelBuilder,
 	MediaGalleryBuilder,
 	ModalBuilder,
+	RadioGroupBuilder,
 	SectionBuilder,
 	SeparatorBuilder,
+	StringSelectMenuBuilder,
 	TextDisplayBuilder,
+	TextInputBuilder,
 	ThumbnailBuilder,
 	UserSelectMenuBuilder,
 } from "discord.js";
@@ -25,9 +28,12 @@ export declare namespace JSX {
 		| LabelBuilder
 		| MediaGalleryBuilder
 		| ModalBuilder
+		| RadioGroupBuilder
 		| SectionBuilder
 		| SeparatorBuilder
+		| StringSelectMenuBuilder
 		| TextDisplayBuilder
+		| TextInputBuilder
 		| ThumbnailBuilder
 		| UserSelectMenuBuilder;
 	interface ElementChildrenAttribute {
