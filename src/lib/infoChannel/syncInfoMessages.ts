@@ -1,6 +1,5 @@
 import {
 	type APIContainerComponent,
-	ComponentType,
 	ContainerComponent,
 	MessageFlags,
 } from "discord.js";
@@ -8,19 +7,33 @@ import {
 import { channels } from "#lib/discordObjects";
 import { getInfoChannelContent } from "#lib/infoChannel/content";
 
-/** the text and accent colors of the containers, as a string for comparison */
+// what members see; Discord adds ids, defaults, and `null`s that the generated containers lack
+const comparedKeys = new Set([
+	"type",
+	"components",
+	"accessory",
+	"content",
+	"accent_color",
+	"label",
+	"url",
+]);
+
+/** the visible content of the containers, as a string for comparison */
 function contentSignature(containers: APIContainerComponent[]) {
-	return JSON.stringify(
-		containers.map((container) => ({
-			accentColor: container.accent_color ?? null,
-			// Discord stores custom emojis the bot can't use as `:name:`, so compare emojis by name
-			texts: container.components.flatMap((component) =>
-				component.type === ComponentType.TextDisplay
-					? [component.content.replaceAll(/<a?(:\w+:)\d+>/g, "$1")]
-					: [],
-			),
-		})),
-	);
+	return JSON.stringify(containers, (key, value: unknown) => {
+		// keys are "" for the root and indexes for array items, which are always kept
+		const isKept = key === "" || /^\d+$/.test(key) || comparedKeys.has(key);
+		if (!isKept || value === null) return undefined;
+		// Discord stores custom emojis the bot can't use as `:name:`, so compare emojis by name
+		if (typeof value === "string")
+			return value.replaceAll(/<a?(:\w+:)\d+>/g, "$1");
+		// Discord orders some keys differently, e.g. a section's `accessory` before its `components`
+		if (typeof value === "object" && !Array.isArray(value))
+			return Object.fromEntries(
+				Object.entries(value).toSorted(([a], [b]) => a.localeCompare(b)),
+			);
+		return value;
+	});
 }
 
 /** makes the bot's messages in the info channel match `getInfoContainers()`, deleting and reposting all of them when the content differs */
