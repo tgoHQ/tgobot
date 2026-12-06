@@ -13,14 +13,12 @@ import {
 	Aid,
 } from "@openbeta/sandbag";
 import { Command } from "@sapphire/framework";
-import {
-	MessageFlags,
-	ContainerBuilder,
-	TextDisplayBuilder,
-	SeparatorBuilder,
-	SeparatorSpacingSize,
-} from "discord.js";
+import { MessageFlags } from "discord.js";
 
+import { fromJsx } from "#components/fromJsx";
+import { Container } from "#components/ui/Container";
+import { Separator } from "#components/ui/Separator";
+import { Text } from "#components/ui/Text";
 import { colors } from "#config/colors";
 
 // todo sandbag doesn't export an array of all the scales - make a PR to fix this
@@ -102,37 +100,23 @@ export class GradesCommand extends Command {
 			)
 			.join("\n\n");
 
-		const container = new ContainerBuilder()
-			.setAccentColor(colors.staffGreen.decimal)
-			.addTextDisplayComponents(
-				new TextDisplayBuilder().setContent(
-					`# \`${grade}\` | ${scale.displayName}`,
-				),
-			)
-			.addSeparatorComponents(
-				new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Large),
-			)
-			.addTextDisplayComponents(
-				new TextDisplayBuilder().setContent(
-					`**Difficulty:** ${scale.getGradeBand(grade)}`,
-				),
-			)
-			.addSeparatorComponents(
-				new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Large),
-			)
-			.addTextDisplayComponents(
-				new TextDisplayBuilder().setContent(
-					conversionsFormatted.length > 0
-						? conversionsFormatted
-						: "No conversions available.",
-				),
-			);
-
-		//for each scale we can convert to, convert it and add a field to the embed
-
 		await interaction.reply({
 			flags: MessageFlags.IsComponentsV2,
-			components: [container],
+			components: fromJsx(
+				<Container accentColor={colors.staffGreen.decimal}>
+					<Text>
+						# `{grade}` | {scale.displayName}
+					</Text>
+					<Separator spacing="large" />
+					<Text>**Difficulty:** {scale.getGradeBand(grade)}</Text>
+					<Separator spacing="large" />
+					<Text>
+						{conversionsFormatted.length > 0
+							? conversionsFormatted
+							: "No conversions available."}
+					</Text>
+				</Container>,
+			),
 		});
 	}
 
