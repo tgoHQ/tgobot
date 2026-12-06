@@ -1,5 +1,6 @@
 import { ButtonLink } from "#components/ui/ButtonLink";
 import { ButtonRow } from "#components/ui/ButtonRow";
+import { Container } from "#components/ui/Container";
 import { Section } from "#components/ui/Section";
 import { Separator } from "#components/ui/Separator";
 import { Text } from "#components/ui/Text";
@@ -7,16 +8,14 @@ import { colors } from "#config/colors";
 import { Emoji } from "#config/emoji";
 import { MODERATION_POLICY_URL, SERVER_INVITE_URL } from "#config/links";
 import { roles } from "#lib/discordObjects";
-import { InfoSection } from "#lib/infoChannel/InfoSection";
 
 /** the info channel contents, one container per message */
 export function getInfoChannelContent() {
 	return [
-		InfoSection(
-			{
-				heading: `👋 Welcome to The Great Outdoors!`,
-				accentColor: colors.staffGreen.decimal,
-			},
+		Container(
+			{ accentColor: colors.staffGreen.decimal },
+			Text(`## 👋 Welcome to The Great Outdoors!`),
+			Separator({ spacing: "large" }),
 			Text(`
 				This is a space for all outdoor adventurers. Whether you're planning your first hike or breaking FKTs, camping in your back yard or on a mountaintop, looking to learn or to share, you're in the right place!
 
@@ -26,11 +25,10 @@ export function getInfoChannelContent() {
 			`),
 		),
 
-		InfoSection(
-			{
-				heading: `${Emoji.IconsRules} Moderation`,
-				accentColor: 14988288,
-			},
+		Container(
+			{ accentColor: 14988288 },
+			Text(`## ${Emoji.IconsRules} Moderation`),
+			Separator({ spacing: "large" }),
 			Text(`
 				We aim to maintain a positive, welcoming, and productive environment here. You can help accomplish this by abiding by the following guidelines:
 
@@ -56,11 +54,10 @@ export function getInfoChannelContent() {
 			),
 		),
 
-		InfoSection(
-			{
-				heading: `${Emoji.IconsTicket} Contacting the Moderators`,
-				accentColor: colors.blue.decimal,
-			},
+		Container(
+			{ accentColor: colors.blue.decimal },
+			Text(`## ${Emoji.IconsTicket} Contacting the Moderators`),
+			Separator({ spacing: "large" }),
 			Text(`
 				This server uses a ticket system, where you can open a temporary channel to talk to the moderation team in private. The command to open a ticket is \`/tickets open\`. This is the preferred way to send reports. You can also use it to ask questions or contact the staff for any other reason.
 			`),
@@ -79,21 +76,19 @@ export function getInfoChannelContent() {
 			`),
 		),
 
-		InfoSection(
-			{
-				heading: `${Emoji.Helper} Getting Support`,
-				accentColor: 8236543,
-			},
+		Container(
+			{ accentColor: 8236543 },
+			Text(`## ${Emoji.Helper} Getting Support`),
+			Separator({ spacing: "large" }),
 			Text(`
 				TGO's Helpers are friendly community members who are experienced in outdoor adventure. They're hand-picked server ambassadors who will be happy to help you with information about outdoor skills, gear, or places to go. You can spot them by their icon (${Emoji.Helper}) and light green name.
 			`),
 		),
 
-		InfoSection(
-			{
-				heading: `${Emoji.IconsRoles} XP and Levels`,
-				accentColor: 12177919,
-			},
+		Container(
+			{ accentColor: 12177919 },
+			Text(`## ${Emoji.IconsRoles} XP and Levels`),
+			Separator({ spacing: "large" }),
 			Text(`
 				This server uses an XP levelling bot to reward active users with fun roles. Increase your level by chatting on the server. You can check your level with \`/rank\` and view the leaderboard with \`/leaderboard\`.
 
@@ -104,11 +99,10 @@ export function getInfoChannelContent() {
 			`),
 		),
 
-		InfoSection(
-			{
-				heading: `${Emoji.IconsWumpus} Related Projects`,
-				accentColor: 16711847,
-			},
+		Container(
+			{ accentColor: 16711847 },
+			Text(`## ${Emoji.IconsWumpus} Related Projects`),
+			Separator({ spacing: "large" }),
 			Section(
 				{
 					accessory: ButtonLink({
@@ -136,11 +130,10 @@ export function getInfoChannelContent() {
 			),
 		),
 
-		InfoSection(
-			{
-				heading: `${Emoji.Coin} Supporting the Community`,
-				accentColor: 10502655,
-			},
+		Container(
+			{ accentColor: 10502655 },
+			Text(`## ${Emoji.Coin} Supporting the Community`),
+			Separator({ spacing: "large" }),
 			Text(`
 				You can support The Great Outdoors by becoming a ${Emoji.SubscriberIcon}${roles.patronCosmetic} or ${Emoji.BoosterIcon}${roles.boosterCosmetic}!
 			`),
@@ -191,11 +184,10 @@ export function getInfoChannelContent() {
 			`),
 		),
 
-		InfoSection(
-			{
-				heading: `${Emoji.Upvote} Promoting the Server`,
-				accentColor: colors.booster.decimal,
-			},
+		Container(
+			{ accentColor: colors.booster.decimal },
+			Text(`## ${Emoji.Upvote} Promoting the Server`),
+			Separator({ spacing: "large" }),
 			Section(
 				{
 					accessory: ButtonLink({
@@ -216,10 +208,10 @@ export function getInfoChannelContent() {
 			`),
 		),
 
-		InfoSection(
-			{
-				heading: `👋 Thank you for reading!`,
-			},
+		Container(
+			{},
+			Text(`## 👋 Thank you for reading!`),
+			Separator({ spacing: "large" }),
 			Text(`
 				Thanks for taking the time to read the server info. If you still have questions or need help, just talk to anyone on our ${roles.moderatorCosmetic} or ${roles.expert} teams!
 			`),
