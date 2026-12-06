@@ -1,11 +1,7 @@
-import {
-	type User,
-	EmbedBuilder,
-	MessageFlags,
-	RESTJSONErrorCodes,
-} from "discord.js";
+import { type User, MessageFlags, RESTJSONErrorCodes } from "discord.js";
 
 import { fromJsx } from "#components/fromJsx";
+import { ModLogEntry } from "#components/ModLogEntry";
 import { ButtonLink } from "#components/ui/Button";
 import { ButtonRow } from "#components/ui/ButtonRow";
 import { Container } from "#components/ui/Container";
@@ -106,22 +102,16 @@ async function postToModlog({
 	author: User;
 	reason?: string;
 }) {
-	const embed = new EmbedBuilder()
-		.setColor(colors.staffGreen.hex)
-		.setDescription(string)
-		.setAuthor({
-			name: author.displayName,
-			iconURL: author.displayAvatarURL(),
-		})
-		.addFields({ name: "Reason", value: reason ?? "No reason provided." })
-		.setThumbnail(targetUser.displayAvatarURL())
-		.setFooter({
-			text: `${targetUser.displayName} - ${targetUser.username} - ${targetUser.id}`,
-		});
-
-	return postEmbed(embed);
-}
-
-async function postEmbed(embed: EmbedBuilder) {
-	return channels.modlog.send({ embeds: [embed] });
+	await channels.modlog.send({
+		components: fromJsx(
+			<ModLogEntry
+				action={string}
+				reason={reason}
+				author={author}
+				target={targetUser}
+			/>,
+		),
+		flags: MessageFlags.IsComponentsV2,
+		allowedMentions: {},
+	});
 }
