@@ -1,16 +1,13 @@
 import { Command } from "@sapphire/framework";
-import {
-	ContainerBuilder,
-	MessageFlags,
-	TextDisplayBuilder,
-	SeparatorBuilder,
-	SeparatorSpacingSize,
-} from "discord.js";
+import { MessageFlags } from "discord.js";
 import humanizeDuration from "humanize-duration";
 
+import { fromJsx } from "#components/fromJsx";
+import { Container } from "#components/ui/Container";
+import { Separator } from "#components/ui/Separator";
+import { Text } from "#components/ui/Text";
 import { colors } from "#config/colors";
 import { Emoji } from "#config/emoji";
-import { removeTabs } from "#util/removeTabs";
 
 export class AboutCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {
@@ -29,32 +26,30 @@ export class AboutCommand extends Command {
 	public override async chatInputRun(
 		interaction: Command.ChatInputCommandInteraction,
 	) {
-		const container = new ContainerBuilder()
-			.setAccentColor(colors.staffGreen.decimal)
-			.addTextDisplayComponents(
-				new TextDisplayBuilder().setContent(
-					`# \`tgobot\`\n-# Up for ${humanizeDuration(interaction.client.uptime, { largest: 1, maxDecimalPoints: 0 })}`,
-				),
-			)
-			.addSeparatorComponents(
-				new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Large),
-			)
-			.addTextDisplayComponents(
-				new TextDisplayBuilder().setContent(
-					removeTabs(`
+		const uptime = humanizeDuration(interaction.client.uptime, {
+			largest: 1,
+			maxDecimalPoints: 0,
+		});
+
+		await interaction.reply({
+			flags: MessageFlags.IsComponentsV2,
+			components: fromJsx(
+				<Container accentColor={colors.staffGreen.decimal}>
+					<Text>{`
+						# \`tgobot\`
+						-# Up for ${uptime}
+					`}</Text>
+					<Separator spacing="large" />
+					<Text>{`
 						### ${Emoji.Developer} Developer
 						\`tgobot\` was built by <@247070105916276736>.
 						### ${Emoji.Shine2} Open Source
 						\`tgobot\` is AGPLv3! You can view and use the source code on [GitHub](https://github.com/tgoHQ/tgobot).
 						### ${Emoji.IconsDiscord} Icons
 						Some icons used by this bot are provided by [iconsdiscord](https://discord.com/invite/aPvvhefmt3).
-					`),
-				),
-			);
-
-		await interaction.reply({
-			flags: MessageFlags.IsComponentsV2,
-			components: [container],
+					`}</Text>
+				</Container>,
+			),
 			allowedMentions: {},
 		});
 	}

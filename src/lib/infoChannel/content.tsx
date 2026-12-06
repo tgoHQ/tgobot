@@ -75,7 +75,11 @@ export function getInfoChannelContent() {
 			<Text>## {Emoji.Helper} Getting Support</Text>
 			<Separator spacing="large" />
 			<Text>
-				TGO's Helpers are friendly community members who are experienced in outdoor adventure. They're hand-picked server ambassadors who will be happy to help you with information about outdoor skills, gear, or places to go. You can spot them by their icon (${Emoji.Helper}) and light green name.
+				TGO's Helpers are friendly community members who are experienced in
+				outdoor adventure. They're hand-picked server ambassadors who will be
+				happy to help you with information about outdoor skills, gear, or places
+				to go. You can spot them by their icon (${Emoji.Helper}) and light green
+				name.
 			</Text>
 		</Container>,
 
@@ -199,7 +203,9 @@ export function getInfoChannelContent() {
 			<Text>## 👋 Thank you for reading!</Text>
 			<Separator spacing="large" />
 			<Text>
-				Thanks for taking the time to read the server info. If you still have questions or need help, just talk to anyone on our {roles.moderatorCosmetic.toString()} or {roles.expert.toString()} teams!
+				Thanks for taking the time to read the server info. If you still have
+				questions or need help, just talk to anyone on our{" "}
+				{roles.moderatorCosmetic.toString()} or {roles.expert.toString()} teams!
 			</Text>
 		</Container>,
 	];
