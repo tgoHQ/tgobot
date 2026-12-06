@@ -5,11 +5,14 @@ import type {
 	ButtonBuilder,
 	ContainerBuilder,
 	FileBuilder,
+	LabelBuilder,
 	MediaGalleryBuilder,
+	ModalBuilder,
 	SectionBuilder,
 	SeparatorBuilder,
 	TextDisplayBuilder,
 	ThumbnailBuilder,
+	UserSelectMenuBuilder,
 } from "discord.js";
 
 export declare namespace JSX {
@@ -19,11 +22,14 @@ export declare namespace JSX {
 		| ButtonBuilder
 		| ContainerBuilder
 		| FileBuilder
+		| LabelBuilder
 		| MediaGalleryBuilder
+		| ModalBuilder
 		| SectionBuilder
 		| SeparatorBuilder
 		| TextDisplayBuilder
-		| ThumbnailBuilder;
+		| ThumbnailBuilder
+		| UserSelectMenuBuilder;
 	interface ElementChildrenAttribute {
 		children: unknown;
 	}

@@ -19,7 +19,7 @@ Use `channels`, `roles`, `tags`, and `homeGuild` from `#lib/discordObjects` for 
 
 ## Message components
 
-Build Discord messages in `.tsx` files from the JSX components in `src/components/ui`, which render to discord.js builders. Pass JSX to a message's `components` through `fromJsx(…)`. Before building a message, look in `src/components` for an existing component, and add a reusable one rather than one-off builder code.
+Build Discord messages in `.tsx` files from the JSX components in `src/components/ui`, which render to discord.js builders. Pass JSX to a message's `components` through `fromJsx(…)`, and a `<Modal>` to `showModal` through `modalFromJsx(…)`. Before building a message, look in `src/components` for an existing component, and add a reusable one rather than one-off builder code.
 
 - Write multi-line markdown as ``<Text>{`…`}</Text>``; JSX joins plain text onto one line.
 - Child kinds are checked when the message is built, not by TypeScript, so render a changed message once to confirm it.
