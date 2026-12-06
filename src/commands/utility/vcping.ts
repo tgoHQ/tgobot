@@ -3,7 +3,7 @@ import { ChannelType } from "discord.js";
 import humanizeDuration from "humanize-duration";
 
 import { Emoji } from "#config/emoji";
-import { roles } from "#lib/discordObjects";
+import { roles } from "#util/discordObjects";
 import { getDuration } from "#util/getDuration";
 
 const MIN_CONNECTED_USERS = 3;

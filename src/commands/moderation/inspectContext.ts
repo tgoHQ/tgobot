@@ -5,7 +5,7 @@ import {
 	MessageFlags,
 } from "discord.js";
 
-import { userInspectComponents } from "#lib/moderation/inspect";
+import { userInspectComponents } from "#features/moderation/inspect";
 
 export class UserInspectContextCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {

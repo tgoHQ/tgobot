@@ -1,7 +1,7 @@
 import { Listener } from "@sapphire/framework";
 import { GuildMember, Events } from "discord.js";
 
-import { roles } from "#lib/discordObjects";
+import { roles } from "#util/discordObjects";
 
 export class BotJoinListener extends Listener {
 	public constructor(

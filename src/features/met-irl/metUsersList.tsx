@@ -7,7 +7,7 @@ import { Container } from "#components/ui/Container";
 import { Separator } from "#components/ui/Separator";
 import { Text } from "#components/ui/Text";
 import { colors } from "#config/colors";
-import { getMetUsers, getOtherUserId } from "#lib/metUsers/metUsers";
+import { getMetUsers, getOtherUserId } from "#features/met-irl/metUsers";
 
 /** message components listing who a user has met up with */
 export async function buildMetUsersList(

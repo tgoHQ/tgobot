@@ -2,7 +2,7 @@ import { MessageFlags, type User } from "discord.js";
 
 import { fromJsx } from "#components/fromJsx";
 import { ModLogEntry } from "#components/ModLogEntry";
-import { channels } from "#lib/discordObjects";
+import { channels } from "#util/discordObjects";
 
 export async function handleToolModAction({
 	string,

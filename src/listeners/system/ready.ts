@@ -1,8 +1,8 @@
 import { Events, Listener } from "@sapphire/framework";
 import type { Client } from "discord.js";
 
-import { syncInfoMessages } from "#lib/infoChannel/syncInfoMessages";
-import { setRotatingPresence } from "#lib/rotatePresence";
+import { syncInfoMessages } from "#features/info-channel/syncInfoMessages";
+import { setRotatingPresence } from "#features/rotatePresence";
 
 export class ReadyListener extends Listener {
 	public constructor(

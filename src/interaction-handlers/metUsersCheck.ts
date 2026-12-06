@@ -4,7 +4,7 @@ import {
 } from "@sapphire/framework";
 import { MessageFlags, type ModalSubmitInteraction } from "discord.js";
 
-import { buildMetUsersList } from "#lib/metUsers/metUsersList";
+import { buildMetUsersList } from "#features/met-irl/metUsersList";
 
 export class MetUsersCheckModalHandler extends InteractionHandler {
 	public constructor(

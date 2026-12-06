@@ -2,7 +2,7 @@ import { Command } from "@sapphire/framework";
 import { ApplicationCommandType, MessageFlags } from "discord.js";
 import { z } from "zod";
 
-import { chatbot } from "#lib/llm/chatbot";
+import { chatbot } from "#features/llm/chatbot";
 import { removeTabs } from "#util/removeTabs";
 
 const responseSchema = z.object({

@@ -2,7 +2,7 @@ import { Command } from "@sapphire/framework";
 import { PermissionFlagsBits } from "discord.js";
 
 import { Emoji } from "#config/emoji";
-import { UserNote } from "#lib/moderation/userNotes";
+import { UserNote } from "#features/moderation/userNotes";
 
 export class DelNoteCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {

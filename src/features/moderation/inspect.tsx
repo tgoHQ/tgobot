@@ -8,9 +8,9 @@ import { Separator } from "#components/ui/Separator";
 import { Text } from "#components/ui/Text";
 import { Thumbnail } from "#components/ui/Thumbnail";
 import { Emoji } from "#config/emoji";
-import { homeGuild } from "#lib/discordObjects";
-import { getJoinAlertByUser } from "#lib/moderation/joinAlert";
-import { UserNote } from "#lib/moderation/userNotes";
+import { getJoinAlertByUser } from "#features/moderation/joinAlert";
+import { UserNote } from "#features/moderation/userNotes";
+import { homeGuild } from "#util/discordObjects";
 import { isDiscordApiError } from "#util/isDiscordApiError";
 import { removeTabs } from "#util/removeTabs";
 

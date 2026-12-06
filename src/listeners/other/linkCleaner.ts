@@ -1,7 +1,7 @@
 import { Events, Listener } from "@sapphire/framework";
 import { Message } from "discord.js";
 
-import { cleanLink } from "#lib/linkCleaner/cleanLink";
+import { cleanLink } from "#features/link-cleaner/cleanLink";
 
 export class LinkListener extends Listener {
 	public constructor(

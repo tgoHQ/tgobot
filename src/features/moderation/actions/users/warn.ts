@@ -1,7 +1,7 @@
 import type { User } from "discord.js";
 
 import { Emoji } from "#config/emoji";
-import { handleUserModAction } from "#lib/moderation/actions/users/index";
+import { handleUserModAction } from "#features/moderation/actions/users/index";
 
 type WarnUserOpts = {
 	/** the user who is receiving the warning */

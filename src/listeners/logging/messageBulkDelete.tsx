@@ -12,7 +12,7 @@ import { fromJsx } from "#components/fromJsx";
 import { Container } from "#components/ui/Container";
 import { Text } from "#components/ui/Text";
 import { colors } from "#config/colors";
-import { channels, homeGuild } from "#lib/discordObjects";
+import { channels, homeGuild } from "#util/discordObjects";
 
 export class BulkDeleteListener extends Listener {
 	public constructor(

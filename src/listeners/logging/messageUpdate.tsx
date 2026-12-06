@@ -11,7 +11,7 @@ import { Text } from "#components/ui/Text";
 import { Thumbnail } from "#components/ui/Thumbnail";
 import { colors } from "#config/colors";
 import { env } from "#env";
-import { channels } from "#lib/discordObjects";
+import { channels } from "#util/discordObjects";
 
 export class MessageUpdateListener extends Listener {
 	public async run(oldMessage: Message, newMessage: Message) {

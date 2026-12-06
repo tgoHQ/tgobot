@@ -8,7 +8,7 @@ import { Events, GatewayIntentBits, Partials } from "discord.js";
 
 import { env } from "#env";
 import { initializeCronJobs } from "#jobs/index";
-import { resolveDiscordObjects } from "#lib/discordObjects";
+import { resolveDiscordObjects } from "#util/discordObjects";
 
 //delete all existing commands and repopulate each time the bot starts
 //https://sapphirejs.dev/docs/Guide/commands/application-commands/application-command-registry/advanced/setting-global-behavior-when-not-identical

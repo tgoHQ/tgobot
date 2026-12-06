@@ -7,15 +7,15 @@ Use `pnpm check` to run all the checks.
 
 ## Code layout
 
-- `src/commands`, `src/listeners`, `src/interaction-handlers`: Sapphire pieces, loaded automatically by directory. Keep them thin and put the logic in `src/lib`, grouped by domain.
+- `src/commands`, `src/listeners`, `src/interaction-handlers`: Sapphire pieces, loaded automatically by directory. Keep them thin and put the logic in `src/features`, grouped by domain.
 - `src/config`: app-level constants.
 - `src/env.ts`: secrets and per-deployment values only.
 
-Import across modules with the `#` aliases (`#lib/...`, `#config/...`).
+Import across modules with the `#` aliases (`#features/...`, `#config/...`).
 
 ## Discord objects
 
-Use `channels`, `roles`, `tags`, and `homeGuild` from `#lib/discordObjects` for every role, channel, and forum tag. To add one, add an entry to `src/config/discordObjects.ts` with both its `prod` and `dev` ID; the bot refuses to start if any entry is missing or the wrong type.
+Use `channels`, `roles`, `tags`, and `homeGuild` from `#util/discordObjects` for every role, channel, and forum tag. To add one, add an entry to `src/config/discordObjects.ts` with both its `prod` and `dev` ID; the bot refuses to start if any entry is missing or the wrong type.
 
 ## Message components
 

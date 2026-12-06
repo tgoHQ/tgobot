@@ -1,8 +1,8 @@
 import { Events, Listener } from "@sapphire/framework";
 import { Message, RESTJSONErrorCodes } from "discord.js";
 
-import { channels, roles } from "#lib/discordObjects";
-import { chatbot } from "#lib/llm/chatbot";
+import { chatbot } from "#features/llm/chatbot";
+import { channels, roles } from "#util/discordObjects";
 import { isDiscordApiError } from "#util/isDiscordApiError";
 import { removeTabs } from "#util/removeTabs";
 

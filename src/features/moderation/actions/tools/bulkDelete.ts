@@ -1,7 +1,7 @@
 import type { GuildTextBasedChannel, User } from "discord.js";
 
 import { Emoji } from "#config/emoji";
-import { handleToolModAction } from "#lib/moderation/actions/tools/index";
+import { handleToolModAction } from "#features/moderation/actions/tools/index";
 
 /** mod action to bulk delete messages in a channel */
 export async function bulkDelete({

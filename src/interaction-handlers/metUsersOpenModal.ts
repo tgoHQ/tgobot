@@ -7,7 +7,7 @@ import type { ButtonInteraction, ModalBuilder } from "discord.js";
 import {
 	buildCheckMetUsersModal,
 	buildRecordMetUserModal,
-} from "#lib/metUsers/metUsersModals";
+} from "#features/met-irl/metUsersModals";
 
 export class MetUsersOpenModalButtonHandler extends InteractionHandler {
 	public constructor(

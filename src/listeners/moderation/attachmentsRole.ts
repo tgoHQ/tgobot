@@ -1,7 +1,7 @@
 import { Events, Listener } from "@sapphire/framework";
 import { Message } from "discord.js";
 
-import { roles } from "#lib/discordObjects";
+import { roles } from "#util/discordObjects";
 
 export class AttachmentsRoleListener extends Listener {
 	public constructor(

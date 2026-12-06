@@ -7,8 +7,8 @@ import { ButtonRow } from "#components/ui/ButtonRow";
 import { Container } from "#components/ui/Container";
 import { Text } from "#components/ui/Text";
 import { colors } from "#config/colors";
-import { channels } from "#lib/discordObjects";
-import { buildMetUsersList } from "#lib/metUsers/metUsersList";
+import { buildMetUsersList } from "#features/met-irl/metUsersList";
+import { channels } from "#util/discordObjects";
 import { sleep } from "#util/sleep";
 
 export class MeetupsAutoMessageListener extends Listener {

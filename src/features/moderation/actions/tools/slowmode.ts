@@ -2,7 +2,7 @@ import type { GuildTextBasedChannel, User } from "discord.js";
 import humanizeDuration from "humanize-duration";
 
 import { Emoji } from "#config/emoji";
-import { handleToolModAction } from "#lib/moderation/actions/tools/index";
+import { handleToolModAction } from "#features/moderation/actions/tools/index";
 
 /** mod action to set the slowmode in a channel */
 export async function slowmode({

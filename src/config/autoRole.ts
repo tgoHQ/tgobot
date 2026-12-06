@@ -1,5 +1,5 @@
-import type { AutoRoleConfigRule } from "#lib/autoRole/logic";
-import { roles } from "#lib/discordObjects";
+import type { AutoRoleConfigRule } from "#features/auto-role/logic";
+import { roles } from "#util/discordObjects";
 
 export function getAutoRoleConfig(): AutoRoleConfigRule[] {
 	return [

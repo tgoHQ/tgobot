@@ -1,7 +1,7 @@
 import type { AnyThreadChannel } from "discord.js";
 
 import type { CronJob } from "#jobs/index";
-import { channels, tags } from "#lib/discordObjects";
+import { channels, tags } from "#util/discordObjects";
 import { getDuration } from "#util/getDuration";
 
 export const photoOfWeekJob: CronJob = {

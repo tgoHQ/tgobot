@@ -3,13 +3,13 @@ import { cleanRedirect, type CleanRedirectResult } from "clean-links";
 import {
 	cleanAmp,
 	type AmpResult,
-} from "#lib/linkCleaner/library/amp/cleanAmp";
-import { cleanParams } from "#lib/linkCleaner/library/params/cleanParams";
-import { badParams } from "#lib/linkCleaner/library/params/config";
+} from "#features/link-cleaner/library/amp/cleanAmp";
+import { cleanParams } from "#features/link-cleaner/library/params/cleanParams";
+import { badParams } from "#features/link-cleaner/library/params/config";
 import {
 	sanitizeUrl,
 	type SanitizeResult,
-} from "#lib/linkCleaner/library/sanitize";
+} from "#features/link-cleaner/library/sanitize";
 
 /** the return type of the cleanLink function */
 export type CleanLinkResult = {

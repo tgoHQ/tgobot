@@ -7,7 +7,7 @@ import {
 	deleteJoinAlert,
 	getAllJoinAlerts,
 	getJoinAlertByUser,
-} from "#lib/moderation/joinAlert";
+} from "#features/moderation/joinAlert";
 
 export class JoinAlertCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {

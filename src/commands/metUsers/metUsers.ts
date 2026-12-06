@@ -3,7 +3,7 @@ import { Command } from "@sapphire/framework";
 import {
 	buildCheckMetUsersModal,
 	buildRecordMetUserModal,
-} from "#lib/metUsers/metUsersModals";
+} from "#features/met-irl/metUsersModals";
 
 export class MetUsersCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {

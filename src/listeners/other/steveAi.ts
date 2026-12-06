@@ -2,8 +2,8 @@ import { Events, Listener } from "@sapphire/framework";
 import type { FilePart } from "ai";
 import { Message } from "discord.js";
 
-import { roles } from "#lib/discordObjects";
-import { chatbot, type ChatbotMessage } from "#lib/llm/chatbot";
+import { chatbot, type ChatbotMessage } from "#features/llm/chatbot";
+import { roles } from "#util/discordObjects";
 
 async function processMessage(chainMessage: Message) {
 	const images: FilePart[] = [...chainMessage.attachments.values()].flatMap(

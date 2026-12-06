@@ -1,6 +1,6 @@
 import { chatInputApplicationCommandMention } from "discord.js";
 
-import { homeGuild } from "#lib/discordObjects";
+import { homeGuild } from "#util/discordObjects";
 
 /** clickable mention of an /irl subcommand */
 export async function irlCommandMention(subcommand: "record" | "check") {

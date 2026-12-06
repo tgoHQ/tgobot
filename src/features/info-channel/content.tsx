@@ -7,7 +7,7 @@ import { Text } from "#components/ui/Text";
 import { colors } from "#config/colors";
 import { Emoji } from "#config/emoji";
 import { MODERATION_POLICY_URL, SERVER_INVITE_URL } from "#config/links";
-import { roles } from "#lib/discordObjects";
+import { roles } from "#util/discordObjects";
 
 /** the info channel contents, one container per message */
 export function getInfoChannelContent() {

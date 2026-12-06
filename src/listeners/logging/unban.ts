@@ -2,8 +2,8 @@ import { Events, Listener } from "@sapphire/framework";
 import { container } from "@sapphire/framework";
 import { AuditLogEvent, Guild, GuildAuditLogsEntry } from "discord.js";
 
-import { homeGuild } from "#lib/discordObjects";
-import { unban } from "#lib/moderation/actions/users/unban";
+import { unban } from "#features/moderation/actions/users/unban";
+import { homeGuild } from "#util/discordObjects";
 
 export class UnbanListener extends Listener {
 	public constructor(

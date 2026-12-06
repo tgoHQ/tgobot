@@ -4,8 +4,8 @@ import { fromJsx } from "#components/fromJsx";
 import { Container } from "#components/ui/Container";
 import { Text } from "#components/ui/Text";
 import { colors } from "#config/colors";
-import { channels } from "#lib/discordObjects";
-import type { MetUser } from "#lib/metUsers/metUsers";
+import type { MetUser } from "#features/met-irl/metUsers";
+import { channels } from "#util/discordObjects";
 
 /** pings the member who was recorded as met, in the bots channel */
 export async function sendMetUserPing(metUser: MetUser) {

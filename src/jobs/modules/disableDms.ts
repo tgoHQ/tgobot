@@ -1,5 +1,5 @@
 import type { CronJob } from "#jobs/index";
-import { homeGuild } from "#lib/discordObjects";
+import { homeGuild } from "#util/discordObjects";
 import { getDuration } from "#util/getDuration";
 
 export const disableDms: CronJob = {

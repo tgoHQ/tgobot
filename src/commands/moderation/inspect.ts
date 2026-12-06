@@ -1,7 +1,7 @@
 import { Command } from "@sapphire/framework";
 import { MessageFlags, PermissionFlagsBits } from "discord.js";
 
-import { userInspectComponents } from "#lib/moderation/inspect";
+import { userInspectComponents } from "#features/moderation/inspect";
 
 export class InspectCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {

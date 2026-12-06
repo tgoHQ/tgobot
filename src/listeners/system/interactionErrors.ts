@@ -6,7 +6,7 @@ import {
 	Listener,
 } from "@sapphire/framework";
 
-import { replyWithError } from "#lib/errors/replyWithError";
+import { replyWithError } from "#util/replyWithError";
 
 // Sapphire's default error listeners log these errors; these only respond to the user
 

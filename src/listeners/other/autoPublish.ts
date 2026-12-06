@@ -3,7 +3,7 @@
 import { Events, Listener } from "@sapphire/framework";
 import type { Message, NewsChannel, Channel } from "discord.js";
 
-import { channels } from "#lib/discordObjects";
+import { channels } from "#util/discordObjects";
 
 export class AutoPublishListener extends Listener {
 	public constructor(

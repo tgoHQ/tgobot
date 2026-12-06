@@ -4,7 +4,7 @@ import { generateText, type ModelMessage, Output } from "ai";
 import type { GuildTextBasedChannel, ForumChannel } from "discord.js";
 import type { ZodObject } from "zod";
 
-import { channels } from "#lib/discordObjects";
+import { channels } from "#util/discordObjects";
 import { removeTabs } from "#util/removeTabs";
 
 export type ChatbotMessage = ModelMessage & {

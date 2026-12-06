@@ -1,7 +1,7 @@
 import { User, inlineCode } from "discord.js";
 
 import { Emoji } from "#config/emoji";
-import type { InfractionType } from "#lib/moderation/infractions/infractionTypes";
+import type { InfractionType } from "#features/moderation/infractions/infractionTypes";
 
 /** unified interface for creating an infraction against a user */
 export async function createInfraction({

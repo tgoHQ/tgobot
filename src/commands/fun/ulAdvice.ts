@@ -1,6 +1,6 @@
 import { Command } from "@sapphire/framework";
 
-import { chatbot } from "#lib/llm/chatbot";
+import { chatbot } from "#features/llm/chatbot";
 import { removeTabs } from "#util/removeTabs";
 
 export class UlAdviceCommand extends Command {

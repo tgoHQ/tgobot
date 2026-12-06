@@ -1,7 +1,7 @@
 import { Events, Listener } from "@sapphire/framework";
 import { GuildMember } from "discord.js";
 
-import { executeMemberAutoRoles } from "#lib/autoRole/logic";
+import { executeMemberAutoRoles } from "#features/auto-role/logic";
 
 export class AutoRoleListener extends Listener {
 	public constructor(

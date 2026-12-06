@@ -3,8 +3,8 @@ import { RESTJSONErrorCodes, User } from "discord.js";
 import humanizeDuration from "humanize-duration";
 
 import { Emoji } from "#config/emoji";
-import { homeGuild } from "#lib/discordObjects";
-import { handleUserModAction } from "#lib/moderation/actions/users/index";
+import { handleUserModAction } from "#features/moderation/actions/users/index";
+import { homeGuild } from "#util/discordObjects";
 import { isDiscordApiError } from "#util/isDiscordApiError";
 
 /** mod action to timeout a user */

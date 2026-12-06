@@ -9,8 +9,8 @@ import { Separator } from "#components/ui/Separator";
 import { Text } from "#components/ui/Text";
 import { colors } from "#config/colors";
 import { MODERATION_POLICY_URL } from "#config/links";
-import { channels } from "#lib/discordObjects";
-import { UserNote } from "#lib/moderation/userNotes";
+import { UserNote } from "#features/moderation/userNotes";
+import { channels } from "#util/discordObjects";
 import { isDiscordApiError } from "#util/isDiscordApiError";
 
 type HandleUserModActionOpts = {

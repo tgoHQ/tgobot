@@ -13,7 +13,7 @@ import { Separator } from "#components/ui/Separator";
 import { Text } from "#components/ui/Text";
 import { Thumbnail } from "#components/ui/Thumbnail";
 import { colors } from "#config/colors";
-import { channels, homeGuild } from "#lib/discordObjects";
+import { channels, homeGuild } from "#util/discordObjects";
 
 export class MessageDeleteListener extends Listener {
 	public async run(message: Message | PartialMessage) {

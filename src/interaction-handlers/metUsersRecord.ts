@@ -9,11 +9,11 @@ import {
 	createMetUser,
 	getMetUsers,
 	getOtherUserId,
-} from "#lib/metUsers/metUsers";
+} from "#features/met-irl/metUsers";
 import {
 	sendMetUserModMessage,
 	sendMetUserPing,
-} from "#lib/metUsers/metUsersNotify";
+} from "#features/met-irl/metUsersNotify";
 
 export class MetUsersRecordModalHandler extends InteractionHandler {
 	public constructor(

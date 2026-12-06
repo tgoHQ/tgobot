@@ -1,6 +1,6 @@
 import { Command } from "@sapphire/framework";
 
-import { homeGuild, roles } from "#lib/discordObjects";
+import { homeGuild, roles } from "#util/discordObjects";
 
 export class BoosterOptionsCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {

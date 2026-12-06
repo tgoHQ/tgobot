@@ -7,7 +7,7 @@ import { Separator } from "#components/ui/Separator";
 import { Text } from "#components/ui/Text";
 import { colors } from "#config/colors";
 import { Emoji } from "#config/emoji";
-import { irlCommandMention } from "#lib/metUsers/metUsersCommand";
+import { irlCommandMention } from "#features/met-irl/metUsersCommand";
 
 export class HelpCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {

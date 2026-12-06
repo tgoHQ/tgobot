@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 
 import { ContainerBuilder, MessageFlags } from "discord.js";
 
-import { channels } from "#lib/discordObjects";
-import { getInfoChannelContent } from "#lib/infoChannel/content";
+import { getInfoChannelContent } from "#features/info-channel/content";
+import { channels } from "#util/discordObjects";
 
 /** a fingerprint of the containers that fits a component id: a positive 32-bit integer (0 means unset) */
 function hashContainers(containers: ContainerBuilder[]) {

@@ -3,8 +3,8 @@ import { Container } from "#components/ui/Container";
 import { Separator } from "#components/ui/Separator";
 import { Text } from "#components/ui/Text";
 import { colors } from "#config/colors";
-import { channels } from "#lib/discordObjects";
-import { irlCommandMention } from "#lib/metUsers/metUsersCommand";
+import { irlCommandMention } from "#features/met-irl/metUsersCommand";
+import { channels } from "#util/discordObjects";
 
 /** message components explaining the Met IRL system */
 export async function buildMetUsersInfo() {

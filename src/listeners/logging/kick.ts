@@ -2,8 +2,8 @@ import { Listener, Events } from "@sapphire/framework";
 import { container } from "@sapphire/framework";
 import { AuditLogEvent, Guild, GuildAuditLogsEntry } from "discord.js";
 
-import { homeGuild } from "#lib/discordObjects";
-import { kick } from "#lib/moderation/actions/users/kick";
+import { kick } from "#features/moderation/actions/users/kick";
+import { homeGuild } from "#util/discordObjects";
 
 export class KickListener extends Listener {
 	public constructor(

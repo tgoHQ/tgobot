@@ -1,8 +1,8 @@
 import { Command } from "@sapphire/framework";
 import { PermissionFlagsBits, ChannelType } from "discord.js";
 
-import { slowmode } from "#lib/moderation/actions/tools/slowmode";
-import { parseDurationInput } from "#lib/moderation/parseDurationInput";
+import { slowmode } from "#features/moderation/actions/tools/slowmode";
+import { parseDurationInput } from "#features/moderation/parseDurationInput";
 import { getDuration } from "#util/getDuration";
 
 export class SlowmodeCommand extends Command {

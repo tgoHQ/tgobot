@@ -8,7 +8,7 @@ import { Section } from "#components/ui/Section";
 import { Text } from "#components/ui/Text";
 import { Thumbnail } from "#components/ui/Thumbnail";
 import { colors } from "#config/colors";
-import { channels, roles } from "#lib/discordObjects";
+import { channels, roles } from "#util/discordObjects";
 
 export class GuildMemberRemoveListener extends Listener {
 	public async run(member: GuildMember) {

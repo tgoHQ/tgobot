@@ -1,8 +1,8 @@
 import { type User, DiscordAPIError, RESTJSONErrorCodes } from "discord.js";
 
 import { Emoji } from "#config/emoji";
-import { homeGuild } from "#lib/discordObjects";
-import { handleUserModAction } from "#lib/moderation/actions/users/index";
+import { handleUserModAction } from "#features/moderation/actions/users/index";
+import { homeGuild } from "#util/discordObjects";
 
 /** mod action to unban a user */
 export async function unban({

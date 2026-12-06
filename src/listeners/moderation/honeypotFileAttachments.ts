@@ -1,8 +1,8 @@
 import { Events, Listener } from "@sapphire/framework";
 import { Message } from "discord.js";
 
-import { homeGuild, roles } from "#lib/discordObjects";
-import { ban } from "#lib/moderation/actions/users/ban";
+import { ban } from "#features/moderation/actions/users/ban";
+import { homeGuild, roles } from "#util/discordObjects";
 
 export class AttachmentHoneypotListener extends Listener {
 	public constructor(
