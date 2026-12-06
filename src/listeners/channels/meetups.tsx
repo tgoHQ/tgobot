@@ -30,7 +30,7 @@ export class MeetupsAutoMessageListener extends Listener {
 		await sleep(6000);
 
 		const components = fromJsx(
-			<Container accentColor={colors.tgoGreen.decimal}>
+			<Container accentColor={colors.tgoGreen}>
 				<Text>{`
 					### Thanks for posting, ${owner}!
 					Posts missing any of these will be deleted:
@@ -43,7 +43,7 @@ export class MeetupsAutoMessageListener extends Listener {
 					**Stay safe:** always vet anyone before you meet up with them.
 				`}</Text>
 			</Container>,
-			<Container accentColor={colors.tgoGreen.decimal}>
+			<Container accentColor={colors.tgoGreen}>
 				<Text>{`
 					### About TGO's "Met IRL" system
 					Members on TGO can record who they've met in person. Before you choose to meet up with someone, you can check who they've met previously and DM those people to ask how it went. After your meetup, you can log it and the meetup will appear on both of your lists. It's both a safety/vetting feature, and a way to showcase the list of people from TGO that you've met up with IRL.

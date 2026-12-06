@@ -27,7 +27,7 @@ export class ReadyListener extends Listener {
 			const message = await channels.townHall.send({
 				components: fromJsx(
 					<Text>{newMember.toString()}</Text>,
-					<Container accentColor={colors.booster.decimal}>
+					<Container accentColor={colors.booster}>
 						<Section
 							accessory={<Thumbnail url={newMember.displayAvatarURL()} />}
 						>
@@ -63,7 +63,7 @@ export class ReadyListener extends Listener {
 			await channels.alert.send({
 				components: fromJsx(
 					<Text>{newMember.toString()}</Text>,
-					<Container accentColor={colors.booster.decimal}>
+					<Container accentColor={colors.booster}>
 						<Section
 							accessory={<Thumbnail url={newMember.displayAvatarURL()} />}
 						>

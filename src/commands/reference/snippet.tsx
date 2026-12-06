@@ -290,7 +290,7 @@ export class SnippetCommand extends Command {
 
 		await interaction.reply({
 			components: fromJsx(
-				<Container accentColor={colors.tgoGreen.decimal}>
+				<Container accentColor={colors.tgoGreen}>
 					<Text>## {snippet.name}</Text>
 					<Separator spacing="small" />
 					<Text>{snippet.content}</Text>

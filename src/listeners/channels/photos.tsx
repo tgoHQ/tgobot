@@ -31,7 +31,7 @@ export class ReadyListener extends Listener {
 		if (post?.attachments.size === 0) {
 			await post.reply({
 				components: fromJsx(
-					<Container accentColor={colors.destructive.decimal}>
+					<Container accentColor={colors.destructive}>
 						<Text>{`
 							### Your post must contain at least one photo
 							This post has been locked and will be deleted in 5 minutes. Please create a new post with your photos attached.
@@ -50,7 +50,7 @@ export class ReadyListener extends Listener {
 
 		await post?.reply({
 			components: fromJsx(
-				<Container accentColor={colors.tgoGreen.decimal}>
+				<Container accentColor={colors.tgoGreen}>
 					<Text>{`
 						### Thanks for posting!
 						Here are a few guidelines to remember.

@@ -6,7 +6,7 @@ import { Emoji } from "#config/emoji";
 /** a message telling the user why their interaction failed */
 export function ErrorMessage({ message }: { message: string }) {
 	return (
-		<Container accentColor={colors.destructive.decimal}>
+		<Container accentColor={colors.destructive}>
 			<Text>{`${Emoji.False} ${message}`}</Text>
 		</Container>
 	);

@@ -40,7 +40,7 @@ async function dmTargetUser({
 	try {
 		await targetUser.send({
 			components: fromJsx(
-				<Container accentColor={colors.tgoGreen.decimal}>
+				<Container accentColor={colors.tgoGreen}>
 					<Text>{`
 						## Moderation action
 						You received a moderation action on **The Great Outdoors**.

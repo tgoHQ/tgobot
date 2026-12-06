@@ -55,7 +55,7 @@ export class BulkDeleteListener extends Listener {
 
 		await channels.log.send({
 			components: fromJsx(
-				<Container accentColor={colors.destructive.decimal}>
+				<Container accentColor={colors.destructive}>
 					<Text>{`
 						## Messages Bulk Deleted
 						${messages.size} messages deleted in ${channel}.

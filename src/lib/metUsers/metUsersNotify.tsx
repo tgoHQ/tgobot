@@ -19,7 +19,7 @@ export async function sendMetUserPing(metUser: MetUser) {
 export async function sendMetUserModMessage(metUser: MetUser) {
 	await channels.modChat.send({
 		components: fromJsx(
-			<Container accentColor={colors.tgoGreen.decimal}>
+			<Container accentColor={colors.tgoGreen}>
 				<Text>{`
 					## New Met IRL record
 					<@${metUser.recorderId}> recorded meeting <@${metUser.metUserId}> IRL

@@ -30,7 +30,7 @@ export class MeetupsAutoMessageListener extends Listener {
 		await thread.send({
 			components: fromJsx(
 				<Text>{member.user!.toString()}</Text>,
-				<Container accentColor={colors.tgoGreen.decimal}>
+				<Container accentColor={colors.tgoGreen}>
 					<Text>{`
 						## Trips Channel
 						Use this thread to post your trip report or send updates while on the trail!

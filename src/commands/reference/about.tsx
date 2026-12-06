@@ -34,7 +34,7 @@ export class AboutCommand extends Command {
 		await interaction.reply({
 			flags: MessageFlags.IsComponentsV2,
 			components: fromJsx(
-				<Container accentColor={colors.tgoGreen.decimal}>
+				<Container accentColor={colors.tgoGreen}>
 					<Text>{`
 						# \`tgobot\`
 						-# Up for ${uptime}

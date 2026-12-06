@@ -22,7 +22,7 @@ export class GuildMemberAddListener extends Listener {
 
 		await channels.log.send({
 			components: fromJsx(
-				<Container accentColor={colors.tgoGreen.decimal}>
+				<Container accentColor={colors.tgoGreen}>
 					<Section
 						accessory={<Thumbnail url={member.user.displayAvatarURL()} />}
 					>

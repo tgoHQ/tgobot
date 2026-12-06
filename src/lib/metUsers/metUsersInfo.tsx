@@ -12,7 +12,7 @@ export async function buildMetUsersInfo() {
 	const checkMention = await irlCommandMention("check");
 
 	return fromJsx(
-		<Container accentColor={colors.tgoGreen.decimal}>
+		<Container accentColor={colors.tgoGreen}>
 			<Text>{`
 				## About Met IRL
 				Met IRL is a record of which server members have met each other in person. Before you choose to meet up with someone, you can see who they've met previously and DM those people to ask how it went. It's also a way to show off how many people from the server you've met.

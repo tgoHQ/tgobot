@@ -1,23 +1,16 @@
-export const colors = {
-	destructive: {
-		hex: "#ff3131",
-		decimal: 16724273,
-	},
-	alert: {
-		hex: "#ffff2e",
-		decimal: 16777006,
-	},
-	informational: {
-		hex: "#4a78fc",
-		decimal: 4880636,
-	},
+/** the decimal number Discord takes for accent colors, from a `#rrggbb` hex code */
+function color(hex: `#${string}`) {
+	if (!/^#[\da-f]{6}$/i.test(hex))
+		throw new Error(`${hex} isn't a #rrggbb hex color`);
 
-	tgoGreen: {
-		hex: "#137c5a",
-		decimal: 1277018,
-	},
-	booster: {
-		hex: "#ff8950",
-		decimal: 16746832,
-	},
-} as const;
+	return Number.parseInt(hex.slice(1), 16);
+}
+
+export const colors = {
+	destructive: color("#ff3131"),
+	alert: color("#ffff2e"),
+	informational: color("#4a78fc"),
+
+	tgoGreen: color("#137c5a"),
+	booster: color("#ff8950"),
+};

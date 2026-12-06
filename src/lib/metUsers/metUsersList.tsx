@@ -26,7 +26,7 @@ export async function buildMetUsersList(
 		: `Nobody has recorded meeting ${user} yet.`;
 
 	return fromJsx(
-		<Container accentColor={colors.tgoGreen.decimal}>
+		<Container accentColor={colors.tgoGreen}>
 			<Text>{`## ${user} has met ${meetups.length} ${meetups.length === 1 ? "person" : "people"} IRL`}</Text>
 			<Separator />
 			<Text>{entries}</Text>

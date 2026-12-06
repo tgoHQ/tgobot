@@ -29,7 +29,7 @@ export class HoneypotListener extends Listener {
 
 		await channels.alert.send({
 			components: fromJsx(
-				<Container accentColor={colors.alert.decimal}>
+				<Container accentColor={colors.alert}>
 					<Section
 						accessory={<Thumbnail url={newMember.user.displayAvatarURL()} />}
 					>

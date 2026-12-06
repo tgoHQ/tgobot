@@ -34,7 +34,7 @@ export function ModLogEntry({
 	);
 
 	return (
-		<Container accentColor={colors.tgoGreen.decimal}>
+		<Container accentColor={colors.tgoGreen}>
 			{target ? (
 				<Section accessory={<Thumbnail url={target.displayAvatarURL()} />}>
 					{details}

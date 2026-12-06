@@ -34,7 +34,7 @@ export class MessageDeleteListener extends Listener {
 		//text displays cap at 4000 chars total, so leave room for the surrounding text
 		await channels.log.send({
 			components: fromJsx(
-				<Container accentColor={colors.destructive.decimal}>
+				<Container accentColor={colors.destructive}>
 					<Section
 						accessory={<Thumbnail url={message.author.displayAvatarURL()} />}
 					>
