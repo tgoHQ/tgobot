@@ -1,17 +1,30 @@
 import {
 	ButtonBuilder,
 	SectionBuilder,
-	type TextDisplayBuilder,
-	type ThumbnailBuilder,
+	TextDisplayBuilder,
+	ThumbnailBuilder,
 } from "discord.js";
 
+import { type Children, childrenOf, type JSX } from "#components/jsx-runtime";
+
 /** one to three Text components with a button or thumbnail beside them */
-export function Section(
-	{ accessory }: { accessory: ButtonBuilder | ThumbnailBuilder },
-	...children: TextDisplayBuilder[]
-) {
-	const section = new SectionBuilder().addTextDisplayComponents(children);
-	return accessory instanceof ButtonBuilder
-		? section.setButtonAccessory(accessory)
-		: section.setThumbnailAccessory(accessory);
+export function Section({
+	accessory,
+	children,
+}: {
+	accessory: JSX.Element;
+	children: Children;
+}) {
+	const section = new SectionBuilder().addTextDisplayComponents(
+		childrenOf(
+			"Section",
+			children,
+			(child) => child instanceof TextDisplayBuilder,
+		),
+	);
+	if (accessory instanceof ButtonBuilder)
+		return section.setButtonAccessory(accessory);
+	if (accessory instanceof ThumbnailBuilder)
+		return section.setThumbnailAccessory(accessory);
+	throw new Error("A Section's accessory must be a button or thumbnail");
 }

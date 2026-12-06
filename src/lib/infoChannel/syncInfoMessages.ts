@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-import { type ContainerBuilder, MessageFlags } from "discord.js";
+import { ContainerBuilder, MessageFlags } from "discord.js";
 
 import { channels } from "#lib/discordObjects";
 import { getInfoChannelContent } from "#lib/infoChannel/content";
@@ -21,7 +21,11 @@ function hashContainers(containers: ContainerBuilder[]) {
  */
 export async function syncInfoMessages() {
 	const channel = channels.info;
-	const infoContainers = getInfoChannelContent();
+	const infoContainers = getInfoChannelContent().map((element) => {
+		if (!(element instanceof ContainerBuilder))
+			throw new Error("Each info channel message must be a Container");
+		return element;
+	});
 	const hash = hashContainers(infoContainers);
 
 	const messages = await channel.messages.fetch();

@@ -8,7 +8,10 @@
 
 		"exactOptionalPropertyTypes": false,
 		"erasableSyntaxOnly": true,
-		"verbatimModuleSyntax": true
+		"verbatimModuleSyntax": true,
+
+		"jsx": "react-jsx",
+		"jsxImportSource": "#components"
 	},
-	"include": ["src/**/*.ts"]
+	"include": ["src/**/*.ts", "src/**/*.tsx"]
 }

@@ -17,6 +17,13 @@ Import across modules with the `#` aliases (`#lib/...`, `#config/...`).
 
 Use `channels`, `roles`, `tags`, and `homeGuild` from `#lib/discordObjects` for every role, channel, and forum tag. To add one, add an entry to `src/config/discordObjects.ts` with both its `prod` and `dev` ID; the bot refuses to start if any entry is missing or the wrong type.
 
+## Message components
+
+Build Discord messages in `.tsx` files from the JSX components in `src/components/ui` (`Container`, `Text`, `Section`, `ButtonRow`, `ButtonLink`, `Separator`), which render to discord.js builders. Before building a message, look there for an existing component, and add a reusable one rather than one-off builder code.
+
+- Write multi-line markdown as ``<Text>{`…`}</Text>``; JSX joins plain text onto one line.
+- Child kinds are checked when the message is built, not by TypeScript, so render a changed message once to confirm it.
+
 ## Running the bot
 
 There is no test suite. To check a change against Discord, run `pnpm dev`. The local `.env` points at the dev bot and dev Discord server, so everything runs in a testing environment.
