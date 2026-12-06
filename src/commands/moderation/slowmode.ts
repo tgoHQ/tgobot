@@ -1,8 +1,8 @@
 import { Command } from "@sapphire/framework";
 import { PermissionFlagsBits, ChannelType } from "discord.js";
-import parseDuration from "parse-duration";
 
 import { slowmode } from "#lib/moderation/actions/tools/slowmode";
+import { parseDurationInput } from "#lib/moderation/parseDurationInput";
 import { getDuration } from "#util/getDuration";
 
 export class SlowmodeCommand extends Command {
@@ -47,8 +47,12 @@ export class SlowmodeCommand extends Command {
 	public override async chatInputRun(
 		interaction: Command.ChatInputCommandInteraction,
 	) {
-		const intervalRaw = interaction.options.getString("interval", true);
-		const interval = parseDuration(intervalRaw) ?? getDuration.hours(1); //default 1 hour if input cannot be parsed
+		// Discord caps slowmode at 6 hours, and 0 turns it off
+		const interval = parseDurationInput({
+			input: interaction.options.getString("interval", true),
+			min: 0,
+			max: getDuration.hours(6),
+		});
 		const channelOption = interaction.options.getChannel("channel", false, [
 			ChannelType.GuildText,
 			ChannelType.GuildAnnouncement,
@@ -58,7 +62,9 @@ export class SlowmodeCommand extends Command {
 			ChannelType.GuildVoice,
 		]);
 
-		if (!interaction.channel || interaction.channel.isDMBased()) return;
+		if (!interaction.channel || interaction.channel.isDMBased()) {
+			throw new Error("Expected a guild channel");
+		}
 
 		const targetChannel = channelOption ?? interaction.channel;
 

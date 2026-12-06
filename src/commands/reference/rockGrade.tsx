@@ -12,7 +12,7 @@ import {
 	WI,
 	Aid,
 } from "@openbeta/sandbag";
-import { Command } from "@sapphire/framework";
+import { Command, UserError } from "@sapphire/framework";
 import { MessageFlags } from "discord.js";
 
 import { fromJsx } from "#components/fromJsx";
@@ -83,14 +83,18 @@ export class GradesCommand extends Command {
 		const input = interaction.options.getString("grade", true);
 		const [scaleName, grade] = input.split("@");
 
-		if (!scaleName || !grade) return;
-
 		//find grade scale from input
 		const scale = gradeScales.find((gradeScale) => {
 			return gradeScale.name === scaleName;
 		});
 
-		if (!scale) return;
+		// autocomplete values are `scale@grade`, so anything else was typed in by hand
+		if (!scale || !grade) {
+			throw new UserError({
+				identifier: "GradeNotFromList",
+				message: "Pick a grade from the list that appears as you type.",
+			});
+		}
 
 		const conversions = getAllConversionsForGrade(grade, scale);
 		const conversionsFormatted = conversions

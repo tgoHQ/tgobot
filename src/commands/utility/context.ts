@@ -28,7 +28,9 @@ export class ContextCommand extends Command {
 		interaction: Command.ContextMenuCommandInteraction,
 	) {
 		if (!interaction.isMessageContextMenuCommand()) return;
-		if (!interaction.channel || interaction.channel.isDMBased()) return;
+		if (!interaction.channel || interaction.channel.isDMBased()) {
+			throw new Error("Expected a guild channel");
+		}
 
 		await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 

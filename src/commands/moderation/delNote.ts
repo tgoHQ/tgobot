@@ -28,8 +28,6 @@ export class DelNoteCommand extends Command {
 	public override async chatInputRun(
 		interaction: Command.ChatInputCommandInteraction,
 	) {
-		if (!interaction.guild) return;
-
 		const id = interaction.options.getNumber("id", true);
 		const note = await UserNote.getById(id);
 
@@ -40,9 +38,9 @@ export class DelNoteCommand extends Command {
 		}
 
 		const isAuthor = note.authorId === interaction.user.id;
-		const member = interaction.guild.members.cache.get(interaction.user.id);
-		if (!member) return;
-		const isAdmin = member.permissions.has(PermissionFlagsBits.ManageChannels);
+		const isAdmin = interaction.memberPermissions?.has(
+			PermissionFlagsBits.ManageChannels,
+		);
 
 		if (!isAuthor && !isAdmin) {
 			return interaction.reply({

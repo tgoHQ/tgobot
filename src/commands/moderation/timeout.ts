@@ -1,8 +1,8 @@
 import { Command } from "@sapphire/framework";
 import { PermissionFlagsBits } from "discord.js";
-import parseDuration from "parse-duration";
 
 import { timeout } from "#lib/moderation/actions/users/timeout";
+import { parseDurationInput } from "#lib/moderation/parseDurationInput";
 import { getDuration } from "#util/getDuration";
 
 export class TimeoutCommand extends Command {
@@ -45,8 +45,12 @@ export class TimeoutCommand extends Command {
 	) {
 		//todo if user is not a member of the server
 
-		const durationRaw = interaction.options.getString("duration", true);
-		const duration = parseDuration(durationRaw) ?? getDuration.hours(1); //default 1 hour if input cannot be parsed
+		// Discord caps timeouts at 28 days
+		const duration = parseDurationInput({
+			input: interaction.options.getString("duration", true),
+			min: getDuration.seconds(1),
+			max: getDuration.days(28),
+		});
 
 		await interaction.deferReply();
 

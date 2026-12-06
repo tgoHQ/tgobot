@@ -27,8 +27,6 @@ export class InspectCommand extends Command {
 	public override async chatInputRun(
 		interaction: Command.ChatInputCommandInteraction,
 	) {
-		if (!interaction.guild) return;
-
 		const user = interaction.options.getUser("user", true);
 
 		await interaction.deferReply();

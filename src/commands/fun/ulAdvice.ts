@@ -30,7 +30,9 @@ export class UlAdviceCommand extends Command {
 
 		const prompt = interaction.options.getString("prompt", true);
 
-		if (!interaction.channel || interaction.channel.isDMBased()) return;
+		if (!interaction.channel || interaction.channel.isDMBased()) {
+			throw new Error("Expected a guild channel");
+		}
 
 		const response = await chatbot({
 			currentChannel: interaction.channel,
