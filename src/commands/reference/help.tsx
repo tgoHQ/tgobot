@@ -32,7 +32,7 @@ export class HelpCommand extends Command {
 		await interaction.reply({
 			flags: MessageFlags.IsComponentsV2,
 			components: fromJsx(
-				<Container accentColor={colors.staffGreen.decimal}>
+				<Container accentColor={colors.tgoGreen.decimal}>
 					<Text># {Emoji.SlashCommand} TGO Command Help</Text>
 					<Separator spacing="large" />
 					<Text>{`

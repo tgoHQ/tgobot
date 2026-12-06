@@ -1,19 +1,20 @@
 export const colors = {
-	staffGreen: {
-		hex: "#137c5a",
-		decimal: 1277018,
-	},
-	red: {
+	destructive: {
 		hex: "#ff3131",
 		decimal: 16724273,
 	},
-	yellow: {
+	alert: {
 		hex: "#ffff2e",
 		decimal: 16777006,
 	},
-	blue: {
+	informational: {
 		hex: "#4a78fc",
 		decimal: 4880636,
+	},
+
+	tgoGreen: {
+		hex: "#137c5a",
+		decimal: 1277018,
 	},
 	booster: {
 		hex: "#ff8950",

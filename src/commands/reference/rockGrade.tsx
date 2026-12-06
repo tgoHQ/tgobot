@@ -107,7 +107,7 @@ export class GradesCommand extends Command {
 		await interaction.reply({
 			flags: MessageFlags.IsComponentsV2,
 			components: fromJsx(
-				<Container accentColor={colors.staffGreen.decimal}>
+				<Container accentColor={colors.tgoGreen.decimal}>
 					<Text>
 						# `{grade}` | {scale.displayName}
 					</Text>

@@ -68,7 +68,7 @@ export class MessageReactionAddListener extends Listener {
 
 		await channels.log.send({
 			components: fromJsx(
-				<Container accentColor={colors.staffGreen.decimal}>
+				<Container accentColor={colors.tgoGreen.decimal}>
 					<Section
 						accessory={<Thumbnail url={resolved.user.displayAvatarURL()} />}
 					>
@@ -114,7 +114,7 @@ export class MessageReactionRemoveListener extends Listener {
 
 		await channels.log.send({
 			components: fromJsx(
-				<Container accentColor={colors.red.decimal}>
+				<Container accentColor={colors.destructive.decimal}>
 					<Section
 						accessory={<Thumbnail url={resolved.user.displayAvatarURL()} />}
 					>

@@ -27,7 +27,7 @@ export class JoinAlertCheckListener extends Listener {
 
 		await channels.alert.send({
 			components: fromJsx(
-				<Container accentColor={colors.yellow.decimal}>
+				<Container accentColor={colors.alert.decimal}>
 					<Section
 						accessory={<Thumbnail url={member.user.displayAvatarURL()} />}
 					>

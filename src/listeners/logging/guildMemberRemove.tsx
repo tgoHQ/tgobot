@@ -46,13 +46,13 @@ export class GuildMemberRemoveListener extends Listener {
 		}
 
 		await channels.log.send({
-			components: memberLeftPost(colors.staffGreen.decimal),
+			components: memberLeftPost(colors.tgoGreen.decimal),
 			flags: MessageFlags.IsComponentsV2,
 		});
 
 		if (member.roles.cache.has(roles.leavingAlert.id)) {
 			await channels.alert.send({
-				components: memberLeftPost(colors.yellow.decimal),
+				components: memberLeftPost(colors.alert.decimal),
 				flags: MessageFlags.IsComponentsV2,
 			});
 		}

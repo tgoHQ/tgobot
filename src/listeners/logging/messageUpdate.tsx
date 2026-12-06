@@ -25,7 +25,7 @@ export class MessageUpdateListener extends Listener {
 
 		await channels.log.send({
 			components: fromJsx(
-				<Container accentColor={colors.blue.decimal}>
+				<Container accentColor={colors.informational.decimal}>
 					<Section
 						accessory={<Thumbnail url={newMessage.author.displayAvatarURL()} />}
 					>

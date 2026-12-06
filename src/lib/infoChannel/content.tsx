@@ -12,7 +12,7 @@ import { roles } from "#lib/discordObjects";
 /** the info channel contents, one container per message */
 export function getInfoChannelContent() {
 	return [
-		<Container accentColor={colors.staffGreen.decimal}>
+		<Container accentColor={colors.tgoGreen.decimal}>
 			<Text>## 👋 Welcome to The Great Outdoors!</Text>
 			<Separator spacing="large" />
 			<Text>{`
@@ -53,7 +53,7 @@ export function getInfoChannelContent() {
 			</ButtonRow>
 		</Container>,
 
-		<Container accentColor={colors.blue.decimal}>
+		<Container accentColor={colors.informational.decimal}>
 			<Text>## {Emoji.Moderator} Contacting the Moderators</Text>
 			<Separator spacing="large" />
 			<Text>{`
