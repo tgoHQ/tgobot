@@ -43,8 +43,6 @@ export class TimeoutCommand extends Command {
 	public override async chatInputRun(
 		interaction: Command.ChatInputCommandInteraction,
 	) {
-		//todo if user is not a member of the server
-
 		// Discord caps timeouts at 28 days
 		const duration = parseDurationInput({
 			input: interaction.options.getString("duration", true),

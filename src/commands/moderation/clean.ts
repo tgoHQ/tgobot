@@ -34,7 +34,9 @@ export class CleanCommand extends Command {
 						.setDescription(
 							"The number of recent messages to delete in the channel. Maximum of 100.",
 						)
-						.setRequired(true),
+						.setRequired(true)
+						.setMinValue(1)
+						.setMaxValue(100),
 				)
 				.addStringOption((option) =>
 					option

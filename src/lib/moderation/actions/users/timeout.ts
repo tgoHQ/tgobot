@@ -1,9 +1,11 @@
-import { User } from "discord.js";
+import { UserError } from "@sapphire/framework";
+import { RESTJSONErrorCodes, User } from "discord.js";
 import humanizeDuration from "humanize-duration";
 
 import { Emoji } from "#config/emoji";
 import { homeGuild } from "#lib/discordObjects";
 import { handleUserModAction } from "#lib/moderation/actions/users/index";
+import { isDiscordApiError } from "#util/isDiscordApiError";
 
 /** mod action to timeout a user */
 export async function timeout({
@@ -24,12 +26,23 @@ export async function timeout({
 		Emoji.Timeout
 	} Timed out ${targetUser} for ${humanizeDuration(duration)}`;
 
-	await handleUserModAction({ targetUser, string, reason, author });
-
+	// time out before logging so a failed timeout isn't logged
 	if (!loggingOnly) {
-		const member = await homeGuild.members.fetch(targetUser);
+		const member = await homeGuild.members
+			.fetch(targetUser)
+			.catch((error: unknown) => {
+				if (isDiscordApiError(error, RESTJSONErrorCodes.UnknownMember)) {
+					throw new UserError({
+						identifier: "TimeoutTargetNotMember",
+						message: `${targetUser} isn't in the server, so they can't be timed out.`,
+					});
+				}
+				throw error;
+			});
 		await member.timeout(duration, reason);
 	}
+
+	await handleUserModAction({ targetUser, string, reason, author });
 
 	return string;
 }

@@ -15,7 +15,7 @@ export class DelNoteCommand extends Command {
 			builder
 				.setName("delnote")
 				.setDescription("Delete a moderation note")
-				.addNumberOption((option) =>
+				.addIntegerOption((option) =>
 					option
 						.setName("id")
 						.setDescription("The ID of the note to delete")
@@ -28,7 +28,7 @@ export class DelNoteCommand extends Command {
 	public override async chatInputRun(
 		interaction: Command.ChatInputCommandInteraction,
 	) {
-		const id = interaction.options.getNumber("id", true);
+		const id = interaction.options.getInteger("id", true);
 		const note = await UserNote.getById(id);
 
 		if (!note) {
