@@ -25,7 +25,7 @@ export function getInfoChannelContent() {
 		</Container>,
 
 		<Container accentColor={14988288}>
-			<Text>## {Emoji.IconsRules} Moderation</Text>
+			<Text>## {Emoji.Rules} Moderation</Text>
 			<Separator spacing="large" />
 			<Text>{`
 				We aim to maintain a positive, welcoming, and productive environment here. You can help accomplish this by abiding by the following guidelines:
@@ -54,7 +54,7 @@ export function getInfoChannelContent() {
 		</Container>,
 
 		<Container accentColor={colors.blue.decimal}>
-			<Text>## {Emoji.IconsTicket} Contacting the Moderators</Text>
+			<Text>## {Emoji.Moderator} Contacting the Moderators</Text>
 			<Separator spacing="large" />
 			<Text>{`
 				This server uses a ticket system, where you can open a temporary channel to talk to the moderation team in private. The command to open a ticket is \`/tickets open\`. This is the preferred way to send reports. You can also use it to ask questions or contact the staff for any other reason.
@@ -89,7 +89,7 @@ export function getInfoChannelContent() {
 		</Container>,
 
 		<Container accentColor={12177919}>
-			<Text>## {Emoji.IconsRoles} XP and Levels</Text>
+			<Text>## {Emoji.Roles} XP and Levels</Text>
 			<Separator spacing="large" />
 			<Text>{`
 				This server uses an XP levelling bot to reward active users with fun roles. Increase your level by chatting on the server. You can check your level with \`/rank\` and view the leaderboard with \`/leaderboard\`.
@@ -102,7 +102,7 @@ export function getInfoChannelContent() {
 		</Container>,
 
 		<Container accentColor={16711847}>
-			<Text>## {Emoji.IconsWumpus} Related Projects</Text>
+			<Text>## {Emoji.Wumpus} Related Projects</Text>
 			<Separator spacing="large" />
 			<Section
 				accessory={
