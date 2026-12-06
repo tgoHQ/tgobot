@@ -17,9 +17,7 @@ export async function replyWithError(
 	if (!interaction.isRepliable()) return;
 
 	const message =
-		error instanceof UserError
-			? error.message
-			: "Internal server error.";
+		error instanceof UserError ? error.message : "Internal server error.";
 	const components = fromJsx(<ErrorMessage message={message} />);
 
 	if (interaction.deferred && !interaction.replied) {
