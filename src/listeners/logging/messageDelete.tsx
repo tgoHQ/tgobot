@@ -4,9 +4,14 @@ import { Listener } from "@sapphire/framework";
 import { Message, MessageFlags, type PartialMessage } from "discord.js";
 
 import { fromJsx } from "#components/fromJsx";
+import { ButtonLink } from "#components/ui/Button";
+import { ButtonRow } from "#components/ui/ButtonRow";
 import { Container } from "#components/ui/Container";
 import { MediaGallery } from "#components/ui/MediaGallery";
+import { Section } from "#components/ui/Section";
+import { Separator } from "#components/ui/Separator";
 import { Text } from "#components/ui/Text";
+import { Thumbnail } from "#components/ui/Thumbnail";
 import { colors } from "#config/colors";
 import { channels, homeGuild } from "#lib/discordObjects";
 
@@ -30,14 +35,23 @@ export class MessageDeleteListener extends Listener {
 		await channels.log.send({
 			components: fromJsx(
 				<Container accentColor={colors.red.decimal}>
+					<Section
+						accessory={<Thumbnail url={message.author.displayAvatarURL()} />}
+					>
+						<Text>{`
+							## Message Deleted
+							By ${message.author} in ${message.channel}
+						`}</Text>
+						<Text>{`-# Posted <t:${Math.round(message.createdTimestamp / 1000)}:F>`}</Text>
+					</Section>
+					<Separator />
 					<Text>{`
-						## [Message Deleted](${message.url})
-						Message by ${message.author} deleted in ${message.channel}.
 						### Content
 						${message.content.slice(0, 3500) || "Message did not contain text (embed or media)."}
-						### Timestamp
-						Posted <t:${Math.round(message.createdTimestamp / 1000)}:F>.
 					`}</Text>
+					<ButtonRow>
+						<ButtonLink label="Jump to message" url={message.url} />
+					</ButtonRow>
 					{images.length > 0 && (
 						<MediaGallery
 							items={images.map((image) => ({

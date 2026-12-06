@@ -34,6 +34,7 @@ export class GuildMemberAddListener extends Listener {
 							### Account Age
 							${accountAge}
 						`}</Text>
+						<Text>-# ID {member.user.id}</Text>
 					</Section>
 				</Container>,
 			),

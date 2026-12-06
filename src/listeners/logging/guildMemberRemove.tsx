@@ -1,5 +1,6 @@
 import { Listener } from "@sapphire/framework";
 import { GuildMember, MessageFlags } from "discord.js";
+import humanizeDuration from "humanize-duration";
 
 import { fromJsx } from "#components/fromJsx";
 import { Container } from "#components/ui/Container";
@@ -11,17 +12,31 @@ import { channels, roles } from "#lib/discordObjects";
 
 export class GuildMemberRemoveListener extends Listener {
 	public async run(member: GuildMember) {
+		const memberFor = member.joinedTimestamp
+			? humanizeDuration(Date.now() - member.joinedTimestamp, {
+					largest: 2,
+					units: ["y", "mo", "d", "h", "m", "s"],
+				})
+			: "Unknown";
+		// highest role first; @everyone shares the guild's ID
+		const memberRoles = member.roles.cache
+			.filter((role) => role.id !== member.guild.id)
+			.sorted((a, b) => b.position - a.position);
+
 		const components = fromJsx(
 			<Container accentColor={colors.staffGreen.decimal}>
 				<Section accessory={<Thumbnail url={member.user.displayAvatarURL()} />}>
 					<Text>{`
 						## User Left
 						${member.user}
+						### Username
 						${member.user.username}
-						${member.user.id}
-						Roles
-						${member.roles.cache.map((role) => role.toString()).join(", ")}
+						### Member For
+						${memberFor}
+						### Roles
+						${memberRoles.size ? memberRoles.map((role) => role.toString()).join(", ") : "None"}
 					`}</Text>
+					<Text>-# ID {member.user.id}</Text>
 				</Section>
 			</Container>,
 		);

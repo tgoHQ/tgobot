@@ -58,26 +58,26 @@ const snippets: Snippet[] = [
 		content: `
 			**Worn weight** is the clothing you wear __all the time__ while hiking.
 			\`\`\`diff
-				# Worn
-				+ shirt
-				+ hiking shoes
-				+ trekking poles
+			# Worn
+			+ shirt
+			+ hiking shoes
+			+ trekking poles
 
-				# Not Worn
-				- rain jacket
-				- backpack
-				- stuff in your pockets
+			# Not Worn
+			- rain jacket
+			- backpack
+			- stuff in your pockets
 			\`\`\`
 			**Consumable weight** is stuff you always use up over the course of the hike.
 			\`\`\`diff
-				# Consumable
-				+ water
-				+ food
-				+ fuel
+			# Consumable
+			+ water
+			+ food
+			+ fuel
 
-				# Not Consumable
-				- fuel can
-				- first aid supplies
+			# Not Consumable
+			- fuel can
+			- first aid supplies
 			\`\`\`
 			**Base weight** is everything EXCEPT the worn and consumable items.
 
@@ -91,38 +91,38 @@ const snippets: Snippet[] = [
 		content: `
 			Backpacks
 			\`\`\`
-				Osprey Atmos 65 AG: 4lb 10 oz, $340
-				Granite Gear Crown2 60: 2lb 6 oz, $150
+			Osprey Atmos 65 AG: 4lb 10 oz, $340
+			Granite Gear Crown2 60: 2lb 6 oz, $150
 
-				UL version saves 2lb 4 oz, $190
+			UL version saves 2lb 4 oz, $190
 			\`\`\`
 			Stove
 			\`\`\`
-				MSR pocket rocket 2: 2.6 oz, $60
-				BRS 3000t: 1 oz, $19
+			MSR pocket rocket 2: 2.6 oz, $60
+			BRS 3000t: 1 oz, $19
 
-				UL version saves 1.6 oz, $41
+			UL version saves 1.6 oz, $41
 			\`\`\`
 			Water bottles
 			\`\`\`
-				Nalgene 1L: 6.25 oz, $16
-				Smartwater 1L: 1.4 oz, $2
+			Nalgene 1L: 6.25 oz, $16
+			Smartwater 1L: 1.4 oz, $2
 
-				UL version saves 4.85 oz, $14
+			UL version saves 4.85 oz, $14
 			\`\`\`
 			Shelter footprint
 			\`\`\`
-				Average fabric tent footprint: 6 oz, $40
-				Gossamer Gear polycryo footprint 3.6 oz, $11
+			Average fabric tent footprint: 6 oz, $40
+			Gossamer Gear polycryo footprint 3.6 oz, $11
 
-				UL version saves 2.4 oz, $29
+			UL version saves 2.4 oz, $29
 			\`\`\`
 			Headlamp
 			\`\`\`
-				Black Diamond spot 400: 2.7 oz, $50
-				Nitecore nu25 UL: 1.6 oz, $37
+			Black Diamond spot 400: 2.7 oz, $50
+			Nitecore nu25 UL: 1.6 oz, $37
 
-				UL version saves 1.1 oz, $13
+			UL version saves 1.1 oz, $13
 			\`\`\`
 		`,
 	},

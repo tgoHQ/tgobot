@@ -9,8 +9,13 @@ import {
 } from "discord.js";
 
 import { fromJsx } from "#components/fromJsx";
+import { ButtonLink } from "#components/ui/Button";
+import { ButtonRow } from "#components/ui/ButtonRow";
 import { Container } from "#components/ui/Container";
+import { Section } from "#components/ui/Section";
+import { Separator } from "#components/ui/Separator";
 import { Text } from "#components/ui/Text";
+import { Thumbnail } from "#components/ui/Thumbnail";
 import { colors } from "#config/colors";
 import { env } from "#env";
 import { channels } from "#lib/discordObjects";
@@ -64,12 +69,22 @@ export class MessageReactionAddListener extends Listener {
 		await channels.log.send({
 			components: fromJsx(
 				<Container accentColor={colors.staffGreen.decimal}>
+					<Section
+						accessory={<Thumbnail url={resolved.user.displayAvatarURL()} />}
+					>
+						<Text>{`
+							## Reaction Added
+							${resolved.user} reacted with ${resolved.reaction.emoji} to a message by ${resolved.message.author} in ${resolved.message.channel}
+						`}</Text>
+					</Section>
+					<Separator />
 					<Text>{`
-						## [Reaction Added](${resolved.message.url})
-						${resolved.user} reacted with ${resolved.reaction.emoji} to a message by ${resolved.message.author} in ${resolved.message.channel}.
 						### Content
 						${resolved.message.content.slice(0, 1024) || "Message did not contain text (embed or media)."}
 					`}</Text>
+					<ButtonRow>
+						<ButtonLink label="Jump to message" url={resolved.message.url} />
+					</ButtonRow>
 				</Container>,
 			),
 			flags: [MessageFlags.IsComponentsV2],
@@ -100,12 +115,22 @@ export class MessageReactionRemoveListener extends Listener {
 		await channels.log.send({
 			components: fromJsx(
 				<Container accentColor={colors.red.decimal}>
+					<Section
+						accessory={<Thumbnail url={resolved.user.displayAvatarURL()} />}
+					>
+						<Text>{`
+							## Reaction Removed
+							${resolved.user} removed their ${resolved.reaction.emoji} reaction from a message by ${resolved.message.author} in ${resolved.message.channel}
+						`}</Text>
+					</Section>
+					<Separator />
 					<Text>{`
-						## [Reaction Removed](${resolved.message.url})
-						${resolved.user} removed their ${resolved.reaction.emoji} reaction from a message by ${resolved.message.author} in ${resolved.message.channel}.
 						### Content
 						${resolved.message.content.slice(0, 1024) || "Message did not contain text (embed or media)."}
 					`}</Text>
+					<ButtonRow>
+						<ButtonLink label="Jump to message" url={resolved.message.url} />
+					</ButtonRow>
 				</Container>,
 			),
 			flags: [MessageFlags.IsComponentsV2],

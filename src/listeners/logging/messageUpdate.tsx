@@ -2,8 +2,13 @@ import { Listener } from "@sapphire/framework";
 import { Message, MessageFlags } from "discord.js";
 
 import { fromJsx } from "#components/fromJsx";
+import { ButtonLink } from "#components/ui/Button";
+import { ButtonRow } from "#components/ui/ButtonRow";
 import { Container } from "#components/ui/Container";
+import { Section } from "#components/ui/Section";
+import { Separator } from "#components/ui/Separator";
 import { Text } from "#components/ui/Text";
+import { Thumbnail } from "#components/ui/Thumbnail";
 import { colors } from "#config/colors";
 import { env } from "#env";
 import { channels } from "#lib/discordObjects";
@@ -21,14 +26,24 @@ export class MessageUpdateListener extends Listener {
 		await channels.log.send({
 			components: fromJsx(
 				<Container accentColor={colors.blue.decimal}>
+					<Section
+						accessory={<Thumbnail url={newMessage.author.displayAvatarURL()} />}
+					>
+						<Text>{`
+							## Message Edited
+							By ${newMessage.author} in ${newMessage.channel}
+						`}</Text>
+					</Section>
+					<Separator />
 					<Text>{`
-						## [Message Edited](${newMessage.url})
-						Message edited by ${newMessage.author} in ${newMessage.channel}.
 						### Before
 						${oldMessage.content}
 						### After
 						${newMessage.content}
 					`}</Text>
+					<ButtonRow>
+						<ButtonLink label="Jump to message" url={newMessage.url} />
+					</ButtonRow>
 				</Container>,
 			),
 			flags: [MessageFlags.IsComponentsV2],
