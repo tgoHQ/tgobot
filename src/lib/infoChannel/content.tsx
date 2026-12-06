@@ -45,7 +45,11 @@ export function getInfoChannelContent() {
 				These guidelines are derived from the server's moderation policy, which lays out how our moderation practices work in greater detail.
 			`}</Text>
 			<ButtonRow>
-				<ButtonLink label="Moderation policy" url={MODERATION_POLICY_URL} />
+				<ButtonLink
+					label="Moderation policy"
+					emoji="📜"
+					url={MODERATION_POLICY_URL}
+				/>
 			</ButtonRow>
 		</Container>,
 
@@ -59,6 +63,7 @@ export function getInfoChannelContent() {
 				accessory={
 					<ButtonLink
 						label="Anonymous Reports"
+						emoji="🔒"
 						url="https://forms.gle/C34ofu9aNPAWmFne7"
 					/>
 				}
@@ -101,7 +106,11 @@ export function getInfoChannelContent() {
 			<Separator spacing="large" />
 			<Section
 				accessory={
-					<ButtonLink label="Visit" url="https://thegreatoutdoors.guide" />
+					<ButtonLink
+						label="Visit"
+						emoji="🧭"
+						url="https://thegreatoutdoors.guide"
+					/>
 				}
 			>
 				<Text>{`
@@ -112,7 +121,11 @@ export function getInfoChannelContent() {
 			<Separator />
 			<Section
 				accessory={
-					<ButtonLink label="Join" url="https://discord.gg/JCfPkDpNFd" />
+					<ButtonLink
+						label="Join"
+						emoji="🧗‍♀️"
+						url="https://discord.gg/JCfPkDpNFd"
+					/>
 				}
 			>
 				<Text>{`
@@ -136,10 +149,12 @@ export function getInfoChannelContent() {
 			<ButtonRow>
 				<ButtonLink
 					label="Subscribe here"
+					emoji="💳"
 					url="https://buy.stripe.com/00w6oH1EQa3p5fZdKD73G01"
 				/>
 				<ButtonLink
 					label="Manage subscription"
+					emoji="⚙️"
 					url="https://billing.stripe.com/p/login/00w6oH1EQa3p5fZdKD73G01"
 				/>
 			</ButtonRow>
@@ -151,6 +166,7 @@ export function getInfoChannelContent() {
 			<ButtonRow>
 				<ButtonLink
 					label="Boost the server"
+					emoji="🚀"
 					url="https://discord.com/channels/345621611770282004/boosts"
 				/>
 			</ButtonRow>
@@ -182,6 +198,7 @@ export function getInfoChannelContent() {
 				accessory={
 					<ButtonLink
 						label="Write a Review"
+						emoji="⭐"
 						url="https://disboard.org/server/345621611770282004"
 					/>
 				}
