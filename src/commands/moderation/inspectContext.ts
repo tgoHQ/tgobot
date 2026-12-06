@@ -5,7 +5,7 @@ import {
 	MessageFlags,
 } from "discord.js";
 
-import { userInspectComponent } from "#lib/moderation/inspect";
+import { userInspectComponents } from "#lib/moderation/inspect";
 
 export class UserInspectContextCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {
@@ -31,7 +31,7 @@ export class UserInspectContextCommand extends Command {
 
 		await interaction.editReply({
 			flags: MessageFlags.IsComponentsV2,
-			components: [await userInspectComponent(interaction.targetUser)],
+			components: await userInspectComponents(interaction.targetUser),
 			allowedMentions: {},
 		});
 	}

@@ -1,13 +1,16 @@
 import {
 	type User,
-	ButtonBuilder,
-	ButtonStyle,
-	ContainerBuilder,
 	EmbedBuilder,
 	MessageFlags,
 	RESTJSONErrorCodes,
 } from "discord.js";
 
+import { fromJsx } from "#components/fromJsx";
+import { ButtonLink } from "#components/ui/ButtonLink";
+import { ButtonRow } from "#components/ui/ButtonRow";
+import { Container } from "#components/ui/Container";
+import { Separator } from "#components/ui/Separator";
+import { Text } from "#components/ui/Text";
 import { colors } from "#config/colors";
 import { MODERATION_POLICY_URL } from "#config/links";
 import { channels } from "#lib/discordObjects";
@@ -40,37 +43,34 @@ async function dmTargetUser({
 }: HandleUserModActionOpts) {
 	try {
 		await targetUser.send({
-			components: [
-				new ContainerBuilder()
-					.setAccentColor(colors.staffGreen.decimal)
-					.addTextDisplayComponents((text) =>
-						text.setContent(
-							"## Moderation action\nYou received a moderation action on **The Great Outdoors**.",
-						),
-					)
-					.addSeparatorComponents((separator) => separator)
-					.addTextDisplayComponents((text) =>
-						text.setContent(
-							`**Action**\n${string}\n\n**Reason**\n>>> ${reason ?? "No reason provided."}`,
-						),
-					)
-					.addTextDisplayComponents((text) =>
-						text.setContent(`-# Issued by ${author}`),
-					)
-					.addSeparatorComponents((separator) => separator)
-					.addActionRowComponents((row) =>
-						row.setComponents(
-							new ButtonBuilder()
-								.setStyle(ButtonStyle.Link)
-								.setLabel("Moderation policies")
-								.setURL(MODERATION_POLICY_URL),
-							new ButtonBuilder()
-								.setStyle(ButtonStyle.Link)
-								.setLabel("Submit an appeal")
-								.setURL("https://forms.gle/4jWKXXXjWPhp9GbW6"),
-						),
-					),
-			],
+			components: fromJsx(
+				<Container accentColor={colors.staffGreen.decimal}>
+					<Text>{`
+						## Moderation action
+						You received a moderation action on **The Great Outdoors**.
+					`}</Text>
+					<Separator />
+					<Text>{`
+						**Action**
+						${string}
+
+						**Reason**
+						>>> ${reason ?? "No reason provided."}
+					`}</Text>
+					<Text>-# Issued by {author.toString()}</Text>
+					<Separator />
+					<ButtonRow>
+						<ButtonLink
+							label="Moderation policies"
+							url={MODERATION_POLICY_URL}
+						/>
+						<ButtonLink
+							label="Submit an appeal"
+							url="https://forms.gle/4jWKXXXjWPhp9GbW6"
+						/>
+					</ButtonRow>
+				</Container>,
+			),
 			flags: MessageFlags.IsComponentsV2,
 		});
 	} catch (error) {

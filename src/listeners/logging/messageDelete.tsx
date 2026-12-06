@@ -1,18 +1,14 @@
 import { extname } from "node:path";
 
 import { Listener } from "@sapphire/framework";
-import {
-	ContainerBuilder,
-	MediaGalleryBuilder,
-	Message,
-	MessageFlags,
-	TextDisplayBuilder,
-	type PartialMessage,
-} from "discord.js";
+import { Message, MessageFlags, type PartialMessage } from "discord.js";
 
+import { fromJsx } from "#components/fromJsx";
+import { Container } from "#components/ui/Container";
+import { MediaGallery } from "#components/ui/MediaGallery";
+import { Text } from "#components/ui/Text";
 import { colors } from "#config/colors";
 import { channels, homeGuild } from "#lib/discordObjects";
-import { removeTabs } from "#util/removeTabs";
 
 export class MessageDeleteListener extends Listener {
 	public async run(message: Message | PartialMessage) {
@@ -31,36 +27,27 @@ export class MessageDeleteListener extends Listener {
 			}));
 
 		//text displays cap at 4000 chars total, so leave room for the surrounding text
-		const component = new ContainerBuilder()
-			.addTextDisplayComponents([
-				new TextDisplayBuilder().setContent(
-					removeTabs(`
-				## [Message Deleted](${message.url})
-				Message by ${message.author} deleted in ${message.channel}.
-				### Content
-				${message.content.slice(0, 3500) || "Message did not contain text (embed or media)."}
-				### Timestamp
-				Posted <t:${Math.round(message.createdTimestamp / 1000)}:F>.
-			`),
-				),
-			])
-			.setAccentColor(colors.red.decimal);
-
-		if (images.length > 0) {
-			component.addMediaGalleryComponents(
-				new MediaGalleryBuilder().addItems(
-					images.map(
-						(image) => (item) =>
-							item
-								.setURL(`attachment://${image.name}`)
-								.setSpoiler(image.spoiler),
-					),
-				),
-			);
-		}
-
 		await channels.log.send({
-			components: [component],
+			components: fromJsx(
+				<Container accentColor={colors.red.decimal}>
+					<Text>{`
+						## [Message Deleted](${message.url})
+						Message by ${message.author} deleted in ${message.channel}.
+						### Content
+						${message.content.slice(0, 3500) || "Message did not contain text (embed or media)."}
+						### Timestamp
+						Posted <t:${Math.round(message.createdTimestamp / 1000)}:F>.
+					`}</Text>
+					{images.length > 0 && (
+						<MediaGallery
+							items={images.map((image) => ({
+								url: `attachment://${image.name}`,
+								spoiler: image.spoiler,
+							}))}
+						/>
+					)}
+				</Container>,
+			),
 			files: images.map(({ attachment, name }) => ({ attachment, name })),
 			flags: [MessageFlags.IsComponentsV2],
 			allowedMentions: {},

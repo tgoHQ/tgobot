@@ -1,7 +1,7 @@
 import { Command } from "@sapphire/framework";
 import { MessageFlags, PermissionFlagsBits } from "discord.js";
 
-import { userInspectComponent } from "#lib/moderation/inspect";
+import { userInspectComponents } from "#lib/moderation/inspect";
 
 export class InspectCommand extends Command {
 	public constructor(context: Command.LoaderContext, options: Command.Options) {
@@ -35,7 +35,7 @@ export class InspectCommand extends Command {
 
 		await interaction.editReply({
 			flags: MessageFlags.IsComponentsV2,
-			components: [await userInspectComponent(user)],
+			components: await userInspectComponents(user),
 			allowedMentions: {},
 		});
 	}

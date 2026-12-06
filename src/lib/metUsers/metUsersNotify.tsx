@@ -1,10 +1,8 @@
-import {
-	ContainerBuilder,
-	MessageFlags,
-	time,
-	TimestampStyles,
-} from "discord.js";
+import { MessageFlags, time, TimestampStyles } from "discord.js";
 
+import { fromJsx } from "#components/fromJsx";
+import { Container } from "#components/ui/Container";
+import { Text } from "#components/ui/Text";
 import { colors } from "#config/colors";
 import { channels } from "#lib/discordObjects";
 import type { MetUser } from "#lib/metUsers/metUsers";
@@ -20,15 +18,15 @@ export async function sendMetUserPing(metUser: MetUser) {
 /** posts a new meetup to mod chat */
 export async function sendMetUserModMessage(metUser: MetUser) {
 	await channels.modChat.send({
-		components: [
-			new ContainerBuilder()
-				.setAccentColor(colors.staffGreen.decimal)
-				.addTextDisplayComponents((text) =>
-					text.setContent(
-						`## New Met IRL record\n<@${metUser.recorderId}> recorded meeting <@${metUser.metUserId}> IRL\n-# ID \`${metUser.id}\` · ${time(metUser.createdAt, TimestampStyles.LongDateShortTime)}`,
-					),
-				),
-		],
+		components: fromJsx(
+			<Container accentColor={colors.staffGreen.decimal}>
+				<Text>{`
+					## New Met IRL record
+					<@${metUser.recorderId}> recorded meeting <@${metUser.metUserId}> IRL
+					-# ID \`${metUser.id}\` · ${time(metUser.createdAt, TimestampStyles.LongDateShortTime)}
+				`}</Text>
+			</Container>,
+		),
 		flags: MessageFlags.IsComponentsV2,
 		allowedMentions: {},
 	});

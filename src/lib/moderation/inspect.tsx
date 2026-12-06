@@ -1,16 +1,12 @@
-import {
-	GuildMember,
-	User,
-	ContainerBuilder,
-	SectionBuilder,
-	SeparatorBuilder,
-	SeparatorSpacingSize,
-	TextDisplayBuilder,
-	ThumbnailBuilder,
-	RESTJSONErrorCodes,
-} from "discord.js";
+import { GuildMember, User, RESTJSONErrorCodes } from "discord.js";
 import humanizeDuration from "humanize-duration";
 
+import { fromJsx } from "#components/fromJsx";
+import { Container } from "#components/ui/Container";
+import { Section } from "#components/ui/Section";
+import { Separator } from "#components/ui/Separator";
+import { Text } from "#components/ui/Text";
+import { Thumbnail } from "#components/ui/Thumbnail";
 import { Emoji } from "#config/emoji";
 import { homeGuild } from "#lib/discordObjects";
 import { getJoinAlertByUser } from "#lib/moderation/joinAlert";
@@ -18,7 +14,7 @@ import { UserNote } from "#lib/moderation/userNotes";
 import { isDiscordApiError } from "#util/isDiscordApiError";
 import { removeTabs } from "#util/removeTabs";
 
-export async function userInspectComponent(user: User) {
+export async function userInspectComponents(user: User) {
 	let member: GuildMember | undefined;
 
 	try {
@@ -81,57 +77,35 @@ export async function userInspectComponent(user: User) {
 		`),
 	);
 
-	return new ContainerBuilder()
-		.setAccentColor(member?.displayColor ?? 0)
-		.addTextDisplayComponents(
-			new TextDisplayBuilder().setContent(
-				removeTabs(
-					`
-						# <@${user.id}>
-						-# ${user.username} · ${user.id}
-						${timeout ? `\n${Emoji.Timeout} **Timed out for** \`${timeoutHumanized}\`**.**` : ""}${isBanned ? `\n${Emoji.Ban} **This user is banned.**` : ""}${!member && !isBanned ? `\n${Emoji.Warn} **User is not a member of this server.**` : ""}${joinAlertLine}
-					`,
-				),
-			),
-		)
-		.addSeparatorComponents(
-			new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Large),
-		)
-		.addSectionComponents(
-			new SectionBuilder()
-				.addTextDisplayComponents(
-					new TextDisplayBuilder().setContent(
-						removeTabs(
-							`
-								## Details
+	return fromJsx(
+		<Container accentColor={member?.displayColor ?? 0}>
+			<Text>{`
+				# <@${user.id}>
+				-# ${user.username} · ${user.id}
+				${timeout ? `\n${Emoji.Timeout} **Timed out for** \`${timeoutHumanized}\`**.**` : ""}${isBanned ? `\n${Emoji.Ban} **This user is banned.**` : ""}${!member && !isBanned ? `\n${Emoji.Warn} **User is not a member of this server.**` : ""}${joinAlertLine}
+			`}</Text>
+			<Separator spacing="large" />
+			<Section accessory={<Thumbnail url={avatar} />}>
+				<Text>{`
+					## Details
 
-								**Age on Join:** \`${ageOnJoinHumanized}\`
-								**On Server For:** \`${durationAsMemberHumanized}\`
-								**Avatar:** [View](${avatar}), [Google Lens](${googleLensUrl}), [Google Search](${googleClassicUrl}), [TinEye](${tinEyeUrl})
-								### Roles
-								${rolesSorted.map((role) => `<@&${role.id}>`).join(", ")}
-								### Flags
-								${flags.length ? flags.join(", ") : "None"}
-							`,
-						),
-					),
-				)
-				.setThumbnailAccessory(new ThumbnailBuilder().setURL(avatar)),
-		)
-		.addSeparatorComponents(
-			new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Large),
-		)
-		.addTextDisplayComponents(
-			new TextDisplayBuilder().setContent(
-				removeTabs(
-					`
-						## Notes
-				
-						${notesFormatted.join("")}
-					`,
-				),
-			),
-		);
+					**Age on Join:** \`${ageOnJoinHumanized}\`
+					**On Server For:** \`${durationAsMemberHumanized}\`
+					**Avatar:** [View](${avatar}), [Google Lens](${googleLensUrl}), [Google Search](${googleClassicUrl}), [TinEye](${tinEyeUrl})
+					### Roles
+					${rolesSorted.map((role) => `<@&${role.id}>`).join(", ")}
+					### Flags
+					${flags.length ? flags.join(", ") : "None"}
+				`}</Text>
+			</Section>
+			<Separator spacing="large" />
+			<Text>{`
+				## Notes
+
+				${notesFormatted.join("")}
+			`}</Text>
+		</Container>,
+	);
 }
 
 function getMemberAge(member: GuildMember) {

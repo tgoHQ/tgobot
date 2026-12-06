@@ -24,7 +24,7 @@ export class MetUsersInfoButtonHandler extends InteractionHandler {
 
 	public async run(interaction: ButtonInteraction) {
 		return interaction.reply({
-			components: [await buildMetUsersInfo()],
+			components: await buildMetUsersInfo(),
 			flags: MessageFlags.IsComponentsV2 | MessageFlags.Ephemeral,
 			allowedMentions: {},
 		});

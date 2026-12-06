@@ -1,18 +1,18 @@
 import { Listener } from "@sapphire/framework";
 import {
 	type Collection,
-	ContainerBuilder,
 	type GuildChannel,
 	type Message,
 	MessageFlags,
 	type Snowflake,
-	TextDisplayBuilder,
 	Events,
 } from "discord.js";
 
+import { fromJsx } from "#components/fromJsx";
+import { Container } from "#components/ui/Container";
+import { Text } from "#components/ui/Text";
 import { colors } from "#config/colors";
 import { channels, homeGuild } from "#lib/discordObjects";
-import { removeTabs } from "#util/removeTabs";
 
 export class BulkDeleteListener extends Listener {
 	public constructor(
@@ -54,20 +54,16 @@ export class BulkDeleteListener extends Listener {
 		];
 
 		await channels.log.send({
-			components: [
-				new ContainerBuilder()
-					.setAccentColor(colors.red.decimal)
-					.addTextDisplayComponents(
-						new TextDisplayBuilder().setContent(
-							removeTabs(`
-								## Messages Bulk Deleted
-								${messages.size} messages deleted in ${channel}.
-								### Users affected
-								${affectedUsers.map((user) => user.toString()).join(", ")}
-							`),
-						),
-					),
-			],
+			components: fromJsx(
+				<Container accentColor={colors.red.decimal}>
+					<Text>{`
+						## Messages Bulk Deleted
+						${messages.size} messages deleted in ${channel}.
+						### Users affected
+						${affectedUsers.map((user) => user.toString()).join(", ")}
+					`}</Text>
+				</Container>,
+			),
 			files: [{ name: "messages.txt", attachment: buffer }],
 			flags: MessageFlags.IsComponentsV2,
 			allowedMentions: {},

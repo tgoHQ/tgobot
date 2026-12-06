@@ -1,19 +1,19 @@
 import { Listener } from "@sapphire/framework";
 import {
-	ContainerBuilder,
 	Events,
 	MessageFlags,
-	TextDisplayBuilder,
 	type MessageReaction,
 	type PartialMessageReaction,
 	type PartialUser,
 	type User,
 } from "discord.js";
 
+import { fromJsx } from "#components/fromJsx";
+import { Container } from "#components/ui/Container";
+import { Text } from "#components/ui/Text";
 import { colors } from "#config/colors";
 import { env } from "#env";
 import { channels } from "#lib/discordObjects";
-import { removeTabs } from "#util/removeTabs";
 
 /**
  * Reactions on messages that predate the current session arrive partial, so both
@@ -61,21 +61,17 @@ export class MessageReactionAddListener extends Listener {
 		const resolved = await resolveReaction(reaction, user);
 		if (!resolved) return;
 
-		const component = new ContainerBuilder()
-			.addTextDisplayComponents([
-				new TextDisplayBuilder().setContent(
-					removeTabs(`
-				## [Reaction Added](${resolved.message.url})
-				${resolved.user} reacted with ${resolved.reaction.emoji} to a message by ${resolved.message.author} in ${resolved.message.channel}.
-				### Content
-				${resolved.message.content.slice(0, 1024) || "Message did not contain text (embed or media)."}
-			`),
-				),
-			])
-			.setAccentColor(colors.staffGreen.decimal);
-
 		await channels.log.send({
-			components: [component],
+			components: fromJsx(
+				<Container accentColor={colors.staffGreen.decimal}>
+					<Text>{`
+						## [Reaction Added](${resolved.message.url})
+						${resolved.user} reacted with ${resolved.reaction.emoji} to a message by ${resolved.message.author} in ${resolved.message.channel}.
+						### Content
+						${resolved.message.content.slice(0, 1024) || "Message did not contain text (embed or media)."}
+					`}</Text>
+				</Container>,
+			),
 			flags: [MessageFlags.IsComponentsV2],
 			allowedMentions: {},
 		});
@@ -101,21 +97,17 @@ export class MessageReactionRemoveListener extends Listener {
 		const resolved = await resolveReaction(reaction, user);
 		if (!resolved) return;
 
-		const component = new ContainerBuilder()
-			.addTextDisplayComponents([
-				new TextDisplayBuilder().setContent(
-					removeTabs(`
-				## [Reaction Removed](${resolved.message.url})
-				${resolved.user} removed their ${resolved.reaction.emoji} reaction from a message by ${resolved.message.author} in ${resolved.message.channel}.
-				### Content
-				${resolved.message.content.slice(0, 1024) || "Message did not contain text (embed or media)."}
-			`),
-				),
-			])
-			.setAccentColor(colors.red.decimal);
-
 		await channels.log.send({
-			components: [component],
+			components: fromJsx(
+				<Container accentColor={colors.red.decimal}>
+					<Text>{`
+						## [Reaction Removed](${resolved.message.url})
+						${resolved.user} removed their ${resolved.reaction.emoji} reaction from a message by ${resolved.message.author} in ${resolved.message.channel}.
+						### Content
+						${resolved.message.content.slice(0, 1024) || "Message did not contain text (embed or media)."}
+					`}</Text>
+				</Container>,
+			),
 			flags: [MessageFlags.IsComponentsV2],
 			allowedMentions: {},
 		});

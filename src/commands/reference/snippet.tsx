@@ -1,17 +1,12 @@
 import { Command } from "@sapphire/framework";
-import {
-	ContainerBuilder,
-	MessageFlags,
-	SeparatorBuilder,
-	SeparatorSpacingSize,
-	TextDisplayBuilder,
-	MediaGalleryBuilder,
-	MediaGalleryItemBuilder,
-	AutocompleteInteraction,
-} from "discord.js";
+import { MessageFlags, AutocompleteInteraction } from "discord.js";
 
+import { fromJsx } from "#components/fromJsx";
+import { Container } from "#components/ui/Container";
+import { MediaGallery } from "#components/ui/MediaGallery";
+import { Separator } from "#components/ui/Separator";
+import { Text } from "#components/ui/Text";
 import { colors } from "#config/colors";
-import { removeTabs } from "#util/removeTabs";
 
 const snippets: Snippet[] = [
 	{
@@ -293,30 +288,17 @@ export class SnippetCommand extends Command {
 			throw new Error(`invalid snipped index`);
 		}
 
-		const component = new ContainerBuilder()
-			.setAccentColor(colors.staffGreen.decimal)
-			.addTextDisplayComponents(
-				new TextDisplayBuilder().setContent(`## ${snippet.name}`),
-			)
-			.addSeparatorComponents(
-				new SeparatorBuilder().setSpacing(SeparatorSpacingSize.Small),
-			)
-			.addTextDisplayComponents(
-				new TextDisplayBuilder().setContent(removeTabs(snippet.content)),
-			);
-
-		if (snippet.images) {
-			const mediaItems = snippet.images.map((url) =>
-				new MediaGalleryItemBuilder().setURL(url),
-			);
-
-			component.addMediaGalleryComponents([
-				new MediaGalleryBuilder().addItems(...mediaItems),
-			]);
-		}
-
 		await interaction.reply({
-			components: [component],
+			components: fromJsx(
+				<Container accentColor={colors.staffGreen.decimal}>
+					<Text>## {snippet.name}</Text>
+					<Separator spacing="small" />
+					<Text>{snippet.content}</Text>
+					{snippet.images && (
+						<MediaGallery items={snippet.images.map((url) => ({ url }))} />
+					)}
+				</Container>,
+			),
 			flags: interaction.options.getBoolean("hidden")
 				? [MessageFlags.IsComponentsV2, MessageFlags.Ephemeral]
 				: MessageFlags.IsComponentsV2,

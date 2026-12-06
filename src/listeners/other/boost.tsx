@@ -1,13 +1,11 @@
 import { Events, Listener } from "@sapphire/framework";
-import {
-	ContainerBuilder,
-	GuildMember,
-	MessageFlags,
-	SectionBuilder,
-	TextDisplayBuilder,
-	ThumbnailBuilder,
-} from "discord.js";
+import { GuildMember, MessageFlags } from "discord.js";
 
+import { fromJsx } from "#components/fromJsx";
+import { Container } from "#components/ui/Container";
+import { Section } from "#components/ui/Section";
+import { Text } from "#components/ui/Text";
+import { Thumbnail } from "#components/ui/Thumbnail";
 import { colors } from "#config/colors";
 import { channels, roles } from "#lib/discordObjects";
 import { removeTabs } from "#util/removeTabs";
@@ -27,26 +25,20 @@ export class ReadyListener extends Listener {
 		//if old member was not boosting, and new member is boosting
 		if (!oldMember.premiumSince && newMember.premiumSince) {
 			const message = await channels.townHall.send({
-				components: [
-					new TextDisplayBuilder().setContent(newMember.toString()),
-					new ContainerBuilder()
-						.setAccentColor(colors.booster.decimal)
-						.addSectionComponents(
-							new SectionBuilder()
-								.setThumbnailAccessory(
-									new ThumbnailBuilder().setURL(newMember.displayAvatarURL()),
-								)
-								.addTextDisplayComponents(
-									new TextDisplayBuilder().setContent(
-										removeTabs(`
-											## <:boost:1256023381690814536> New Server Boost
-											${newMember} just boosted the server!
-											Boosters get perks like a special color, role icon, hoisted sidebar position, external emoji/stickers/sounds, and can ping ${oldMember.client.user} to talk to him!
-										`),
-									),
-								),
-						),
-				],
+				components: fromJsx(
+					<Text>{newMember.toString()}</Text>,
+					<Container accentColor={colors.booster.decimal}>
+						<Section
+							accessory={<Thumbnail url={newMember.displayAvatarURL()} />}
+						>
+							<Text>{`
+								## <:boost:1256023381690814536> New Server Boost
+								${newMember} just boosted the server!
+								Boosters get perks like a special color, role icon, hoisted sidebar position, external emoji/stickers/sounds, and can ping ${oldMember.client.user} to talk to him!
+							`}</Text>
+						</Section>
+					</Container>,
+				),
 				flags: MessageFlags.IsComponentsV2,
 				allowedMentions: { users: [newMember.id] },
 			});
@@ -69,25 +61,19 @@ export class ReadyListener extends Listener {
 		//if old member was boosting, and new member is not boosting
 		if (oldMember.premiumSince && !newMember.premiumSince) {
 			await channels.alert.send({
-				components: [
-					new TextDisplayBuilder().setContent(newMember.toString()),
-					new ContainerBuilder()
-						.setAccentColor(colors.booster.decimal)
-						.addSectionComponents(
-							new SectionBuilder()
-								.setThumbnailAccessory(
-									new ThumbnailBuilder().setURL(newMember.displayAvatarURL()),
-								)
-								.addTextDisplayComponents(
-									new TextDisplayBuilder().setContent(
-										removeTabs(`
-											## <:boost:1256023381690814536> Server Boost Ended
-											${newMember} just stopped boosting the server!
-										`),
-									),
-								),
-						),
-				],
+				components: fromJsx(
+					<Text>{newMember.toString()}</Text>,
+					<Container accentColor={colors.booster.decimal}>
+						<Section
+							accessory={<Thumbnail url={newMember.displayAvatarURL()} />}
+						>
+							<Text>{`
+								## <:boost:1256023381690814536> Server Boost Ended
+								${newMember} just stopped boosting the server!
+							`}</Text>
+						</Section>
+					</Container>,
+				),
 				flags: MessageFlags.IsComponentsV2,
 				allowedMentions: { users: [newMember.id] },
 			});
