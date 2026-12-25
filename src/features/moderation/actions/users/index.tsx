@@ -1,4 +1,8 @@
-import { type User, MessageFlags, RESTJSONErrorCodes } from "discord.js";
+import {
+	type User,
+	CannotSendMessagesToThisUserErrorCodes,
+	MessageFlags,
+} from "discord.js";
 
 import { fromJsx } from "#components/fromJsx";
 import { ModLogEntry } from "#components/ModLogEntry";
@@ -70,9 +74,11 @@ async function dmTargetUser({
 			flags: MessageFlags.IsComponentsV2,
 		});
 	} catch (error) {
-		// the user has DMs closed
+		// the user has DMs closed or isn't in the server
 		if (
-			!isDiscordApiError(error, RESTJSONErrorCodes.CannotSendMessagesToThisUser)
+			!CannotSendMessagesToThisUserErrorCodes.some((code) =>
+				isDiscordApiError(error, code),
+			)
 		)
 			throw error;
 	}
