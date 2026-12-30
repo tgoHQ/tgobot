@@ -25,7 +25,10 @@ export class LinkListener extends Listener {
 			for (const match of matches) {
 				const result = await cleanLink(new URL(match));
 
-				if (result.modified) {
+				const isLonger =
+					result.outputUrl.href.length > result.inputUrl.href.length;
+
+				if (result.modified && !isLonger) {
 					const reply = await message.reply({
 						allowedMentions: { repliedUser: false },
 						content: `### 🧼 Cleaned your link!\n${result.outputUrl.toString()}`,
