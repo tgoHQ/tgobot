@@ -1,6 +1,8 @@
 import { Events, Listener } from "@sapphire/framework";
 import { Message } from "discord.js";
 
+import { roles } from "#util/discordObjects";
+
 export class FriendRequestMessageListener extends Listener {
 	public constructor(
 		context: Listener.LoaderContext,
@@ -15,6 +17,8 @@ export class FriendRequestMessageListener extends Listener {
 	public async run(message: Message) {
 		// check if member is a bot
 		if (message?.member?.user.bot) return;
+
+		if (message.member?.roles.cache.has(roles.moderatorBase.id)) return;
 
 		const regex = /friend request/;
 
